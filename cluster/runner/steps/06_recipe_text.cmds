@@ -1,0 +1,4 @@
+!echo ==== [6] 비정형 텍스트 분석 2: 레시피 텍스트 벡터화와 KMeans 군집 (18_recipe_text.py)
+@master bash ~/project/run_spark.sh ~/project/18_recipe_text.py 10,20,30,40 > ~/project/logs/18_recipe_text.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/18_recipe_text.log
+@master hdfs dfs -du -h /project/recsys/features 2>/dev/null
+!cap 07_recipe_text

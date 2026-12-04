@@ -1,0 +1,23 @@
+[2026-12-04 22:13:56] ubuntu@ubuntu-master$ EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/19_validation.py 10000 > ~/project/logs/19_validation.log 2>&1; rc=$?; grep -E '^(==|   [^ ]|LAP)|Error:' ~/project/logs/19_validation.log; exit $rc   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP split           10.4 s
+LAP pop              3.4 s
+LAP als_grid       848.4 s
+LAP load_terms       4.3 s
+LAP cb_variants    141.8 s
+== 검증용 분할: fit 890825건, 검증 대상 사용자 32742명 중 10000명 표본
+== 인기 기반 NDCG@10 0.0087 (Recall@10 0.0188)
+== ALS 격자 (NDCG@10)   alpha=0.1   alpha=1     alpha=10    alpha=40    
+   rank=8              0.0082      0.0077      0.0075      0.0068      
+   rank=16             0.0066      0.0068      0.0060      0.0062      
+   rank=32             0.0065      0.0073      0.0071      0.0055      
+   rank=64             0.0050      0.0064      0.0072      0.0062      
+== 콘텐츠 기반 변형 (NDCG@10)
+   재료+태그      maxDF  3%  프로필 상위 25개     0.0014  (단어 8333개)
+   재료+태그      maxDF  3%  프로필 전체         0.0009  (단어 8333개)
+   재료+태그      maxDF 20%  프로필 전체         0.0012  (단어 8462개)
+   텍스트        maxDF  3%  프로필 전체         0.0009  (단어 23172개)
+   텍스트        maxDF 20%  프로필 전체         0.0009  (단어 23541개)
+   재료+태그+텍스트  maxDF  3%  프로필 전체         0.0006  (단어 31505개)
+   재료+태그+텍스트  maxDF 20%  프로필 전체         0.0005  (단어 32003개)
+== 선택: ALS rank=8 alpha=0.1 / 콘텐츠 기반 재료+태그, maxDF 3%, 프로필 상위 25개
+[exit=0]

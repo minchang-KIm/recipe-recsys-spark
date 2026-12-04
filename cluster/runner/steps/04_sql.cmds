@@ -1,0 +1,3 @@
+!echo ==== [4] 질의: Parquet 테이블에 Spark SQL 질의 6종 실행 (12_sql_queries.py)
+@master bash ~/project/run_spark.sh ~/project/12_sql_queries.py > ~/project/logs/12_sql_queries.log 2>&1; grep -E '^(==|   )' ~/project/logs/12_sql_queries.log
+!cap 05_sql_queries

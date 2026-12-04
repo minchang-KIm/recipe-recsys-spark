@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- 블록 복제본 수: Slave(DataNode) 3대 -->
+  <property><name>dfs.replication</name><value>3</value></property>
+  <property><name>dfs.namenode.name.dir</name><value>file:///data/HDFS/namenode</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>file:///data/HDFS/datanode</value></property>
+  <property><name>dfs.namenode.secondary.http-address</name><value>ubuntu-master:9868</value></property>
+  <property><name>dfs.namenode.http-address</name><value>0.0.0.0:9870</value></property>
+  <property><name>dfs.permissions.enabled</name><value>false</value></property>
+</configuration>

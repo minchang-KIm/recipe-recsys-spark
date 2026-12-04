@@ -1,0 +1,43 @@
+[2026-12-03 23:02:05] ubuntu@ubuntu-master$ ls -l ~/project/data/*.csv; head -2 ~/project/data/RAW_interactions.csv | cut -c1-150   (docker.exe exec -u ubuntu hw2-master bash -lc)
+-rwxr-xr-x 1 root root 349436524 Nov  8  2019 /home/ubuntu/project/data/RAW_interactions.csv
+-rwxr-xr-x 1 root root 294520189 Nov  8  2019 /home/ubuntu/project/data/RAW_recipes.csv
+user_id,recipe_id,date,rating,review
+38094,40893,2003-02-17,4,Great with a salad. Cooked on top of stove for 15 minutes.Added a shake of cayenne and a pinch of salt.  Used low fat sour cr
+[exit=0]
+[2026-12-03 23:02:06] ubuntu@ubuntu-master$ hdfs dfs -mkdir -p /project/recsys/raw && hdfs dfs -put -f ~/project/data/RAW_recipes.csv ~/project/data/RAW_interactions.csv /project/recsys/raw/ 2>/dev/null; hdfs dfs -ls /project/recsys/raw 2>/dev/null   (docker.exe exec -u ubuntu hw2-master bash -lc)
+Found 2 items
+-rw-r--r--   3 ubuntu supergroup  349436524 2026-12-03 23:02 /project/recsys/raw/RAW_interactions.csv
+-rw-r--r--   3 ubuntu supergroup  294520189 2026-12-03 23:02 /project/recsys/raw/RAW_recipes.csv
+[exit=0]
+[2026-12-03 23:02:10] ubuntu@ubuntu-master$ hdfs fsck /project/recsys/raw 2>/dev/null | grep -E 'Status|Total size|Total blocks|Default replication|Average block replication'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+Status: HEALTHY
+ Total size:	643956713 B
+ Total blocks (validated):	6 (avg. block size 107326118 B)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Total size:	0 B
+[exit=0]
+[2026-12-03 23:02:14] ubuntu@ubuntu-master$ bash ~/project/run_spark.sh ~/project/10_ingest_eda.py > ~/project/logs/10_ingest_eda.log 2>&1; grep -E '^(==|   )' ~/project/logs/10_ingest_eda.log   (docker.exe exec -u ubuntu hw2-master bash -lc)
+== 적재: 평가 1132367건, 레시피 231637건, 사용자 226570명 (CSV -> Parquet 15.9초)
+== 점검: 결측 행 0, (사용자,레시피) 중복 0, 레시피 표에 없는 평가 대상 0, 기간 2000-01-25 ~ 2018-12-20
+== 별점 분포: 0점 60847건(5.4%), 1점 12818건(1.1%), 2점 14123건(1.2%), 3점 40855건(3.6%), 4점 187360건(16.5%), 5점 816364건(72.1%)
+== 사용자별 평가 수 구간 (사용자 수 / 평가 건수)
+   1      사용자  166256명 ( 73.4%)  평가  166256건 ( 14.7%)
+   2      사용자   22738명 ( 10.0%)  평가   45476건 (  4.0%)
+   3-4    사용자   14490명 (  6.4%)  평가   48614건 (  4.3%)
+   5-9    사용자   10600명 (  4.7%)  평가   68683건 (  6.1%)
+   10-19  사용자    5799명 (  2.6%)  평가   77830건 (  6.9%)
+   20-49  사용자    3932명 (  1.7%)  평가  118642건 ( 10.5%)
+   50+    사용자    2755명 (  1.2%)  평가  606866건 ( 53.6%)
+== 사용자별 평가 수: 평균 5.00, 분위수(50/75/90/99%) [1.0, 2.0, 5.0, 55.0]
+== 평가 2건 이상 사용자 60314명, 그중 평가 날짜가 2일 이상인 사용자 54861명
+== 평가가 1건뿐인 레시피 91953개, 상위 1% 레시피의 평가 비중 23.4%, 행렬 밀도 0.002158%
+== 비정형 텍스트: 리뷰 본문 1132202건(평균 278자, 합계 315백만 자), 조리 단계 평균 563자(합계 130백만 자), 설명 평균 200자(합계 45백만 자)
+[exit=0]
+[2026-12-03 23:02:54] ubuntu@ubuntu-master$ hdfs dfs -du -h /project/recsys/raw /project/recsys/parquet 2>/dev/null   (docker.exe exec -u ubuntu hw2-master bash -lc)
+333.2 M  999.7 M  /project/recsys/raw/RAW_interactions.csv
+280.9 M  842.6 M  /project/recsys/raw/RAW_recipes.csv
+9.2 M    27.6 M   /project/recsys/parquet/interactions
+114.8 M  344.4 M  /project/recsys/parquet/recipes
+194.4 M  583.2 M  /project/recsys/parquet/reviews
+[exit=0]

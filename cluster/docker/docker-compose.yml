@@ -1,0 +1,41 @@
+# HW2 클러스터 구성 (Master 1대 + Slave 3대)
+# 실험 때는 docker run으로 컨테이너 4대를 만들었다. 이 파일은 그 컨테이너의 설정(docker inspect)을
+# 그대로 옮겨 적은 것이다: 네트워크 hw2-hadoop-net(172.30.0.0/16), 고정 IP, 호스트 이름, --add-host 항목,
+# Master의 9870(NameNode UI)·8088(ResourceManager UI) 포트. 이 파일로 다시 띄워 보지는 않았다.
+# 사용: docker compose up -d --build  → 첫 실행에서만 Master에서 HDFS 포맷 (README의 "클러스터에서 재현" 참고)
+x-node: &node
+  image: hw2-hadoop:3.5.0
+  build: .
+
+services:
+  master:
+    <<: *node
+    container_name: hw2-master
+    hostname: ubuntu-master
+    ports: ["9870:9870", "8088:8088"]
+    extra_hosts: ["ubuntu-s1:172.30.0.11", "ubuntu-s2:172.30.0.12", "ubuntu-s3:172.30.0.13"]
+    networks: { hw2-hadoop-net: { ipv4_address: 172.30.0.10 } }
+  s1:
+    <<: *node
+    container_name: hw2-s1
+    hostname: ubuntu-s1
+    extra_hosts: ["ubuntu-master:172.30.0.10", "ubuntu-s2:172.30.0.12", "ubuntu-s3:172.30.0.13"]
+    networks: { hw2-hadoop-net: { ipv4_address: 172.30.0.11 } }
+  s2:
+    <<: *node
+    container_name: hw2-s2
+    hostname: ubuntu-s2
+    extra_hosts: ["ubuntu-master:172.30.0.10", "ubuntu-s1:172.30.0.11", "ubuntu-s3:172.30.0.13"]
+    networks: { hw2-hadoop-net: { ipv4_address: 172.30.0.12 } }
+  s3:
+    <<: *node
+    container_name: hw2-s3
+    hostname: ubuntu-s3
+    extra_hosts: ["ubuntu-master:172.30.0.10", "ubuntu-s1:172.30.0.11", "ubuntu-s2:172.30.0.12"]
+    networks: { hw2-hadoop-net: { ipv4_address: 172.30.0.13 } }
+
+networks:
+  hw2-hadoop-net:
+    name: hw2-hadoop-net
+    ipam:
+      config: [{ subnet: 172.30.0.0/16 }]

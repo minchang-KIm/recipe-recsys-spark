@@ -1,0 +1,398 @@
+{
+ "depth": 3,
+ "reps": 3,
+ "folds": 5,
+ "n_users": 52256,
+ "n_all_zero": 49803,
+ "n_tie_nonzero": 79,
+ "n_usable": 2374,
+ "label_counts": {
+  "pop": 932,
+  "cb": 257,
+  "als": 1185
+ },
+ "label_gap_sum": {
+  "pop": 307.7005170464241,
+  "cb": 137.36241150410572,
+  "als": 214.6509458598735
+ },
+ "features": {
+  "rating": [
+   "n_train",
+   "n_pos",
+   "mean_rating",
+   "avg_log_pop",
+   "span_days"
+  ],
+  "text": [
+   "n_terms",
+   "conc",
+   "mean_review_len",
+   "n_topics",
+   "topic_entropy",
+   "top_topic_share"
+  ]
+ },
+ "single": {
+  "pop": [
+   0.010513050533730998,
+   0.009906372129960544,
+   0.011131485593927584
+  ],
+  "cb": [
+   0.0026648156076768013,
+   0.002312442401625634,
+   0.003043652461087492
+  ],
+  "als": [
+   0.00874264326577453,
+   0.008189598515611208,
+   0.009325205880800273
+  ]
+ },
+ "single_cv": [
+  0.010513050533730998,
+  0.009906372129960544,
+  0.011131485593927584
+ ],
+ "single_pick": {
+  "pop": 15,
+  "cb": 0,
+  "als": 0
+ },
+ "oracle": [
+  0.017266698530924596,
+  0.016409075882994575,
+  0.018106758665973666
+ ],
+ "best_single": "pop",
+ "cv": {
+  "tree_n_train": {
+   "features": [
+    "n_train"
+   ],
+   "weighted": false,
+   "ndcg": [
+    0.010227128463685687,
+    0.00964914534718563,
+    0.010855947920900388
+   ],
+   "diff_vs_single": [
+    -0.0002859220700453125,
+    -0.0006605930573839187,
+    8.684970022283342e-05
+   ],
+   "rel_gain": -0.027196870130884936,
+   "per_rep": [
+    0.010335053912319007,
+    0.010253042920776102,
+    0.01009328855796195
+   ],
+   "captured": -0.042335944983233384,
+   "pick_share": {
+    "pop": 0.4698344049806083,
+    "cb": 0.0,
+    "als": 0.5301655950193918
+   },
+   "label_acc": 0.5214827295703454,
+   "users_better": 973,
+   "users_worse": 653
+  },
+  "tree_n_train_w": {
+   "features": [
+    "n_train"
+   ],
+   "weighted": true,
+   "ndcg": [
+    0.010459230049246714,
+    0.009867384942693515,
+    0.011065546548729736
+   ],
+   "diff_vs_single": [
+    -5.382048448428677e-05,
+    -0.0002631751785943701,
+    0.00015751844199308261
+   ],
+   "rel_gain": -0.005119397487114171,
+   "per_rep": [
+    0.010444685456667716,
+    0.010510265290187606,
+    0.010422739400884815
+   ],
+   "captured": -0.007969098257216138,
+   "pick_share": {
+    "pop": 0.7394557562767912,
+    "cb": 0.0,
+    "als": 0.26054424372320883
+   },
+   "label_acc": 0.4872226902555462,
+   "users_better": 791,
+   "users_worse": 515
+  },
+  "tree_rating": {
+   "features": [
+    "n_train",
+    "n_pos",
+    "mean_rating",
+    "avg_log_pop",
+    "span_days"
+   ],
+   "weighted": false,
+   "ndcg": [
+    0.009952105389164334,
+    0.009398660175200559,
+    0.010517788364800376
+   ],
+   "diff_vs_single": [
+    -0.0005609451445666666,
+    -0.0009698916783192249,
+    -0.0001248036901541561
+   ],
+   "rel_gain": -0.053357029224474925,
+   "per_rep": [
+    0.009927203503581894,
+    0.010046318179431822,
+    0.009882794484479285
+   ],
+   "captured": -0.0830580961281608,
+   "pick_share": {
+    "pop": 0.38751530924678507,
+    "cb": 0.0694912226985099,
+    "als": 0.542993468054705
+   },
+   "label_acc": 0.516147149677057,
+   "users_better": 1138,
+   "users_worse": 857
+  },
+  "tree_rating_w": {
+   "features": [
+    "n_train",
+    "n_pos",
+    "mean_rating",
+    "avg_log_pop",
+    "span_days"
+   ],
+   "weighted": true,
+   "ndcg": [
+    0.010378015377681092,
+    0.009789798422668345,
+    0.010967338156141126
+   ],
+   "diff_vs_single": [
+    -0.0001350351560499067,
+    -0.0004366849023810704,
+    0.0001685412728326913
+   ],
+   "rel_gain": -0.01284452648797302,
+   "per_rep": [
+    0.010218029733218736,
+    0.010718593723340561,
+    0.010197422676483985
+   ],
+   "captured": -0.01999440244827966,
+   "pick_share": {
+    "pop": 0.6803620636864667,
+    "cb": 0.09936976934068177,
+    "als": 0.2202681669728516
+   },
+   "label_acc": 0.4658803706823926,
+   "users_better": 939,
+   "users_worse": 756
+  },
+  "tree_all": {
+   "features": [
+    "n_train",
+    "n_pos",
+    "mean_rating",
+    "avg_log_pop",
+    "span_days",
+    "n_terms",
+    "conc",
+    "mean_review_len",
+    "n_topics",
+    "topic_entropy",
+    "top_topic_share"
+   ],
+   "weighted": false,
+   "ndcg": [
+    0.009678306755983922,
+    0.009139324353682027,
+    0.010241489514127837
+   ],
+   "diff_vs_single": [
+    -0.0008347437777470768,
+    -0.0013060069494334637,
+    -0.00034477039568208675
+   ],
+   "rel_gain": -0.07940071961690008,
+   "per_rep": [
+    0.00978015870050227,
+    0.009745190422085336,
+    0.009509571145364163
+   ],
+   "captured": -0.1235989465388106,
+   "pick_share": {
+    "pop": 0.29652735252092266,
+    "cb": 0.06913400694019188,
+    "als": 0.6343386405388854
+   },
+   "label_acc": 0.5169896096602078,
+   "users_better": 1192,
+   "users_worse": 896
+  },
+  "tree_all_w": {
+   "features": [
+    "n_train",
+    "n_pos",
+    "mean_rating",
+    "avg_log_pop",
+    "span_days",
+    "n_terms",
+    "conc",
+    "mean_review_len",
+    "n_topics",
+    "topic_entropy",
+    "top_topic_share"
+   ],
+   "weighted": true,
+   "ndcg": [
+    0.010452464369844656,
+    0.009881755779885872,
+    0.01104483588334078
+   ],
+   "diff_vs_single": [
+    -6.0586163886342694e-05,
+    -0.0004260539357541273,
+    0.0002993423364154023
+   ],
+   "rel_gain": -0.005762948032253122,
+   "per_rep": [
+    0.010438921365393216,
+    0.010393038584802086,
+    0.010525433159338666
+   ],
+   "captured": -0.008970879724782605,
+   "pick_share": {
+    "pop": 0.5847749540722597,
+    "cb": 0.11170009185548072,
+    "als": 0.30352495407225966
+   },
+   "label_acc": 0.5102499297950014,
+   "users_better": 993,
+   "users_worse": 735
+  }
+ },
+ "majority_acc": 0.392586352148273,
+ "by_bucket": {
+  "1": {
+   "users": 18494,
+   "single": 0.010379452551483283,
+   "tree_n_train": 0.010379452551483283,
+   "tree_n_train_w": 0.010379452551483283,
+   "tree_rating": 0.009227034810541287,
+   "tree_rating_w": 0.010358586580315169,
+   "tree_all": 0.008811848707308063,
+   "tree_all_w": 0.010215478233964728,
+   "oracle": 0.017951460520583648
+  },
+  "2": {
+   "users": 7894,
+   "single": 0.00991006842267168,
+   "tree_n_train": 0.008418450030103037,
+   "tree_n_train_w": 0.00991006842267168,
+   "tree_rating": 0.00904111666406583,
+   "tree_rating_w": 0.009409488531587178,
+   "tree_all": 0.008412443712602186,
+   "tree_all_w": 0.009806932658829304,
+   "oracle": 0.017341922246344392
+  },
+  "3-4": {
+   "users": 7303,
+   "single": 0.010134791529552595,
+   "tree_n_train": 0.009404039643388751,
+   "tree_n_train_w": 0.009750905917877098,
+   "tree_rating": 0.00961049797674179,
+   "tree_rating_w": 0.00970895635674421,
+   "tree_all": 0.009490783752609639,
+   "tree_all_w": 0.009794461694639378,
+   "oracle": 0.015878458086406116
+  },
+  "5-9": {
+   "users": 8046,
+   "single": 0.008742165603589867,
+   "tree_n_train": 0.007831457555230738,
+   "tree_n_train_w": 0.007772772581677226,
+   "tree_rating": 0.007996795152286932,
+   "tree_rating_w": 0.008352443923791761,
+   "tree_all": 0.007909693270831079,
+   "tree_all_w": 0.00812993730058478,
+   "oracle": 0.013718544535528112
+  },
+  "10-19": {
+   "users": 4911,
+   "single": 0.009458970245972202,
+   "tree_n_train": 0.010569856361565277,
+   "tree_n_train_w": 0.010569856361565277,
+   "tree_rating": 0.010559721086172391,
+   "tree_rating_w": 0.010093180367051693,
+   "tree_all": 0.0105508887585181,
+   "tree_all_w": 0.010130912201449748,
+   "oracle": 0.014917213869046349
+  },
+  "20-49": {
+   "users": 3355,
+   "single": 0.012361754408837144,
+   "tree_n_train": 0.013306342612792054,
+   "tree_n_train_w": 0.013011932977333754,
+   "tree_rating": 0.013308716237664116,
+   "tree_rating_w": 0.012769430503615913,
+   "tree_all": 0.013337293219596202,
+   "tree_all_w": 0.01335809263014191,
+   "oracle": 0.018855767030901676
+  },
+  "50+": {
+   "users": 2253,
+   "single": 0.020817468783186972,
+   "tree_n_train": 0.021205074083877073,
+   "tree_n_train_w": 0.020885777184509943,
+   "tree_rating": 0.020863137475758322,
+   "tree_rating_w": 0.020393275048846665,
+   "tree_all": 0.02079929779547989,
+   "tree_all_w": 0.02146083327605763,
+   "oracle": 0.03130840164857266
+  }
+ },
+ "final_tree": "DecisionTreeClassificationModel: uid=DecisionTreeClassifier_88c6e6656450, depth=3, numNodes=13, numClasses=3, numFeatures=11\n  If (n_pos <= 2.5)\n   If (n_terms <= 2.5)\n    -> pop\n   Else (n_terms > 2.5)\n    If (avg_log_pop <= 2.4384035862194096)\n     -> pop\n    Else (avg_log_pop > 2.4384035862194096)\n     -> als\n  Else (n_pos > 2.5)\n   If (avg_log_pop <= 1.9270845350985)\n    If (mean_review_len <= 215.2411971830986)\n     -> cb\n    Else (mean_review_len > 215.2411971830986)\n     -> pop\n   Else (avg_log_pop > 1.9270845350985)\n    If (topic_entropy <= 3.3243882232953017)\n     -> als\n    Else (topic_entropy > 3.3243882232953017)\n     -> pop\n",
+ "importances": {
+  "n_train": 0.0,
+  "n_pos": 0.48155489089489745,
+  "mean_rating": 0.0,
+  "avg_log_pop": 0.21243535455777546,
+  "span_days": 0.0,
+  "n_terms": 0.24821392657417202,
+  "conc": 0.0,
+  "mean_review_len": 0.024773930164590965,
+  "n_topics": 0.0,
+  "topic_entropy": 0.033021897808564085,
+  "top_topic_share": 0.0
+ },
+ "final_tree_w": "DecisionTreeClassificationModel: uid=DecisionTreeClassifier_28a17fd94e03, depth=3, numNodes=11, numClasses=3, numFeatures=11\n  If (span_days <= 3.5)\n   If (n_terms <= 6.5)\n    -> pop\n   Else (n_terms > 6.5)\n    If (avg_log_pop <= 4.614393071733263)\n     -> cb\n    Else (avg_log_pop > 4.614393071733263)\n     -> pop\n  Else (span_days > 3.5)\n   If (topic_entropy <= 1.0473204694130311)\n    -> pop\n   Else (topic_entropy > 1.0473204694130311)\n    If (span_days <= 85.5)\n     -> pop\n    Else (span_days > 85.5)\n     -> als\n",
+ "importances_w": {
+  "n_train": 0.0,
+  "n_pos": 0.0,
+  "mean_rating": 0.0,
+  "avg_log_pop": 0.2033170466844095,
+  "span_days": 0.4427854348467959,
+  "n_terms": 0.2902837271658011,
+  "conc": 0.0,
+  "mean_review_len": 0.0,
+  "n_topics": 0.0,
+  "topic_entropy": 0.06361379130299365,
+  "top_topic_share": 0.0
+ },
+ "sec": {
+  "load": 5.8,
+  "cross_validation": 65.2,
+  "bootstrap": 16.3
+ }
+}

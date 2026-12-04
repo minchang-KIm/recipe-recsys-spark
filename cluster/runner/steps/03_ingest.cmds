@@ -1,0 +1,10 @@
+!echo ==== [3] 수집·저장: Food.com 원본 CSV를 HDFS에 올리고 Parquet로 변환
+@master ls -l ~/project/data/*.csv; head -2 ~/project/data/RAW_interactions.csv | cut -c1-150
+@master hdfs dfs -mkdir -p /project/recsys/raw && hdfs dfs -put -f ~/project/data/RAW_recipes.csv ~/project/data/RAW_interactions.csv /project/recsys/raw/ 2>/dev/null; hdfs dfs -ls /project/recsys/raw 2>/dev/null
+@master hdfs fsck /project/recsys/raw 2>/dev/null | grep -E 'Status|Total size|Total blocks|Default replication|Average block replication'
+!cap 03_hdfs_put
+!clear
+!echo ==== [3] Parquet 변환, 결측·중복 점검, 기초 통계 (10_ingest_eda.py)
+@master bash ~/project/run_spark.sh ~/project/10_ingest_eda.py > ~/project/logs/10_ingest_eda.log 2>&1; grep -E '^(==|   )' ~/project/logs/10_ingest_eda.log
+@master hdfs dfs -du -h /project/recsys/raw /project/recsys/parquet 2>/dev/null
+!cap 04_ingest_eda

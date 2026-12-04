@@ -1,0 +1,5 @@
+!echo ==== [12] 데모용 모델 내보내기: 보고서 설정으로 학습 구간 모델을 다시 만들고 브라우저용 파일로 저장 (50_export_demo.py)
+@master bash ~/project/run_spark.sh ~/project/50_export_demo.py > ~/project/logs/50_export_demo.log 2>&1; rc=$?; grep -E '^(==|LAP)|Error:' ~/project/logs/50_export_demo.log; exit $rc
+@master du -sh ~/project/results/demo_export; ls -l ~/project/results/demo_export | awk 'NR>1 {printf "%-20s %10s\n", $9, $5}' | paste - -
+docker.exe cp hw2-master:/home/ubuntu/project/results/demo_export results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/50_export_demo.log logs/ && echo "copied: $(ls results/demo_export | wc -l) files"
+!cap 15_demo_export

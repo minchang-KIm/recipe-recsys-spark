@@ -1,0 +1,143 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 00:21:02 INFO SparkContext: Running Spark version 4.1.1
+26/12/05 00:21:02 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/05 00:21:02 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/05 00:21:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 00:21:02 INFO ResourceUtils: ==============================================================
+26/12/05 00:21:02 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/05 00:21:02 INFO ResourceUtils: ==============================================================
+26/12/05 00:21:02 INFO SparkContext: Submitted application: recsys-50-export-demo
+26/12/05 00:21:03 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/05 00:21:03 INFO Utils: Successfully started service 'sparkDriver' on port 42481.
+26/12/05 00:21:03 INFO SparkEnv: Registering MapOutputTracker
+26/12/05 00:21:03 INFO SparkEnv: Registering BlockManagerMaster
+26/12/05 00:21:03 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/05 00:21:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/05 00:21:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/05 00:21:03 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-41b50a58-218e-403b-8124-f9810eb070e0
+26/12/05 00:21:03 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/05 00:21:03 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/05 00:21:03 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/05 00:21:03 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 512, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/05 00:21:03 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/05 00:21:03 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/05 00:21:03 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/05 00:21:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/05 00:21:03 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ubuntu-master/172.30.0.10:8032
+26/12/05 00:21:04 INFO Configuration: resource-types.xml not found
+26/12/05 00:21:04 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/05 00:21:04 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
+26/12/05 00:21:04 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/05 00:21:04 INFO Client: Setting up container launch context for our AM
+26/12/05 00:21:04 INFO Client: Setting up the launch environment for our AM container
+26/12/05 00:21:04 INFO Client: Preparing resources for our AM container
+26/12/05 00:21:04 INFO Client: Source and destination file systems are the same. Not copying hdfs:/project/spark-jars.zip
+26/12/05 00:21:04 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796389780506_0014/pyspark.zip
+26/12/05 00:21:04 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796389780506_0014/py4j-0.10.9.9-src.zip
+26/12/05 00:21:04 INFO Client: Uploading resource file:/tmp/spark-cc05644d-169c-4145-9660-70bd6dd11c71/__spark_conf__12853309989788912202.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796389780506_0014/__spark_conf__.zip
+26/12/05 00:21:04 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/05 00:21:04 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/05 00:21:04 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/05 00:21:04 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/05 00:21:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/05 00:21:04 INFO Client: Submitting application application_1796389780506_0014 to ResourceManager
+26/12/05 00:21:04 INFO YarnClientImpl: Submitted application application_1796389780506_0014
+26/12/05 00:21:05 INFO Client: Application report for application_1796389780506_0014 (state: ACCEPTED)
+26/12/05 00:21:05 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796397664495
+	 final status: UNDEFINED
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796389780506_0014/
+	 user: ubuntu
+26/12/05 00:21:06 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.spark.deploy.yarn.AmIpFilter, Map(PROXY_HOSTS -> ubuntu-master, PROXY_URI_BASES -> http://ubuntu-master:8088/proxy/application_1796389780506_0014), /proxy/application_1796389780506_0014
+26/12/05 00:21:07 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/05 00:21:07 INFO Client: Application report for application_1796389780506_0014 (state: RUNNING)
+26/12/05 00:21:07 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 172.30.0.13
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796397664495
+	 final status: UNDEFINED
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796389780506_0014/
+	 user: ubuntu
+26/12/05 00:21:07 INFO YarnClientSchedulerBackend: Application application_1796389780506_0014 has started running.
+26/12/05 00:21:07 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39445.
+26/12/05 00:21:07 INFO NettyBlockTransferService: Server created on ubuntu-master:39445
+26/12/05 00:21:07 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/05 00:21:07 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ubuntu-master, 39445, None)
+26/12/05 00:21:07 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-master:39445 with 2.2 GiB RAM, BlockManagerId(driver, ubuntu-master, 39445, None)
+26/12/05 00:21:07 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ubuntu-master, 39445, None)
+26/12/05 00:21:07 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ubuntu-master, 39445, None)
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /jobs: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /jobs/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /jobs/job: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/stage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/pool: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/taskThreadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/taskThreadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /storage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /storage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /environment: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /environment/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /executors: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /executors/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /static: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /api: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /metrics: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:07 INFO ServerInfo: Adding filter to /metrics/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/05 00:21:09 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.13:42916) with ID 2, ResourceProfileId 0
+26/12/05 00:21:09 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s3:39969 with 1048.8 MiB RAM, BlockManagerId(2, ubuntu-s3, 39969, None)
+26/12/05 00:21:09 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.12:60712) with ID 3, ResourceProfileId 0
+26/12/05 00:21:09 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.11:45534) with ID 1, ResourceProfileId 0
+26/12/05 00:21:10 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/05 00:21:10 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s2:43427 with 1048.8 MiB RAM, BlockManagerId(3, ubuntu-s2, 43427, None)
+26/12/05 00:21:10 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s1:34575 with 1048.8 MiB RAM, BlockManagerId(1, ubuntu-s1, 34575, None)
+LAP split            8.1 s
+LAP als             11.8 s
+LAP als_check        8.5 s
+26/12/05 00:21:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/05 00:21:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/05 00:21:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/05 00:21:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/05 00:21:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+LAP cb_vocab         1.1 s
+LAP recipes          4.7 s
+LAP users            1.6 s
+LAP review_lr       26.0 s
+== 학습 구간 928401건으로 다시 학습 (ALS rank=8 alpha=0.1 reg=0.05, 시드 7)
+== ALS 요인: 레시피 194933개, 사용자 177548명
+== 폴드인 검증: 사용자 500명, Spark 요인과의 최대 차이 1.45e-08, 최소 코사인 1.000000 (요인이 0에 가까운 사용자 69명 제외)
+== 보고서 ALS 추천 목록과 일치율: 사용자 300명, 100.0%
+== 콘텐츠 기반 사전(재료·태그, 문서 빈도 0.03 이하): 8333개
+== 레시피 231637건 (ALS 요인 있음 194933, 학습 구간 평가 있음 208596)
+== 비슷한 사용자 후보(4점 이상 5건 이상): 17978명
+== 리뷰 분류기: 사전 34802개, 검증 AUC 0.9927 (보고서 15_review_text.py와 같은 설정)
+== 저장: /home/ubuntu/project/results/demo_export bucket_ci.json, cb_vocab.parquet, eda.json, experiment.json, meta.json, recipe_text.json, recipes.parquet, review_lr.parquet, review_text.json, tree.json, users.parquet, validation.json

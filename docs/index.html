@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냉장고 레시피 추천 데모 · Spark 추천 기법 비교</title>
+<meta name="description" content="Food.com 평가 113만 건으로 학습한 인기 기반·콘텐츠 기반·협업 필터링(ALS) 추천과 기법 선택 기준(Decision Tree)을 브라우저에서 직접 돌려 보는 데모">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="icons/cooked_rice.svg">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>냉장고 레시피 추천 데모</h1>
+    <p>Food.com 평가 1,132,367건으로 Hadoop·Spark 클러스터에서 학습한 모델을 브라우저에서 그대로 계산합니다. 냉장고에 재료를 넣고, 요리하고, 평가해 보세요.</p>
+  </div>
+  <nav class="links">
+    <label class="preset">예시 사용자
+      <select id="preset"><option value="">선택</option></select>
+    </label>
+    <button class="ghost" id="btn-about">이 데모는</button>
+    <a class="ghost" href="https://github.com/minchang-KIm/recipe-recsys-spark" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <!-- 왼쪽: 냉장고 -->
+  <section class="col col-fridge">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>냉장고</h2>
+        <span class="muted" id="fridge-count"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="staples" checked> 소금·후추·물·설탕·식용유는 늘 있음</label>
+      <div class="btn-row">
+        <button id="fridge-example">예시 냉장고</button>
+        <button id="fridge-pantry">자주 쓰는 양념 넣기</button>
+        <button id="fridge-clear">비우기</button>
+      </div>
+      <input type="search" id="item-search" placeholder="식재료 찾기 (예: 두부, 감자)">
+      <div class="chips" id="cat-tabs"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="note">재료 이름은 Food.com 재료 문자열 14,942종을 한국 마트 식재료 170개에 대응시킨 것입니다. 수량은 요리할 때마다 줄어듭니다.</p>
+    </div>
+  </section>
+
+  <!-- 가운데: 추천과 기록 -->
+  <section class="col col-main">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>지금 만들 수 있는 요리</h2>
+        <span class="muted" id="rec-status"></span>
+      </div>
+      <div class="controls">
+        <div class="seg" id="mode">
+          <button data-m="auto" class="on">자동 (선택 기준)</button>
+          <button data-m="pop">인기 기반</button>
+          <button data-m="cb">콘텐츠 기반</button>
+          <button data-m="als">협업 필터링</button>
+        </div>
+        <label>부족한 재료
+          <select id="allow"><option value="0">0개</option><option value="1" selected>1개까지</option><option value="2">2개까지</option></select>
+        </label>
+        <label>조리 시간
+          <select id="minutes"><option value="0">전체</option><option value="30">30분 이내</option><option value="60">1시간 이내</option></select>
+        </label>
+      </div>
+      <div id="rec-why" class="why"></div>
+      <ol class="recs" id="recs"></ol>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>내 기록</h2>
+        <span class="muted" id="hist-count"></span>
+      </div>
+      <p class="note">별점과 날짜를 바꾸거나, 먹지 않은 요리도 검색해서 평가해 보세요. 오른쪽 그래프가 바로 다시 계산됩니다.</p>
+      <div class="search-add">
+        <input type="search" id="recipe-search" placeholder="레시피 이름으로 찾아 평가 추가 (영문, 예: lasagna)">
+        <ul id="search-results" class="search-results"></ul>
+      </div>
+      <table class="hist">
+        <thead><tr><th>날짜</th><th>레시피</th><th>별점</th><th>리뷰</th><th title="리뷰 본문 분류기가 계산한 긍정 확률">어조</th><th></th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table>
+      <div class="btn-row"><button id="hist-clear">기록 비우기</button></div>
+    </div>
+  </section>
+
+  <!-- 오른쪽: 그래프 -->
+  <section class="col col-side">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>어떤 기법이 추천하고 있나</h2>
+        <div class="seg small" id="tree-kind">
+          <button data-t="w" class="on">가중 트리</button>
+          <button data-t="u">가중치 없는 트리</button>
+        </div>
+      </div>
+      <div id="method-badge" class="badge-row"></div>
+      <div id="tree" class="chart"></div>
+      <div id="tree-note" class="note"></div>
+      <table class="feat" id="feat"></table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>평가 수 구간별 정확도와 내 위치</h2></div>
+      <div id="bucket" class="chart"></div>
+      <p class="note" id="bucket-note"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>나와 취향이 비슷한 사용자</h2></div>
+      <div id="map" class="chart map"></div>
+      <ol id="neighbors" class="neighbors"></ol>
+      <p class="note" id="map-note"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>내 취향 분포</h2></div>
+      <h3>별점</h3>
+      <div id="dist-rating" class="chart"></div>
+      <h3>좋아한 요리의 음식 범주 (KMeans 군집 40개)</h3>
+      <div id="dist-cluster" class="chart"></div>
+      <h3>콘텐츠 기반 프로필 상위 항목 (재료·태그 TF-IDF)</h3>
+      <div id="dist-terms" class="chart"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>데이터: Food.com Recipes and Interactions (B. P. Majumder et al., EMNLP-IJCNLP 2019, Kaggle 공개). 학술용 데모로 레시피 이름·재료 목록과 학습된 모델 값만 담았고 리뷰 본문은 담지 않았습니다. 아이콘: Microsoft Fluent Emoji (MIT). 차트: D3.js (ISC).</p>
+  <p>모든 계산은 이 브라우저 안에서만 이뤄지며 기록은 이 브라우저(localStorage)에만 저장됩니다.</p>
+</footer>
+
+<!-- 요리·평가 대화상자 -->
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h3 id="dlg-title"></h3>
+    <p class="muted" id="dlg-sub"></p>
+    <div id="dlg-use"></div>
+    <fieldset class="stars" id="dlg-stars">
+      <legend>별점</legend>
+      <label><input type="radio" name="rating" value="5" checked> 5</label>
+      <label><input type="radio" name="rating" value="4"> 4</label>
+      <label><input type="radio" name="rating" value="3"> 3</label>
+      <label><input type="radio" name="rating" value="2"> 2</label>
+      <label><input type="radio" name="rating" value="1"> 1</label>
+      <label title="Food.com에서 별점 없이 리뷰만 남긴 경우(0점)와 같습니다"><input type="radio" name="rating" value="0"> 별점 없이 리뷰만</label>
+    </fieldset>
+    <label class="block">리뷰 <span class="muted">(영어로 쓰면 리뷰 분류기가 어조를 계산합니다)</span>
+      <textarea id="dlg-review" rows="3" placeholder="예: Delicious and easy, my family loved it!"></textarea>
+    </label>
+    <div class="btn-row small">
+      <button type="button" data-ex="Delicious and easy, my family loved it! Will make again.">긍정 예시</button>
+      <button type="button" data-ex="Way too salty and bland at the same time. Sorry, not good.">부정 예시</button>
+      <span id="dlg-tone" class="tone"></span>
+    </div>
+    <label class="block">날짜 <span class="muted">(활동 기간 특성 span_days 계산에 쓰임)</span>
+      <input type="date" id="dlg-date">
+    </label>
+    <div class="btn-row end">
+      <button value="cancel" formnovalidate>취소</button>
+      <button value="ok" class="primary" id="dlg-ok">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="about">
+  <form method="dialog">
+    <h3>이 데모가 계산하는 것</h3>
+    <div id="about-body"></div>
+    <div class="btn-row end"><button value="close" class="primary">닫기</button></div>
+  </form>
+</dialog>
+
+<div id="loading" class="loading">모델 파일을 불러오는 중입니다…</div>
+<script src="vendor/d3.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[2026-12-03 23:03:36] ubuntu@ubuntu-master$ bash ~/project/run_spark.sh ~/project/15_review_text.py > ~/project/logs/15_review_text.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/15_review_text.log   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP tokenize        14.3 s
+LAP train           19.4 s
+LAP evaluate         3.6 s
+LAP score            3.6 s
+== 리뷰 1132202건 토큰화 (평균 47.7단어), 단어 사전 34655개(단어+연속 두 단어)
+== 학습: 부정(1~2점) 21597건, 긍정(5점 표본) 86150건 / 검증 26737건
+== 검증 성능: AUC 0.9925, 긍정 재현율 0.973, 부정 재현율 0.965, 균형 정확도 0.969
+== 별점별로 긍정으로 분류된 리뷰 비율 (학습에 쓰지 않은 리뷰)
+   별점               리뷰 수     긍정 비율       강한 긍정       강한 부정
+   1-2점(검증용)        5340      3.5%        0.6%       72.1%
+   0점              60847     66.4%       36.1%       11.3%
+   3점              40852     25.5%        7.2%       42.5%
+   4점             187333     83.4%       49.9%        3.8%
+   5점(검증용)         21397     97.3%       75.6%        0.2%
+== 부정 쪽 계수가 큰 표현: not, bland, sorry, ok, disappointed, way too, terrible, awful, horrible, maybe, dry, worst
+== 긍정 쪽 계수가 큰 표현: delicious, great, thanks, excellent, wonderful, loved, perfect, used, yummy, awesome, fantastic, amazing
+[exit=0]

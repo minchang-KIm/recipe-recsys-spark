@@ -1,0 +1,4 @@
+!echo ==== [2] Spark on YARN 동작 확인 (실행기 3개, JDK 21, 모든 실행기의 pandas UDF)
+@master grep -vE '^#|^$' ~/project/run_spark.sh
+@master bash ~/project/run_spark.sh ~/project/05_smoke.py 2>&1 | grep -E 'SMOKE|Exception'
+!cap 02_spark_on_yarn

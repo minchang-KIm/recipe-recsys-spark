@@ -1,0 +1,33 @@
+[2026-12-04 22:31:18] ubuntu@ubuntu-master$ EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/20_experiment.py 0 > ~/project/logs/20_experiment.log 2>&1; rc=$?; grep -E '^(==|   [^ ]|LAP)|Error:' ~/project/logs/20_experiment.log; exit $rc   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP split           12.8 s
+LAP pop              5.4 s
+LAP als             99.7 s
+LAP load_terms       3.6 s
+LAP content         13.4 s
+LAP profile          1.1 s
+LAP eval             7.7 s
+== 분할: 학습 928401건 + 평가 203966건(그중 4점 이상 184021건), 평가 대상 사용자 52256명 / 전체 226570명
+== 정답 레시피 중 학습 구간에 한 번도 나오지 않은 것: 24628건 (13.4%)
+== 설정: ALS rank=8 alpha=0.1 / 콘텐츠 기반 필드=it maxDF=0.03 (단어 8333개, 레시피-단어 쌍 1747430개)
+== 전체 정확도 (사용자 52256명 평균, 괄호는 NDCG@10의 95% 신뢰구간)
+   기법   Recall@10  NDCG@10                     적중 사용자  추천 목록 있는 사용자  추천된 레시피 종류
+   pop    0.0194     0.0105 (0.0099~0.0111)     3.41%        52256명                 48개 (0.02%)
+   cb     0.0040     0.0027 (0.0023~0.0030)     0.51%        49461명             105173개 (45.40%)
+   als    0.0143     0.0087 (0.0082~0.0093)     2.84%        49494명                135개 (0.06%)
+== 세 기법 모두 0점인 사용자 95.3%, 사용자마다 가장 좋은 기법을 골랐을 때(상한) NDCG@10 0.0173
+== 학습 구간 평가 수 구간별 NDCG@10
+   구간     사용자   pop     cb      als     모두0점
+   1        18494  0.0104  0.0044  0.0066   96.9%
+   2         7894  0.0099  0.0039  0.0074   96.8%
+   3-4       7303  0.0101  0.0012  0.0095   97.1%
+   5-9       8046  0.0087  0.0012  0.0079   97.1%
+   10-19     4911  0.0095  0.0004  0.0106   94.7%
+   20-49     3355  0.0124  0.0006  0.0133   88.6%
+   50+       2253  0.0208  0.0021  0.0212   76.3%
+[exit=0]
+[2026-12-04 22:33:56] ubuntu@ubuntu-master$ hdfs dfs -du -h /project/recsys/results 2>/dev/null   (docker.exe exec -u ubuntu hw2-master bash -lc)
+781.9 K  2.3 M   /project/recsys/results/recs_als
+4.1 M    12.4 M  /project/recsys/results/recs_cb
+468.9 K  1.4 M   /project/recsys/results/recs_pop
+2.2 M    6.5 M   /project/recsys/results/user_table
+[exit=0]

@@ -1,0 +1,11 @@
+# 파이프라인: 클러스터 노드에 설치한 버전 (cluster/setup/02_install_python.sh)
+pyspark==4.1.1
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+# 그림 (40_plots.py, Master에만 설치)
+matplotlib
+seaborn
+# 데모 검사 (tests/check_demo.py). 설치 뒤 python -m playwright install chromium
+playwright

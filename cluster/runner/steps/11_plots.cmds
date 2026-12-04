@@ -1,0 +1,11 @@
+!echo ==== [11] 시각화: matplotlib, seaborn 그래프 생성 (40_plots.py), 결과 파일 회수
+@master python3 ~/project/40_plots.py 2>&1 | tail -1; ls -l ~/project/results | grep -E 'fig_|json|csv' | awk '{printf "%-22s %9s\n", $9, $5}' | paste - - - -
+docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+@master yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22
+!cap 12_plots
+!open http://localhost:9870/dfshealth.html#tab-datanode
+!sleep 7
+!cap 13_namenode_ui Namenode
+!open http://localhost:8088/cluster/apps
+!sleep 7
+!cap 14_resourcemanager_ui Applications

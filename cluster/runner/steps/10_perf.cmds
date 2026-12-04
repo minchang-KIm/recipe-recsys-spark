@@ -1,0 +1,4 @@
+!echo ==== [10] 성능 평가: 실행기 수 1~3개(2회 반복), 조인 방식 대 pandas UDF 방식 (25_perf.py)
+@master for r in 1 2; do for n in 1 2 3; do NEXEC=$n EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py scale $r 2>&1 | grep '^PERF'; done; done
+@master EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py bench 5000 2>&1 | grep '^PERF'
+!cap 11_perf

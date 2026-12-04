@@ -1,0 +1,774 @@
+{
+ "k_candidates": [
+  10,
+  20,
+  30,
+  40
+ ],
+ "tokens_per_recipe": {
+  "w": 61.117071106947506,
+  "i": 9.078787067696439,
+  "t": 17.879609043460242
+ },
+ "vocab": {
+  "w": 23585,
+  "i": 7986,
+  "t": 497
+ },
+ "vocab_total": 32068,
+ "recipe_terms_rows": 20292578,
+ "cluster_docs": 231637,
+ "cluster_vocab": 16491,
+ "k_scan": [
+  {
+   "k": 10,
+   "silhouette": 0.01122258123719822,
+   "cost": 179507.3606964358
+  },
+  {
+   "k": 20,
+   "silhouette": 0.015284123908561664,
+   "cost": 174698.16881272185
+  },
+  {
+   "k": 30,
+   "silhouette": 0.016795613791339523,
+   "cost": 171408.95822258395
+  },
+  {
+   "k": 40,
+   "silhouette": 0.01819521062835224,
+   "cost": 169422.1212962152
+  }
+ ],
+ "k": 40,
+ "silhouette": 0.01819521062835224,
+ "clusters": [
+  {
+   "cluster": 0,
+   "size": 8198,
+   "top_terms": [
+    "t:desserts",
+    "w:chocolate",
+    "t:candy",
+    "t:puddings-and-mousses",
+    "t:chocolate",
+    "w:pudding",
+    "w:vanilla",
+    "w:milk",
+    "w:sugar",
+    "w:cream",
+    "w:dessert",
+    "w:saucepan"
+   ]
+  },
+  {
+   "cluster": 1,
+   "size": 6110,
+   "top_terms": [
+    "w:soy",
+    "t:asian",
+    "i:soy sauce",
+    "w:wok",
+    "w:sesame",
+    "w:fry",
+    "w:ginger",
+    "i:sesame oil",
+    "w:sauce",
+    "w:rice",
+    "t:chinese",
+    "i:cornstarch"
+   ]
+  },
+  {
+   "cluster": 2,
+   "size": 8925,
+   "top_terms": [
+    "w:cheese",
+    "t:appetizers",
+    "t:lunch",
+    "w:slices",
+    "w:bread",
+    "w:spread",
+    "w:slice",
+    "t:cheese",
+    "t:sandwiches",
+    "w:sheet",
+    "w:top",
+    "t:eggs-dairy"
+   ]
+  },
+  {
+   "cluster": 3,
+   "size": 4254,
+   "top_terms": [
+    "t:bar-cookies",
+    "t:cookies-and-brownies",
+    "w:bars",
+    "t:desserts",
+    "w:brownies",
+    "w:chocolate",
+    "t:brownies",
+    "w:squares",
+    "t:for-large-groups",
+    "w:cool",
+    "w:spread",
+    "t:chocolate"
+   ]
+  },
+  {
+   "cluster": 4,
+   "size": 3497,
+   "top_terms": [
+    "w:yeast",
+    "w:rise",
+    "w:knead",
+    "t:yeast",
+    "w:dough",
+    "t:breads",
+    "w:doubled",
+    "i:warm water",
+    "w:floured",
+    "w:punch",
+    "i:active dry yeast",
+    "w:warm"
+   ]
+  },
+  {
+   "cluster": 5,
+   "size": 2298,
+   "top_terms": [
+    "w:patties",
+    "w:burgers",
+    "w:burger",
+    "w:grill",
+    "w:buns",
+    "t:ground-beef",
+    "w:shape",
+    "i:hamburger buns",
+    "t:beef",
+    "w:patty",
+    "w:bun",
+    "t:meat"
+   ]
+  },
+  {
+   "cluster": 6,
+   "size": 3100,
+   "top_terms": [
+    "t:fish",
+    "w:fish",
+    "t:seafood",
+    "w:fillets",
+    "t:saltwater-fish",
+    "t:freshwater-fish",
+    "w:flakes",
+    "w:tilapia",
+    "t:main-dish",
+    "w:easily",
+    "w:lemon",
+    "w:fillet"
+   ]
+  },
+  {
+   "cluster": 7,
+   "size": 2550,
+   "top_terms": [
+    "t:pancakes-and-waffles",
+    "w:pancakes",
+    "t:breakfast",
+    "w:pancake",
+    "w:batter",
+    "w:griddle",
+    "i:baking powder",
+    "w:syrup",
+    "w:waffles",
+    "w:waffle",
+    "i:eggs",
+    "i:milk"
+   ]
+  },
+  {
+   "cluster": 8,
+   "size": 8333,
+   "top_terms": [
+    "t:condiments-etc",
+    "t:sauces",
+    "t:savory-sauces",
+    "t:15-minutes-or-less",
+    "t:low-protein",
+    "t:3-steps-or-less",
+    "t:low-cholesterol",
+    "w:jars",
+    "t:low-saturated-fat",
+    "t:low-fat",
+    "w:sauce",
+    "t:5-ingredients-or-less"
+   ]
+  },
+  {
+   "cluster": 9,
+   "size": 10220,
+   "top_terms": [
+    "t:soups-stews",
+    "w:soup",
+    "w:simmer",
+    "w:broth",
+    "w:bring",
+    "w:boil",
+    "w:pot",
+    "i:onion",
+    "w:reduce",
+    "w:stock",
+    "w:celery",
+    "w:onion"
+   ]
+  },
+  {
+   "cluster": 10,
+   "size": 5765,
+   "top_terms": [
+    "t:pies-and-tarts",
+    "w:pie",
+    "t:pies",
+    "w:crust",
+    "t:desserts",
+    "t:cheesecake",
+    "w:cheesecake",
+    "i:cream cheese",
+    "w:filling",
+    "w:cream",
+    "w:whipped",
+    "w:beat"
+   ]
+  },
+  {
+   "cluster": 11,
+   "size": 6942,
+   "top_terms": [
+    "t:potatoes",
+    "w:potatoes",
+    "w:potato",
+    "t:side-dishes",
+    "t:vegetables",
+    "i:potatoes",
+    "w:tender",
+    "t:low-protein",
+    "w:mash",
+    "w:mashed",
+    "t:yams-sweet-potatoes",
+    "w:dish"
+   ]
+  },
+  {
+   "cluster": 12,
+   "size": 8395,
+   "top_terms": [
+    "t:ground-beef",
+    "t:beef",
+    "i:ground beef",
+    "w:beef",
+    "w:ground",
+    "t:meat",
+    "w:meat",
+    "i:onion",
+    "t:main-dish",
+    "i:lean ground beef",
+    "w:drain",
+    "w:onion"
+   ]
+  },
+  {
+   "cluster": 13,
+   "size": 6395,
+   "top_terms": [
+    "t:beverages",
+    "t:low-fat",
+    "t:low-protein",
+    "t:low-sodium",
+    "t:5-ingredients-or-less",
+    "t:low-cholesterol",
+    "t:low-saturated-fat",
+    "t:fruit",
+    "t:healthy",
+    "t:15-minutes-or-less",
+    "t:low-calorie",
+    "w:ice"
+   ]
+  },
+  {
+   "cluster": 14,
+   "size": 4519,
+   "top_terms": [
+    "t:cocktails",
+    "t:beverages",
+    "w:ice",
+    "w:glass",
+    "t:for-1-or-2",
+    "t:15-minutes-or-less",
+    "w:cocktail",
+    "w:drink",
+    "w:shaker",
+    "t:5-ingredients-or-less",
+    "t:3-steps-or-less",
+    "t:number-of-servings"
+   ]
+  },
+  {
+   "cluster": 15,
+   "size": 1362,
+   "top_terms": [
+    "t:bread-machine",
+    "w:machine",
+    "t:yeast",
+    "w:cycle",
+    "i:bread flour",
+    "t:small-appliance",
+    "w:order",
+    "t:breads",
+    "w:bread",
+    "w:manufacturer",
+    "w:select",
+    "i:yeast"
+   ]
+  },
+  {
+   "cluster": 16,
+   "size": 721,
+   "top_terms": [
+    "i:sauerkraut",
+    "w:sauerkraut",
+    "w:reuben",
+    "i:caraway seed",
+    "w:caraway",
+    "w:kraut",
+    "t:pork",
+    "i:swiss cheese",
+    "w:corned",
+    "t:meat",
+    "i:thousand island dressing",
+    "i:corned beef"
+   ]
+  },
+  {
+   "cluster": 17,
+   "size": 5544,
+   "top_terms": [
+    "t:breakfast",
+    "t:eggs",
+    "w:eggs",
+    "t:eggs-dairy",
+    "i:eggs",
+    "w:breakfast",
+    "t:omelets-and-frittatas",
+    "t:brunch",
+    "w:egg",
+    "t:cheese",
+    "w:cheese",
+    "w:brunch"
+   ]
+  },
+  {
+   "cluster": 18,
+   "size": 5352,
+   "top_terms": [
+    "t:shellfish",
+    "t:shrimp",
+    "t:seafood",
+    "w:shrimp",
+    "i:shrimp",
+    "t:crab",
+    "w:crab",
+    "w:garlic",
+    "w:pink",
+    "t:main-dish",
+    "t:appetizers",
+    "i:large shrimp"
+   ]
+  },
+  {
+   "cluster": 19,
+   "size": 7895,
+   "top_terms": [
+    "w:cookies",
+    "t:cookies-and-brownies",
+    "w:cookie",
+    "t:drop-cookies",
+    "t:desserts",
+    "w:drop",
+    "i:baking soda",
+    "w:sheet",
+    "w:dough",
+    "w:vanilla",
+    "w:sheets",
+    "w:apart"
+   ]
+  },
+  {
+   "cluster": 20,
+   "size": 10371,
+   "top_terms": [
+    "t:chicken",
+    "t:poultry",
+    "w:chicken",
+    "t:chicken-breasts",
+    "t:meat",
+    "w:breasts",
+    "t:main-dish",
+    "i:boneless skinless chicken breasts",
+    "w:breast",
+    "w:dish",
+    "w:skillet",
+    "t:low-carb"
+   ]
+  },
+  {
+   "cluster": 21,
+   "size": 4098,
+   "top_terms": [
+    "i:mayonnaise",
+    "w:mayonnaise",
+    "w:salad",
+    "t:salads",
+    "t:sandwiches",
+    "w:mayo",
+    "t:lunch",
+    "w:lettuce",
+    "w:sandwich",
+    "i:celery",
+    "i:hard-boiled eggs",
+    "w:chill"
+   ]
+  },
+  {
+   "cluster": 22,
+   "size": 3000,
+   "top_terms": [
+    "t:smoothies",
+    "t:beverages",
+    "w:blender",
+    "w:smoothie",
+    "t:15-minutes-or-less",
+    "t:for-1-or-2",
+    "w:blend",
+    "t:food-processor-blender",
+    "i:banana",
+    "t:shakes",
+    "t:small-appliance",
+    "t:3-steps-or-less"
+   ]
+  },
+  {
+   "cluster": 23,
+   "size": 9515,
+   "top_terms": [
+    "w:pork",
+    "t:pork",
+    "t:meat",
+    "w:meat",
+    "t:main-dish",
+    "w:chops",
+    "w:roast",
+    "t:beef",
+    "t:4-hours-or-less",
+    "w:pepper",
+    "t:pork-chops",
+    "w:brown"
+   ]
+  },
+  {
+   "cluster": 24,
+   "size": 6939,
+   "top_terms": [
+    "w:casserole",
+    "t:casseroles",
+    "w:dish",
+    "t:oven",
+    "w:cheese",
+    "t:side-dishes",
+    "i:cheddar cheese",
+    "w:bake",
+    "w:quart",
+    "w:degrees",
+    "t:equipment",
+    "t:60-minutes-or-less"
+   ]
+  },
+  {
+   "cluster": 25,
+   "size": 8563,
+   "top_terms": [
+    "t:pasta",
+    "w:pasta",
+    "t:pasta-rice-and-grains",
+    "i:parmesan cheese",
+    "w:parmesan",
+    "w:drain",
+    "w:package",
+    "w:according",
+    "w:directions",
+    "w:cheese",
+    "t:italian",
+    "t:main-dish"
+   ]
+  },
+  {
+   "cluster": 26,
+   "size": 5764,
+   "top_terms": [
+    "t:quick-breads",
+    "t:breads",
+    "w:muffins",
+    "w:muffin",
+    "t:muffins",
+    "i:baking powder",
+    "i:baking soda",
+    "w:batter",
+    "w:dry",
+    "w:flour",
+    "w:powder",
+    "w:bake"
+   ]
+  },
+  {
+   "cluster": 27,
+   "size": 4124,
+   "top_terms": [
+    "t:snacks",
+    "t:lunch",
+    "w:snack",
+    "t:granola-and-porridge",
+    "t:5-ingredients-or-less",
+    "t:15-minutes-or-less",
+    "t:breakfast",
+    "w:container",
+    "w:store",
+    "t:number-of-servings",
+    "t:kid-friendly",
+    "w:cereal"
+   ]
+  },
+  {
+   "cluster": 28,
+   "size": 4411,
+   "top_terms": [
+    "t:indian",
+    "w:curry",
+    "t:asian",
+    "t:curries",
+    "w:coriander",
+    "w:turmeric",
+    "w:ginger",
+    "w:rice",
+    "w:indian",
+    "w:cumin",
+    "i:turmeric",
+    "w:paste"
+   ]
+  },
+  {
+   "cluster": 29,
+   "size": 9431,
+   "top_terms": [
+    "t:cakes",
+    "w:cake",
+    "t:desserts",
+    "w:batter",
+    "i:eggs",
+    "w:beat",
+    "w:vanilla",
+    "w:frosting",
+    "w:sugar",
+    "w:eggs",
+    "i:baking powder",
+    "w:clean"
+   ]
+  },
+  {
+   "cluster": 30,
+   "size": 5904,
+   "top_terms": [
+    "t:crock-pot-slow-cooker",
+    "w:crock",
+    "w:cooker",
+    "w:slow",
+    "w:hours",
+    "w:pot",
+    "w:low",
+    "t:equipment",
+    "t:meat",
+    "w:crockpot",
+    "w:cook",
+    "t:main-dish"
+   ]
+  },
+  {
+   "cluster": 31,
+   "size": 5865,
+   "top_terms": [
+    "w:dough",
+    "w:roll",
+    "w:floured",
+    "w:surface",
+    "w:sheet",
+    "t:breads",
+    "w:cut",
+    "w:pastry",
+    "w:golden",
+    "w:knead",
+    "t:rolls-biscuits",
+    "w:biscuits"
+   ]
+  },
+  {
+   "cluster": 32,
+   "size": 9675,
+   "top_terms": [
+    "t:salads",
+    "w:salad",
+    "w:dressing",
+    "w:toss",
+    "t:salad-dressings",
+    "w:vinegar",
+    "t:15-minutes-or-less",
+    "t:3-steps-or-less",
+    "t:vegetables",
+    "w:whisk",
+    "i:red onion",
+    "i:olive oil"
+   ]
+  },
+  {
+   "cluster": 33,
+   "size": 771,
+   "top_terms": [
+    "w:wings",
+    "i:chicken wings",
+    "t:wings",
+    "t:chicken",
+    "t:poultry",
+    "w:wing",
+    "t:appetizers",
+    "w:chicken",
+    "t:meat",
+    "w:buffalo",
+    "i:soy sauce",
+    "w:sauce"
+   ]
+  },
+  {
+   "cluster": 34,
+   "size": 2250,
+   "top_terms": [
+    "w:banana",
+    "w:bananas",
+    "i:bananas",
+    "t:bananas",
+    "t:tropical-fruit",
+    "t:fruit",
+    "i:baking soda",
+    "w:loaf",
+    "t:breads",
+    "t:quick-breads",
+    "i:banana",
+    "t:desserts"
+   ]
+  },
+  {
+   "cluster": 35,
+   "size": 3688,
+   "top_terms": [
+    "t:saltwater-fish",
+    "t:fish",
+    "t:seafood",
+    "t:salmon",
+    "w:salmon",
+    "t:tuna",
+    "w:tuna",
+    "i:salmon fillets",
+    "w:fish",
+    "i:tuna",
+    "t:main-dish",
+    "i:salmon"
+   ]
+  },
+  {
+   "cluster": 36,
+   "size": 11224,
+   "top_terms": [
+    "t:side-dishes",
+    "t:low-calorie",
+    "t:low-cholesterol",
+    "t:vegetables",
+    "t:healthy-2",
+    "t:low-protein",
+    "w:tender",
+    "t:low-saturated-fat",
+    "t:low-sodium",
+    "t:healthy",
+    "t:low-in-something",
+    "t:vegetarian"
+   ]
+  },
+  {
+   "cluster": 37,
+   "size": 5785,
+   "top_terms": [
+    "t:dips",
+    "t:appetizers",
+    "w:dip",
+    "t:spreads",
+    "w:crackers",
+    "i:cream cheese",
+    "t:15-minutes-or-less",
+    "w:chips",
+    "t:cheese",
+    "w:cheese",
+    "t:3-steps-or-less",
+    "t:eggs-dairy"
+   ]
+  },
+  {
+   "cluster": 38,
+   "size": 3987,
+   "top_terms": [
+    "t:apples",
+    "w:apples",
+    "w:apple",
+    "t:fruit",
+    "i:apples",
+    "w:cinnamon",
+    "t:cobblers-and-crisps",
+    "i:cinnamon",
+    "t:desserts",
+    "t:low-protein",
+    "w:sugar",
+    "i:brown sugar"
+   ]
+  },
+  {
+   "cluster": 39,
+   "size": 5897,
+   "top_terms": [
+    "w:grill",
+    "w:marinade",
+    "t:grilling",
+    "t:barbecue",
+    "w:marinate",
+    "w:grilled",
+    "w:turning",
+    "t:meat",
+    "w:bag",
+    "w:hours",
+    "w:steak",
+    "i:soy sauce"
+   ]
+  }
+ ],
+ "sec": {
+  "tokenize": 24.7,
+  "vocab_idf": 25.1,
+  "topic_vec": 21.4,
+  "kmeans": 121.9
+ }
+}

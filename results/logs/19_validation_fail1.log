@@ -1,0 +1,330 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/03 23:08:36 INFO SparkContext: Running Spark version 4.1.1
+26/12/03 23:08:36 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/03 23:08:36 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/03 23:08:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/03 23:08:36 INFO ResourceUtils: ==============================================================
+26/12/03 23:08:36 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/03 23:08:36 INFO ResourceUtils: ==============================================================
+26/12/03 23:08:36 INFO SparkContext: Submitted application: recsys-19-validation
+26/12/03 23:08:36 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/03 23:08:36 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/03 23:08:36 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/03 23:08:36 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/03 23:08:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/03 23:08:36 INFO Utils: Successfully started service 'sparkDriver' on port 33161.
+26/12/03 23:08:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/03 23:08:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/03 23:08:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/03 23:08:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/03 23:08:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/03 23:08:36 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b14a2684-88b9-4c0c-be43-f425340fda71
+26/12/03 23:08:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/03 23:08:36 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/03 23:08:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/03 23:08:37 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1800, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1200, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/03 23:08:37 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/03 23:08:37 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/03 23:08:37 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/03 23:08:37 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ubuntu-master/172.30.0.10:8032
+26/12/03 23:08:37 INFO Configuration: resource-types.xml not found
+26/12/03 23:08:37 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/03 23:08:37 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
+26/12/03 23:08:37 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/03 23:08:37 INFO Client: Setting up container launch context for our AM
+26/12/03 23:08:37 INFO Client: Setting up the launch environment for our AM container
+26/12/03 23:08:37 INFO Client: Preparing resources for our AM container
+26/12/03 23:08:37 INFO Client: Source and destination file systems are the same. Not copying hdfs:/project/spark-jars.zip
+26/12/03 23:08:37 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796304506982_0006/pyspark.zip
+26/12/03 23:08:37 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796304506982_0006/py4j-0.10.9.9-src.zip
+26/12/03 23:08:37 INFO Client: Uploading resource file:/tmp/spark-9472da65-1805-4584-929f-29d2e4e0c046/__spark_conf__577932367338125657.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796304506982_0006/__spark_conf__.zip
+26/12/03 23:08:37 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/03 23:08:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/03 23:08:37 INFO Client: Submitting application application_1796304506982_0006 to ResourceManager
+26/12/03 23:08:37 INFO YarnClientImpl: Submitted application application_1796304506982_0006
+26/12/03 23:08:38 INFO Client: Application report for application_1796304506982_0006 (state: ACCEPTED)
+26/12/03 23:08:38 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796306917883
+	 final status: UNDEFINED
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796304506982_0006/
+	 user: ubuntu
+26/12/03 23:08:39 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.spark.deploy.yarn.AmIpFilter, Map(PROXY_HOSTS -> ubuntu-master, PROXY_URI_BASES -> http://ubuntu-master:8088/proxy/application_1796304506982_0006), /proxy/application_1796304506982_0006
+26/12/03 23:08:39 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/03 23:08:39 INFO Client: Application report for application_1796304506982_0006 (state: RUNNING)
+26/12/03 23:08:39 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 172.30.0.11
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796306917883
+	 final status: UNDEFINED
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796304506982_0006/
+	 user: ubuntu
+26/12/03 23:08:39 INFO YarnClientSchedulerBackend: Application application_1796304506982_0006 has started running.
+26/12/03 23:08:39 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39665.
+26/12/03 23:08:39 INFO NettyBlockTransferService: Server created on ubuntu-master:39665
+26/12/03 23:08:39 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/03 23:08:39 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ubuntu-master, 39665, None)
+26/12/03 23:08:39 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-master:39665 with 2.2 GiB RAM, BlockManagerId(driver, ubuntu-master, 39665, None)
+26/12/03 23:08:39 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ubuntu-master, 39665, None)
+26/12/03 23:08:39 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ubuntu-master, 39665, None)
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /jobs: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /jobs/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /jobs/job: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/stage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/pool: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/taskThreadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/taskThreadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /storage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /storage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /environment: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /environment/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /executors: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /executors/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /static: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /api: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /metrics: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:40 INFO ServerInfo: Adding filter to /metrics/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:08:42 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.11:56234) with ID 3, ResourceProfileId 0
+26/12/03 23:08:42 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.13:56028) with ID 2, ResourceProfileId 0
+26/12/03 23:08:42 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.12:35326) with ID 1, ResourceProfileId 0
+26/12/03 23:08:42 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/03 23:08:42 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s1:33815 with 540.0 MiB RAM, BlockManagerId(3, ubuntu-s1, 33815, None)
+26/12/03 23:08:42 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s2:44991 with 540.0 MiB RAM, BlockManagerId(1, ubuntu-s2, 44991, None)
+26/12/03 23:08:42 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s3:41969 with 540.0 MiB RAM, BlockManagerId(2, ubuntu-s3, 41969, None)
+LAP split           10.8 s
+LAP pop              3.3 s
+.. pop                        NDCG@10 0.0087
+.. als rank=8   alpha=0.1     NDCG@10 0.0082
+.. als rank=8   alpha=1       NDCG@10 0.0077
+.. als rank=8   alpha=10      NDCG@10 0.0075
+.. als rank=8   alpha=40      NDCG@10 0.0068
+.. als rank=16  alpha=0.1     NDCG@10 0.0066
+.. als rank=16  alpha=1       NDCG@10 0.0068
+.. als rank=16  alpha=10      NDCG@10 0.0060
+.. als rank=16  alpha=40      NDCG@10 0.0062
+.. als rank=32  alpha=0.1     NDCG@10 0.0065
+.. als rank=32  alpha=1       NDCG@10 0.0073
+.. als rank=32  alpha=10      NDCG@10 0.0071
+.. als rank=32  alpha=40      NDCG@10 0.0055
+.. als rank=64  alpha=0.1     NDCG@10 0.0050
+.. als rank=64  alpha=1       NDCG@10 0.0064
+.. als rank=64  alpha=10      NDCG@10 0.0072
+.. als rank=64  alpha=40      NDCG@10 0.0062
+LAP als_grid       830.8 s
+LAP load_terms       4.1 s
+26/12/03 23:22:54 WARN TaskSetManager: Lost task 1.0 in stage 7435.0 (TID 14302) (ubuntu-s3 executor 2): org.apache.spark.api.python.PythonException: Traceback (most recent call last):
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 3369, in main
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 2888, in read_udfs
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 1305, in read_single_udf
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker_util.py", line 64, in read_command
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 173, in _read_with_length
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 473, in loads
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'recsys_common'
+
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.handlePythonException(PythonRunner.scala:645)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:130)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+26/12/03 23:22:55 ERROR TaskSetManager: Task 0 in stage 7435.0 failed 4 times; aborting job
+26/12/03 23:22:55 WARN TaskSetManager: Lost task 3.3 in stage 7435.0 (TID 14313) (ubuntu-s3 executor 2): TaskKilled (Stage cancelled: Job aborted due to stage failure: Task 0 in stage 7435.0 failed 4 times, most recent failure: Lost task 0.3 in stage 7435.0 (TID 14311) (ubuntu-s3 executor 2): org.apache.spark.api.python.PythonException: Traceback (most recent call last):
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 3369, in main
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 2888, in read_udfs
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 1305, in read_single_udf
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker_util.py", line 64, in read_command
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 173, in _read_with_length
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 473, in loads
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'recsys_common'
+
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.handlePythonException(PythonRunner.scala:645)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:130)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Driver stacktrace:)
+26/12/03 23:22:55 WARN TaskSetManager: Lost task 2.3 in stage 7435.0 (TID 14312) (ubuntu-s3 executor 2): TaskKilled (Stage cancelled: Job aborted due to stage failure: Task 0 in stage 7435.0 failed 4 times, most recent failure: Lost task 0.3 in stage 7435.0 (TID 14311) (ubuntu-s3 executor 2): org.apache.spark.api.python.PythonException: Traceback (most recent call last):
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 3369, in main
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 2888, in read_udfs
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 1305, in read_single_udf
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker_util.py", line 64, in read_command
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 173, in _read_with_length
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 473, in loads
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'recsys_common'
+
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.handlePythonException(PythonRunner.scala:645)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:130)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:596)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:716)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:719)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Driver stacktrace:)
+Traceback (most recent call last):
+  File "/home/ubuntu/project/19_validation.py", line 52, in <module>
+    nd, rc = score(content_recs(lists, bc, K, topt, NPARTS))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/project/19_validation.py", line 24, in score
+    r = user_metrics(recs, truth, users, name).agg(F.avg("ndcg_" + name), F.avg("recall_" + name)).first()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 964, in first
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 959, in head
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 961, in head
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 460, in take
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+  File "/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 3369, in main
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 2888, in read_udfs
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 1305, in read_single_udf
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker_util.py", line 64, in read_command
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 173, in _read_with_length
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 473, in loads
+pyspark.errors.exceptions.captured.PythonException: 
+  An exception was thrown from the Python worker. Please see the stack trace below.
+Traceback (most recent call last):
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 3369, in main
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 2888, in read_udfs
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker.py", line 1305, in read_single_udf
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/worker_util.py", line 64, in read_command
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 173, in _read_with_length
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+  File "/data/HDFS/tmp/nm-local-dir/usercache/ubuntu/appcache/application_1796304506982_0006/container_1796304506982_0006_01_000003/pyspark.zip/pyspark/serializers.py", line 473, in loads
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'recsys_common'
+

@@ -1,0 +1,42 @@
+[2026-12-03 23:00:44] mck@MCK$ docker.exe ps --filter name=hw2- --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+NAMES        IMAGE              STATUS
+hw2-s3       hw2-hadoop:3.5.0   Up 32 minutes
+hw2-s2       hw2-hadoop:3.5.0   Up 32 minutes
+hw2-s1       hw2-hadoop:3.5.0   Up 32 minutes
+hw2-master   hw2-hadoop:3.5.0   Up 32 minutes
+[exit=0]
+[2026-12-03 23:00:44] ubuntu@ubuntu-master$ jps | sort -k2   (docker.exe exec -u ubuntu hw2-master bash -lc)
+2228 Jps
+175 NameNode
+713 ResourceManager
+438 SecondaryNameNode
+[exit=0]
+[2026-12-03 23:00:45] ubuntu@ubuntu-master$ hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|^Name:' ; yarn node -list 2>/dev/null | grep -E 'Total Nodes|RUNNING'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+Live datanodes (3):
+Name: 172.30.0.11:9866 (ubuntu-s1)
+Name: 172.30.0.12:9866 (ubuntu-s2)
+Name: 172.30.0.13:9866 (ubuntu-s3)
+Total Nodes:3
+ ubuntu-s1:38737	        RUNNING	   ubuntu-s1:8042	                           0
+ ubuntu-s2:35167	        RUNNING	   ubuntu-s2:8042	                           0
+ ubuntu-s3:38671	        RUNNING	   ubuntu-s3:8042	                           0
+[exit=0]
+[2026-12-03 23:00:47] ubuntu@ubuntu-master$ grep -E -A1 'memory-mb|cpu-vcores|dfs.replication' $HADOOP_HOME/etc/hadoop/yarn-site.xml $HADOOP_HOME/etc/hadoop/hdfs-site.xml | grep -oE '<name>[^<]+</name><value>[^<]+</value>' | sed 's/<name>//; s/<\/name><value>/ = /; s/<\/value>//'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+yarn.nodemanager.resource.memory-mb = 4096
+yarn.nodemanager.resource.cpu-vcores = 2
+yarn.scheduler.minimum-allocation-mb = 512
+dfs.replication = 3
+dfs.namenode.name.dir = file:///data/HDFS/namenode
+[exit=0]
+[2026-12-03 23:00:47] ubuntu@ubuntu-master$ /usr/lib/jvm/java-25-openjdk-amd64/bin/java -version 2>&1 | head -1; /usr/lib/jvm/java-21-openjdk-amd64/bin/java -version 2>&1 | head -1; hadoop version 2>/dev/null | head -1   (docker.exe exec -u ubuntu hw2-master bash -lc)
+openjdk version "25.0.4.1" 2026-08-18
+openjdk version "21.0.13.1" 2026-11-17
+Hadoop 3.5.0
+[exit=0]
+[2026-12-03 23:00:47] ubuntu@ubuntu-master$ for h in ubuntu-master ubuntu-s1 ubuntu-s2 ubuntu-s3; do ssh $h 'echo "$(hostname): $(python3 -c "import sys,numpy,pandas,pyarrow,scipy;print(\"python\",sys.version.split()[0],\"numpy\",numpy.__version__,\"pandas\",pandas.__version__,\"pyarrow\",pyarrow.__version__,\"scipy\",scipy.__version__)")"'; done; python3 -c 'import pyspark;print("pyspark", pyspark.__version__, "(master)")'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+ubuntu-master: python 3.12.3 numpy 2.5.5 pandas 3.1.1 pyarrow 26.0.1 scipy 1.18.1
+ubuntu-s1: python 3.12.3 numpy 2.5.5 pandas 3.1.1 pyarrow 26.0.1 scipy 1.18.1
+ubuntu-s2: python 3.12.3 numpy 2.5.5 pandas 3.1.1 pyarrow 26.0.1 scipy 1.18.1
+ubuntu-s3: python 3.12.3 numpy 2.5.5 pandas 3.1.1 pyarrow 26.0.1 scipy 1.18.1
+pyspark 4.1.1 (master)
+[exit=0]

@@ -1,0 +1,8 @@
+!echo ==== [1] 실행 환경: HW2에서 구축한 Docker 기반 Hadoop 클러스터 (Master 1대, Slave 3대)
+docker.exe ps --filter name=hw2- --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+@master jps | sort -k2
+@master hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|^Name:' ; yarn node -list 2>/dev/null | grep -E 'Total Nodes|RUNNING'
+@master grep -E -A1 'memory-mb|cpu-vcores|dfs.replication' $HADOOP_HOME/etc/hadoop/yarn-site.xml $HADOOP_HOME/etc/hadoop/hdfs-site.xml | grep -oE '<name>[^<]+</name><value>[^<]+</value>' | sed 's/<name>//; s/<\/name><value>/ = /; s/<\/value>//'
+@master /usr/lib/jvm/java-25-openjdk-amd64/bin/java -version 2>&1 | head -1; /usr/lib/jvm/java-21-openjdk-amd64/bin/java -version 2>&1 | head -1; hadoop version 2>/dev/null | head -1
+@master for h in ubuntu-master ubuntu-s1 ubuntu-s2 ubuntu-s3; do ssh $h 'echo "$(hostname): $(python3 -c "import sys,numpy,pandas,pyarrow,scipy;print(\"python\",sys.version.split()[0],\"numpy\",numpy.__version__,\"pandas\",pandas.__version__,\"pyarrow\",pyarrow.__version__,\"scipy\",scipy.__version__)")"'; done; python3 -c 'import pyspark;print("pyspark", pyspark.__version__, "(master)")'
+!cap 01_cluster_env

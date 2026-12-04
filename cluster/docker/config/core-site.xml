@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- HDFS 마스터(NameNode) 주소 -->
+  <property><name>fs.defaultFS</name><value>hdfs://ubuntu-master:9000</value></property>
+  <property><name>hadoop.tmp.dir</name><value>/data/HDFS/tmp</value></property>
+</configuration>

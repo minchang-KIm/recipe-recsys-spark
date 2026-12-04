@@ -1,0 +1,22 @@
+sha256:ee51d4820eb81d5aa6cb58e620d7dcc85ce8135b92683e7be13284388d86abc1 2026-11-06T09:13:48.119967383Z 3181230080
+ENTRYPOINT ["/entrypoint.sh"]
+EXPOSE [22/tcp 8042/tcp 8088/tcp 9864/tcp 9870/tcp]
+WORKDIR /home/ubuntu
+RUN |1 HADOOP_VERSION=3.5.0 /bin/sh -c chmod +x /entrypoint.sh # buildkit
+COPY entrypoint.sh /entrypoint.sh # buildkit
+RUN |1 HADOOP_VERSION=3.5.0 /bin/sh -c sed -n '/### HW2 Hadoop env/,$p' /home/ubuntu/.bashrc > /etc/profile.d/hadoop.sh # buildkit
+USER root
+RUN |1 HADOOP_VERSION=3.5.0 /bin/sh -c { echo '';       echo '### HW2 Hadoop env';       echo 'export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64';       echo 'export HADOOP_HOME=/opt/hadoop';       echo 'export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop';       echo 'export HADOOP_MAPRED_HOME=$HADOOP_HOME';       echo 'export HADOOP_HDFS_HOME=$HADOOP_HOME';       echo 'export YARN_HOME=$HADOOP_HOME';       echo 'export PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH';     } >> /home/ubuntu/.bashrc     && mkdir -p /home/ubuntu/.ssh && chmod 700 /home/ubuntu/.ssh     && ssh-keygen -t ed25519 -N '' -f /home/ubuntu/.ssh/id_ed25519 -q     && cp /home/ubuntu/.ssh/id_ed25519.pub /home/ubuntu/.ssh/authorized_keys     && chmod 600 /home/ubuntu/.ssh/authorized_keys # buildkit
+USER ubuntu
+COPY --chown=ubuntu:ubuntu config/ /opt/hadoop/etc/hadoop/ # buildkit
+RUN |1 HADOOP_VERSION=3.5.0 /bin/sh -c tar -xzf /tmp/hadoop-${HADOOP_VERSION}.tar.gz -C /opt     && rm /tmp/hadoop-${HADOOP_VERSION}.tar.gz     && ln -sfn /opt/hadoop-${HADOOP_VERSION} /opt/hadoop     && rm -rf /opt/hadoop/share/doc     && mkdir -p /data/HDFS     && chown -R ubuntu:ubuntu /opt/hadoop-${HADOOP_VERSION} /opt/hadoop /data # buildkit
+COPY hadoop-3.5.0.tar.gz /tmp/ # buildkit
+ARG HADOOP_VERSION=3.5.0
+RUN /bin/sh -c echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ubuntu && chmod 440 /etc/sudoers.d/ubuntu     && mkdir -p /run/sshd # buildkit
+RUN /bin/sh -c apt-get update && apt-get install -y --no-install-recommends         openjdk-25-jdk-headless openssh-server openssh-client sudo nano         net-tools iputils-ping rsync procps less tzdata ca-certificates     && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone     && rm -rf /var/lib/apt/lists/* # buildkit
+ENV DEBIAN_FRONTEND=noninteractive TZ=Asia/Seoul
+/bin/sh -c #(nop)  CMD ["/bin/bash"]
+/bin/sh -c #(nop) ADD file:eed88e94d6aa7c9da62836e137f889e03988c1a6b237b0cedb6ca666dfaa98ea in / 
+/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04
+/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH
+/bin/sh -c #(nop)  ARG RELEASE

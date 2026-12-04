@@ -1,0 +1,32 @@
+[2026-12-03 23:04:39] ubuntu@ubuntu-master$ bash ~/project/run_spark.sh ~/project/18_recipe_text.py 10,20,30,40 > ~/project/logs/18_recipe_text.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/18_recipe_text.log   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP tokenize        24.7 s
+LAP vocab_idf       25.1 s
+LAP topic_vec       21.4 s
+   k=10 실루엣 0.0112
+   k=20 실루엣 0.0153
+   k=30 실루엣 0.0168
+   k=40 실루엣 0.0182
+LAP kmeans         121.9 s
+== 레시피 231637건 토큰화: 레시피당 평균 단어 61.1개, 재료 9.1개, 태그 17.9개 (중복 제거 후)
+== 단어 사전(5개 이상 레시피에 등장): 전체 32068개 = 단어 23585 + 재료 7986 + 태그 497, 레시피-단어 쌍 20292578개
+== 군집용 벡터: 레시피 231637건, 단어 16491개 (TF-IDF, 길이 1로 정규화)
+== KMeans 실루엣(코사인): k=10 0.0112, k=20 0.0153, k=30 0.0168, k=40 0.0182 -> k=40 선택
+== 군집별 레시피 수와 대표 단어 (큰 순서로 12개)
+   #36  11224건  side-dishes, low-calorie, low-cholesterol, vegetables, healthy-2, low-protein, tender
+   #20  10371건  chicken, poultry, chicken, chicken-breasts, meat, breasts, main-dish
+   #9   10220건  soups-stews, soup, simmer, broth, bring, boil, pot
+   #32   9675건  salads, salad, dressing, toss, salad-dressings, vinegar, 15-minutes-or-less
+   #23   9515건  pork, pork, meat, meat, main-dish, chops, roast
+   #29   9431건  cakes, cake, desserts, batter, eggs, beat, vanilla
+   #2    8925건  cheese, appetizers, lunch, slices, bread, spread, slice
+   #25   8563건  pasta, pasta, pasta-rice-and-grains, parmesan cheese, parmesan, drain, package
+   #12   8395건  ground-beef, beef, ground beef, beef, ground, meat, meat
+   #8    8333건  condiments-etc, sauces, savory-sauces, 15-minutes-or-less, low-protein, 3-steps-or-less, low-cholesterol
+   #0    8198건  desserts, chocolate, candy, puddings-and-mousses, chocolate, pudding, vanilla
+   #19   7895건  cookies, cookies-and-brownies, cookie, drop-cookies, desserts, drop, baking soda
+[exit=0]
+[2026-12-03 23:08:03] ubuntu@ubuntu-master$ hdfs dfs -du -h /project/recsys/features 2>/dev/null   (docker.exe exec -u ubuntu hw2-master bash -lc)
+1.1 M    3.2 M    /project/recsys/features/recipe_cluster
+38.4 M   115.2 M  /project/recsys/features/recipe_terms
+472.1 K  1.4 M    /project/recsys/features/vocab
+[exit=0]

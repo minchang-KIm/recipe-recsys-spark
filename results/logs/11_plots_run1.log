@@ -1,0 +1,21 @@
+[2026-12-04 22:48:33] ubuntu@ubuntu-master$ python3 ~/project/40_plots.py 2>&1 | tail -1; ls -l ~/project/results | grep -E 'fig_|json|csv' | awk '{print $5, $9}' | column -c 160   (docker.exe exec -u ubuntu hw2-master bash -lc)
+saved: fig_0_pipeline.png, fig_a_data.png, fig_b_review.png, fig_c_clusters.png, fig_d_validation.png, fig_e_bucket.png, fig_f_methods.png, fig_g_tree.png, fig_h_perf.png
+bash: line 1: column: command not found
+[exit=127]
+[2026-12-04 22:48:39] mck@MCK$ docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+results: 26 files, logs: 22 files
+[exit=0]
+[2026-12-04 22:48:39] ubuntu@ubuntu-master$ yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22   (docker.exe exec -u ubuntu hw2-master bash -lc)
+application_1796389780506_0001 recsys-05-smoke SUCCEEDED 100%
+application_1796389780506_0002 recsys-19-validation SUCCEEDED 100%
+application_1796389780506_0003 recsys-20-experiment SUCCEEDED 100%
+application_1796389780506_0004 recsys-30-tree SUCCEEDED 100%
+application_1796389780506_0005 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0006 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0007 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0008 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0009 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0010 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0011 recsys-25-perf-bench SUCCEEDED 100%
+application_1796389780506_0012 recsys-30-tree SUCCEEDED 100%
+[exit=0]

@@ -1,0 +1,1 @@
+{"executors": 3, "users": 5000, "topt": 25, "max_df": 0.03, "vocab": 8333, "join_rows": 168845592, "sec_join": 104.19696760177612, "sec_udf": 3.489706516265869, "speedup": 29.858375515563758, "recs_join": 47370, "recs_udf": 47370, "same_pairs": 47338, "overlap": 0.9993244669622123}

@@ -1,0 +1,12 @@
+[2026-12-04 22:35:19] ubuntu@ubuntu-master$ for r in 1 2; do for n in 1 2 3; do NEXEC=$n EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py scale $r 2>&1 | grep '^PERF'; done; done   (docker.exe exec -u ubuntu hw2-master bash -lc)
+PERF scale executors=1 round=1 users=52256 content_udf=17.2s als_fit=9.0s review_vocab=46.2s (vocab=60000)
+PERF scale executors=2 round=1 users=52256 content_udf=14.9s als_fit=9.1s review_vocab=27.0s (vocab=60000)
+PERF scale executors=3 round=1 users=52256 content_udf=12.7s als_fit=9.1s review_vocab=23.2s (vocab=60000)
+PERF scale executors=1 round=2 users=52256 content_udf=18.4s als_fit=9.5s review_vocab=47.3s (vocab=60000)
+PERF scale executors=2 round=2 users=52256 content_udf=15.0s als_fit=9.0s review_vocab=26.6s (vocab=60000)
+PERF scale executors=3 round=2 users=52256 content_udf=12.7s als_fit=9.3s review_vocab=21.0s (vocab=60000)
+[exit=0]
+[2026-12-04 22:43:51] ubuntu@ubuntu-master$ EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py bench 5000 2>&1 | grep '^PERF'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+PERF bench users=5000 executors=3  조인 방식 104.2s (조인 결과 168845592행)  |  UDF 방식 3.5s  |  29.9배
+PERF bench 두 방식의 추천 목록 일치: 47338 / 47370 (99.9%)
+[exit=0]

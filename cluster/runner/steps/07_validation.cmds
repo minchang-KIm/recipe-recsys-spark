@@ -1,0 +1,3 @@
+!echo ==== [7] 모델 선택: 검증용 분할로 ALS 설정과 콘텐츠 기반 변형 선택 (19_validation.py, 검증 사용자 10,000명)
+@master EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/19_validation.py 10000 > ~/project/logs/19_validation.log 2>&1; rc=$?; grep -E '^(==|   [^ ]|LAP)|Error:' ~/project/logs/19_validation.log; exit $rc
+!cap 08_validation

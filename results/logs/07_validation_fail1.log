@@ -1,0 +1,58 @@
+[2026-12-03 23:08:34] ubuntu@ubuntu-master$ EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/19_validation.py 10000 > ~/project/logs/19_validation.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/19_validation.log   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP split           10.8 s
+LAP pop              3.3 s
+LAP als_grid       830.8 s
+LAP load_terms       4.1 s
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    nd, rc = score(content_recs(lists, bc, K, topt, NPARTS))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    r = user_metrics(recs, truth, users, name).agg(F.avg("ndcg_" + name), F.avg("recall_" + name)).first()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    func, profiler, deserializer, serializer = read_udfs(pickleSer, infile, eval_type)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    arg_offsets, udf = read_single_udf(
+                       ^^^^^^^^^^^^^^^^
+    f, return_type = read_command(pickleSer, infile)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    command = serializer._read_with_length(file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return self.loads(obj)
+           ^^^^^^^^^^^^^^^
+    return cloudpickle.loads(obj, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[exit=0]

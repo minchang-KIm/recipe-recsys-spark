@@ -1,0 +1,3 @@
+!echo ==== [5] 비정형 텍스트 분석 1: 리뷰 본문 분류 - 토큰화, IDF, 로지스틱 회귀 (15_review_text.py)
+@master bash ~/project/run_spark.sh ~/project/15_review_text.py > ~/project/logs/15_review_text.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/15_review_text.log
+!cap 06_review_text

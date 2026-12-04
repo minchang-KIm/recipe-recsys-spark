@@ -1,0 +1,4 @@
+!echo ==== [8] 모델링·평가: 세 가지 추천 기법을 평가용 분할로 비교 (20_experiment.py, 평가 대상 사용자 전체)
+@master EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/20_experiment.py 0 > ~/project/logs/20_experiment.log 2>&1; rc=$?; grep -E '^(==|   [^ ]|LAP)|Error:' ~/project/logs/20_experiment.log; exit $rc
+@master hdfs dfs -du -h /project/recsys/results 2>/dev/null
+!cap 09_experiment

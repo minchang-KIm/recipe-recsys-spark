@@ -1,0 +1,30 @@
+[2026-12-05 00:20:59] ubuntu@ubuntu-master$ bash ~/project/run_spark.sh ~/project/50_export_demo.py > ~/project/logs/50_export_demo.log 2>&1; rc=$?; grep -E '^(==|LAP)|Error:' ~/project/logs/50_export_demo.log; exit $rc   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP split            8.1 s
+LAP als             11.8 s
+LAP als_check        8.5 s
+LAP cb_vocab         1.1 s
+LAP recipes          4.7 s
+LAP users            1.6 s
+LAP review_lr       26.0 s
+== 학습 구간 928401건으로 다시 학습 (ALS rank=8 alpha=0.1 reg=0.05, 시드 7)
+== ALS 요인: 레시피 194933개, 사용자 177548명
+== 폴드인 검증: 사용자 500명, Spark 요인과의 최대 차이 1.45e-08, 최소 코사인 1.000000 (요인이 0에 가까운 사용자 69명 제외)
+== 보고서 ALS 추천 목록과 일치율: 사용자 300명, 100.0%
+== 콘텐츠 기반 사전(재료·태그, 문서 빈도 0.03 이하): 8333개
+== 레시피 231637건 (ALS 요인 있음 194933, 학습 구간 평가 있음 208596)
+== 비슷한 사용자 후보(4점 이상 5건 이상): 17978명
+== 리뷰 분류기: 사전 34802개, 검증 AUC 0.9927 (보고서 15_review_text.py와 같은 설정)
+== 저장: /home/ubuntu/project/results/demo_export bucket_ci.json, cb_vocab.parquet, eda.json, experiment.json, meta.json, recipe_text.json, recipes.parquet, review_lr.parquet, review_text.json, tree.json, users.parquet, validation.json
+[exit=0]
+[2026-12-05 00:22:14] ubuntu@ubuntu-master$ du -sh ~/project/results/demo_export; ls -l ~/project/results/demo_export | awk 'NR>1 {printf "%-20s %10s\n", $9, $5}' | paste - -   (docker.exe exec -u ubuntu hw2-master bash -lc)
+45M	/home/ubuntu/project/results/demo_export
+bucket_ci.json             2364	cb_vocab.parquet         177043
+eda.json                   1625	experiment.json            3912
+meta.json                  2739	recipe_text.json          12110
+recipes.parquet        43583089	review_lr.parquet       1091900
+review_text.json           2721	tree.json                  9941
+users.parquet           1961708	validation.json            3260
+[exit=0]
+[2026-12-05 00:22:14] mck@MCK$ docker.exe cp hw2-master:/home/ubuntu/project/results/demo_export results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/50_export_demo.log logs/ && echo "copied: $(ls results/demo_export | wc -l) files"
+copied: 12 files
+[exit=0]

@@ -1,0 +1,27 @@
+[2026-12-04 22:51:29] ubuntu@ubuntu-master$ python3 ~/project/40_plots.py 2>&1 | tail -1; ls -l ~/project/results | grep -E 'fig_|json|csv' | awk '{printf "%-22s %9s\n", $9, $5}' | paste - - - -   (docker.exe exec -u ubuntu hw2-master bash -lc)
+saved: fig_0_pipeline.png, fig_a_data.png, fig_b_review.png, fig_c_clusters.png, fig_d_validation.png, fig_e_bucket.png, fig_f_methods.png, fig_g_tree.png, fig_h_perf.png
+bucket_ci.json              2364	eda.json                    1625	experiment.json             3912	fig_0_pipeline.png        168266
+fig_a_data.png            122548	fig_b_review.png          100761	fig_c_clusters.png        248229	fig_d_validation.png      116749
+fig_e_bucket.png          149585	fig_f_methods.png          91781	fig_g_tree.png            149796	fig_h_perf.png            127075
+perf_bench.json              282	perf_scale_1_1.json          155	perf_scale_1_2.json          156	perf_scale_2_1.json          155
+perf_scale_2_2.json          154	perf_scale_3_1.json          155	perf_scale_3_2.json          156	recipe_text.json           12110
+review_text.json            2721	tree.json                   9939	tree_oof_ndcg.csv        4150530	user_table.csv           6425579
+validation.json             3260			
+[exit=0]
+[2026-12-04 22:51:35] mck@MCK$ docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+results: 26 files, logs: 23 files
+[exit=0]
+[2026-12-04 22:51:35] ubuntu@ubuntu-master$ yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22   (docker.exe exec -u ubuntu hw2-master bash -lc)
+application_1796389780506_0001 recsys-05-smoke SUCCEEDED 100%
+application_1796389780506_0002 recsys-19-validation SUCCEEDED 100%
+application_1796389780506_0003 recsys-20-experiment SUCCEEDED 100%
+application_1796389780506_0004 recsys-30-tree SUCCEEDED 100%
+application_1796389780506_0005 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0006 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0007 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0008 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0009 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0010 recsys-25-perf-scale SUCCEEDED 100%
+application_1796389780506_0011 recsys-25-perf-bench SUCCEEDED 100%
+application_1796389780506_0012 recsys-30-tree SUCCEEDED 100%
+[exit=0]

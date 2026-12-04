@@ -1,0 +1,173 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/03 23:04:41 INFO SparkContext: Running Spark version 4.1.1
+26/12/03 23:04:41 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/03 23:04:41 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/03 23:04:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/03 23:04:42 INFO ResourceUtils: ==============================================================
+26/12/03 23:04:42 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/03 23:04:42 INFO ResourceUtils: ==============================================================
+26/12/03 23:04:42 INFO SparkContext: Submitted application: recsys-18-recipe-text
+26/12/03 23:04:42 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/03 23:04:42 INFO Utils: Successfully started service 'sparkDriver' on port 41667.
+26/12/03 23:04:42 INFO SparkEnv: Registering MapOutputTracker
+26/12/03 23:04:42 INFO SparkEnv: Registering BlockManagerMaster
+26/12/03 23:04:42 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/03 23:04:42 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/03 23:04:42 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/03 23:04:42 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-e2cd5cec-13e3-47b3-bb2b-72c40711e48b
+26/12/03 23:04:42 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/03 23:04:42 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/03 23:04:42 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/03 23:04:42 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 512, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/03 23:04:42 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/03 23:04:42 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/03 23:04:42 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/03 23:04:42 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/03 23:04:42 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ubuntu-master/172.30.0.10:8032
+26/12/03 23:04:42 INFO Configuration: resource-types.xml not found
+26/12/03 23:04:42 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/03 23:04:42 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
+26/12/03 23:04:42 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/03 23:04:42 INFO Client: Setting up container launch context for our AM
+26/12/03 23:04:42 INFO Client: Setting up the launch environment for our AM container
+26/12/03 23:04:42 INFO Client: Preparing resources for our AM container
+26/12/03 23:04:42 INFO Client: Source and destination file systems are the same. Not copying hdfs:/project/spark-jars.zip
+26/12/03 23:04:43 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796304506982_0005/pyspark.zip
+26/12/03 23:04:43 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796304506982_0005/py4j-0.10.9.9-src.zip
+26/12/03 23:04:43 INFO Client: Uploading resource file:/tmp/spark-05944862-b117-4987-9947-398ecf50a2a9/__spark_conf__8281331686529105748.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796304506982_0005/__spark_conf__.zip
+26/12/03 23:04:43 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/03 23:04:43 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/03 23:04:43 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/03 23:04:43 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/03 23:04:43 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/03 23:04:43 INFO Client: Submitting application application_1796304506982_0005 to ResourceManager
+26/12/03 23:04:43 INFO YarnClientImpl: Submitted application application_1796304506982_0005
+26/12/03 23:04:44 INFO Client: Application report for application_1796304506982_0005 (state: ACCEPTED)
+26/12/03 23:04:44 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796306683332
+	 final status: UNDEFINED
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796304506982_0005/
+	 user: ubuntu
+26/12/03 23:04:45 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.spark.deploy.yarn.AmIpFilter, Map(PROXY_HOSTS -> ubuntu-master, PROXY_URI_BASES -> http://ubuntu-master:8088/proxy/application_1796304506982_0005), /proxy/application_1796304506982_0005
+26/12/03 23:04:45 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/03 23:04:45 INFO Client: Application report for application_1796304506982_0005 (state: RUNNING)
+26/12/03 23:04:45 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 172.30.0.12
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796306683332
+	 final status: UNDEFINED
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796304506982_0005/
+	 user: ubuntu
+26/12/03 23:04:45 INFO YarnClientSchedulerBackend: Application application_1796304506982_0005 has started running.
+26/12/03 23:04:45 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34405.
+26/12/03 23:04:45 INFO NettyBlockTransferService: Server created on ubuntu-master:34405
+26/12/03 23:04:45 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/03 23:04:45 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ubuntu-master, 34405, None)
+26/12/03 23:04:45 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-master:34405 with 2.2 GiB RAM, BlockManagerId(driver, ubuntu-master, 34405, None)
+26/12/03 23:04:45 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ubuntu-master, 34405, None)
+26/12/03 23:04:45 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ubuntu-master, 34405, None)
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /jobs: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /jobs/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /jobs/job: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/stage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/pool: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/taskThreadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/taskThreadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /storage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /storage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /environment: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /environment/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /executors: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /executors/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /static: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /api: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /metrics: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:45 INFO ServerInfo: Adding filter to /metrics/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/03 23:04:47 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.12:49792) with ID 3, ResourceProfileId 0
+26/12/03 23:04:47 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.11:58694) with ID 2, ResourceProfileId 0
+26/12/03 23:04:47 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.13:36546) with ID 1, ResourceProfileId 0
+26/12/03 23:04:47 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s2:34835 with 1048.8 MiB RAM, BlockManagerId(3, ubuntu-s2, 34835, None)
+26/12/03 23:04:48 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/03 23:04:48 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s1:45641 with 1048.8 MiB RAM, BlockManagerId(2, ubuntu-s1, 45641, None)
+26/12/03 23:04:48 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s3:38989 with 1048.8 MiB RAM, BlockManagerId(1, ubuntu-s3, 38989, None)
+LAP tokenize        24.7 s
+26/12/03 23:05:27 WARN TaskSetManager: Stage 15 contains a task of very large size (2260 KiB). The maximum recommended task size is 1000 KiB.
+26/12/03 23:05:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/03 23:05:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+LAP vocab_idf       25.1 s
+LAP topic_vec       21.4 s
+26/12/03 23:06:22 WARN DAGScheduler: Broadcasting large task binary with size 1619.0 KiB
+26/12/03 23:06:22 WARN DAGScheduler: Broadcasting large task binary with size 1332.0 KiB
+26/12/03 23:06:22 WARN DAGScheduler: Broadcasting large task binary with size 1623.7 KiB
+26/12/03 23:06:23 WARN DAGScheduler: Broadcasting large task binary with size 1625.0 KiB
+   k=10 실루엣 0.0112
+26/12/03 23:06:48 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+26/12/03 23:06:49 WARN DAGScheduler: Broadcasting large task binary with size 2.6 MiB
+26/12/03 23:06:49 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+26/12/03 23:06:50 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+   k=20 실루엣 0.0153
+26/12/03 23:07:19 WARN DAGScheduler: Broadcasting large task binary with size 4.1 MiB
+26/12/03 23:07:19 WARN DAGScheduler: Broadcasting large task binary with size 3.8 MiB
+26/12/03 23:07:19 WARN DAGScheduler: Broadcasting large task binary with size 4.1 MiB
+26/12/03 23:07:20 WARN DAGScheduler: Broadcasting large task binary with size 4.1 MiB
+   k=30 실루엣 0.0168
+26/12/03 23:07:55 WARN DAGScheduler: Broadcasting large task binary with size 5.4 MiB
+26/12/03 23:07:56 WARN DAGScheduler: Broadcasting large task binary with size 5.1 MiB
+26/12/03 23:07:56 WARN DAGScheduler: Broadcasting large task binary with size 5.4 MiB
+26/12/03 23:07:58 WARN DAGScheduler: Broadcasting large task binary with size 5.4 MiB
+   k=40 실루엣 0.0182
+26/12/03 23:08:00 WARN DAGScheduler: Broadcasting large task binary with size 5.6 MiB
+LAP kmeans         121.9 s
+== 레시피 231637건 토큰화: 레시피당 평균 단어 61.1개, 재료 9.1개, 태그 17.9개 (중복 제거 후)
+== 단어 사전(5개 이상 레시피에 등장): 전체 32068개 = 단어 23585 + 재료 7986 + 태그 497, 레시피-단어 쌍 20292578개
+== 군집용 벡터: 레시피 231637건, 단어 16491개 (TF-IDF, 길이 1로 정규화)
+== KMeans 실루엣(코사인): k=10 0.0112, k=20 0.0153, k=30 0.0168, k=40 0.0182 -> k=40 선택
+== 군집별 레시피 수와 대표 단어 (큰 순서로 12개)
+   #36  11224건  side-dishes, low-calorie, low-cholesterol, vegetables, healthy-2, low-protein, tender
+   #20  10371건  chicken, poultry, chicken, chicken-breasts, meat, breasts, main-dish
+   #9   10220건  soups-stews, soup, simmer, broth, bring, boil, pot
+   #32   9675건  salads, salad, dressing, toss, salad-dressings, vinegar, 15-minutes-or-less
+   #23   9515건  pork, pork, meat, meat, main-dish, chops, roast
+   #29   9431건  cakes, cake, desserts, batter, eggs, beat, vanilla
+   #2    8925건  cheese, appetizers, lunch, slices, bread, spread, slice
+   #25   8563건  pasta, pasta, pasta-rice-and-grains, parmesan cheese, parmesan, drain, package
+   #12   8395건  ground-beef, beef, ground beef, beef, ground, meat, meat
+   #8    8333건  condiments-etc, sauces, savory-sauces, 15-minutes-or-less, low-protein, 3-steps-or-less, low-cholesterol
+   #0    8198건  desserts, chocolate, candy, puddings-and-mousses, chocolate, pudding, vanilla
+   #19   7895건  cookies, cookies-and-brownies, cookie, drop-cookies, desserts, drop, baking soda

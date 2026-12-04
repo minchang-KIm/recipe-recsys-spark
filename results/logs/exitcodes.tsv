@@ -1,0 +1,38 @@
+2026-12-03 23:00:44	01_env	host	0	docker.exe ps --filter name=hw2- --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+2026-12-03 23:00:44	01_env	master	0	jps | sort -k2
+2026-12-03 23:00:45	01_env	master	0	hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|^Name:' ; yarn node -list 2>/dev/null | grep -E 'Total Nodes|RUNNING'
+2026-12-03 23:00:47	01_env	master	0	grep -E -A1 'memory-mb|cpu-vcores|dfs.replication' $HADOOP_HOME/etc/hadoop/yarn-site.xml $HADOOP_HOME/etc/hadoop/hdfs-site.xml | grep -oE '<name>[^<]+</name><value>[^<]+</value>' | sed 's/<name>//; s/<\/name><value>/ = /; s/<\/value>//'
+2026-12-03 23:00:47	01_env	master	0	/usr/lib/jvm/java-25-openjdk-amd64/bin/java -version 2>&1 | head -1; /usr/lib/jvm/java-21-openjdk-amd64/bin/java -version 2>&1 | head -1; hadoop version 2>/dev/null | head -1
+2026-12-03 23:00:47	01_env	master	0	for h in ubuntu-master ubuntu-s1 ubuntu-s2 ubuntu-s3; do ssh $h 'echo "$(hostname): $(python3 -c "import sys,numpy,pandas,pyarrow,scipy;print(\"python\",sys.version.split()[0],\"numpy\",numpy.__version__,\"pandas\",pandas.__version__,\"pyarrow\",pyarrow.__version__,\"scipy\",scipy.__version__)")"'; done; python3 -c 'import pyspark;print("pyspark", pyspark.__version__, "(master)")'
+2026-12-03 23:00:57	02_spark_check	master	0	grep -vE '^#|^$' ~/project/run_spark.sh
+2026-12-03 23:00:58	02_spark_check	master	0	bash ~/project/run_spark.sh ~/project/05_smoke.py 2>&1 | grep -E 'SMOKE|Exception'
+2026-12-03 23:02:05	03_ingest	master	0	ls -l ~/project/data/*.csv; head -2 ~/project/data/RAW_interactions.csv | cut -c1-150
+2026-12-03 23:02:06	03_ingest	master	0	hdfs dfs -mkdir -p /project/recsys/raw && hdfs dfs -put -f ~/project/data/RAW_recipes.csv ~/project/data/RAW_interactions.csv /project/recsys/raw/ 2>/dev/null; hdfs dfs -ls /project/recsys/raw 2>/dev/null
+2026-12-03 23:02:10	03_ingest	master	0	hdfs fsck /project/recsys/raw 2>/dev/null | grep -E 'Status|Total size|Total blocks|Default replication|Average block replication'
+2026-12-03 23:02:14	03_ingest	master	0	bash ~/project/run_spark.sh ~/project/10_ingest_eda.py > ~/project/logs/10_ingest_eda.log 2>&1; grep -E '^(==|   )' ~/project/logs/10_ingest_eda.log
+2026-12-03 23:02:54	03_ingest	master	0	hdfs dfs -du -h /project/recsys/raw /project/recsys/parquet 2>/dev/null
+2026-12-03 23:03:04	04_sql	master	0	bash ~/project/run_spark.sh ~/project/12_sql_queries.py > ~/project/logs/12_sql_queries.log 2>&1; grep -E '^(==|   )' ~/project/logs/12_sql_queries.log
+2026-12-03 23:03:36	05_review	master	0	bash ~/project/run_spark.sh ~/project/15_review_text.py > ~/project/logs/15_review_text.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/15_review_text.log
+2026-12-03 23:04:39	06_recipe_text	master	0	bash ~/project/run_spark.sh ~/project/18_recipe_text.py 10,20,30,40 > ~/project/logs/18_recipe_text.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/18_recipe_text.log
+2026-12-03 23:08:03	06_recipe_text	master	0	hdfs dfs -du -h /project/recsys/features 2>/dev/null
+2026-12-03 23:08:34	07_validation	master	0	EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/19_validation.py 10000 > ~/project/logs/19_validation.log 2>&1; grep -E '^(==|   |LAP)' ~/project/logs/19_validation.log
+2026-12-04 22:13:14	02_spark_check	master	0	grep -vE '^#|^$' ~/project/run_spark.sh
+2026-12-04 22:13:14	02_spark_check	master	0	bash ~/project/run_spark.sh ~/project/05_smoke.py 2>&1 | grep -E 'SMOKE|Exception'
+2026-12-04 22:13:56	07_validation	master	0	EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/19_validation.py 10000 > ~/project/logs/19_validation.log 2>&1; rc=$?; grep -E '^(==|   [^ ]|LAP)|Error:' ~/project/logs/19_validation.log; exit $rc
+2026-12-04 22:31:18	08_experiment	master	0	EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/20_experiment.py 0 > ~/project/logs/20_experiment.log 2>&1; rc=$?; grep -E '^(==|   [^ ]|LAP)|Error:' ~/project/logs/20_experiment.log; exit $rc
+2026-12-04 22:33:56	08_experiment	master	0	hdfs dfs -du -h /project/recsys/results 2>/dev/null
+2026-12-04 22:34:05	09_tree	master	0	bash ~/project/run_spark.sh ~/project/30_tree.py 3 3 > ~/project/logs/30_tree.log 2>&1; rc=$?; grep -E '^(==|   )|Error:' ~/project/logs/30_tree.log; exit $rc
+2026-12-04 22:35:19	10_perf	master	0	for r in 1 2; do for n in 1 2 3; do NEXEC=$n EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py scale $r 2>&1 | grep '^PERF'; done; done
+2026-12-04 22:43:51	10_perf	master	0	EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py bench 5000 2>&1 | grep '^PERF'
+2026-12-04 22:46:36	09_tree	master	0	bash ~/project/run_spark.sh ~/project/30_tree.py 3 3 > ~/project/logs/30_tree.log 2>&1; rc=$?; grep -E '^(==|   )|Error:' ~/project/logs/30_tree.log; exit $rc
+2026-12-04 22:48:33	11_plots	master	127	python3 ~/project/40_plots.py 2>&1 | tail -1; ls -l ~/project/results | grep -E 'fig_|json|csv' | awk '{print $5, $9}' | column -c 160
+2026-12-04 22:48:39	11_plots	host	0	docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+2026-12-04 22:48:39	11_plots	master	0	yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22
+2026-12-04 22:49:32	11_plots	master	0	python3 ~/project/40_plots.py 2>&1 | tail -1; ls -l ~/project/results | grep -E 'fig_|json|csv' | awk '{printf "%-22s %9s\n", $9, $5}' | paste - - - -
+2026-12-04 22:49:38	11_plots	host	0	docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+2026-12-04 22:49:38	11_plots	master	0	yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22
+2026-12-04 22:51:29	11_plots	master	0	python3 ~/project/40_plots.py 2>&1 | tail -1; ls -l ~/project/results | grep -E 'fig_|json|csv' | awk '{printf "%-22s %9s\n", $9, $5}' | paste - - - -
+2026-12-04 22:51:35	11_plots	host	0	docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+2026-12-04 22:51:35	11_plots	master	0	yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22
+2026-12-04 22:53:02	09_tree	master	0	bash ~/project/run_spark.sh ~/project/30_tree.py 3 3 > ~/project/logs/30_tree.log 2>&1; rc=$?; grep -E '^(==|   [^ ])|Error:' ~/project/logs/30_tree.log | grep -v '최종 트리'; exit $rc
+2026-12-04 22:54:43	09_tree	master	0	sed -n '/^== 최종 트리/,$p' ~/project/logs/30_tree.log

@@ -1,0 +1,40 @@
+[2026-12-03 23:03:04] ubuntu@ubuntu-master$ bash ~/project/run_spark.sh ~/project/12_sql_queries.py > ~/project/logs/12_sql_queries.log 2>&1; grep -E '^(==|   )' ~/project/logs/12_sql_queries.log   (docker.exe exec -u ubuntu hw2-master bash -lc)
+== q1_rating_by_year (연도별 평가 수, 평균 별점(0점 제외), 0점 비율) -> 19행
+    year  n_ratings  n_users  avg_rating zero_pct
+    2000        108       82       4.270     7.41
+    2001       2904     1359       4.424     9.71
+    2002      20922     4662       4.648     4.30
+   ... (전체 19행은 results/sql/q1_rating_by_year.csv)
+== q2_user_activity (사용자별 평가 수 구간) -> 7행
+   bucket  n_users  n_ratings
+        1   166256     166256
+        2    22738      45476
+      3-4    14490      48614
+      5-9    10600      68683
+    10-19     5799      77830
+    20-49     3932     118642
+      50+     2755     606866
+== q3_top_recipes (4점 이상 평가를 가장 많이 받은 레시피 10개) -> 10행
+    recipe_id                       name  n_pos  n_all  n_ingredients  minutes
+         2886          best banana bread   1347   1613              8       65
+        27208 to die for crock pot roast   1338   1601              5      545
+        39087 creamy cajun chicken pasta   1326   1448             12       25
+   ... (전체 10행은 results/sql/q3_top_recipes.csv)
+== q4_review_len_by_rating (별점별 리뷰 길이) -> 6행
+    rating      n  avg_review_len  median_review_len
+         0  60847           250.5                195
+         1  12818           253.4                202
+         2  14123           280.3                229
+         3  40855           300.5                251
+         4 187360           290.8                248
+         5 816364           276.7                237
+== q5_top_tags (가장 많이 쓰인 태그 15개 (문자열 목록을 풀어서 집계)) -> 15행
+            tag  n_recipes  pct
+    preparation     230546 99.5
+   time-to-make     225326 97.3
+         course     218148 94.2
+   ... (전체 15행은 results/sql/q5_top_tags.csv)
+== q6_recipe_shape (레시피의 재료 수·단계 수·조리 시간) -> 1행
+    n_recipes  avg_ingredients  avg_steps  median_minutes first_submitted last_submitted
+       231637             9.05       9.77              40      1999-08-06     2018-12-04
+[exit=0]

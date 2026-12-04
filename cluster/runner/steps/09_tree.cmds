@@ -1,0 +1,7 @@
+!echo ==== [9] 선택 기준 분석: 사용자 특성으로 추천 기법을 고르는 Decision Tree (30_tree.py, 깊이 3, 5묶음 교차검증 3회, 가중치 유무)
+@master bash ~/project/run_spark.sh ~/project/30_tree.py 3 3 > ~/project/logs/30_tree.log 2>&1; rc=$?; grep -E '^(==|   [^ ])|Error:' ~/project/logs/30_tree.log | grep -v '최종 트리'; exit $rc
+!cap 10_decision_tree
+!clear
+!echo ==== [9] 최종 트리: 라벨이 있는 사용자 전체로 학습 (전체 특성 11개, 깊이 3)
+@master sed -n '/^== 최종 트리/,$p' ~/project/logs/30_tree.log
+!cap 10b_tree_rules

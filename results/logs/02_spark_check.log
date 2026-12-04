@@ -1,0 +1,24 @@
+[2026-12-04 22:13:14] ubuntu@ubuntu-master$ grep -vE '^#|^$' ~/project/run_spark.sh   (docker.exe exec -u ubuntu hw2-master bash -lc)
+J21=/usr/lib/jvm/java-21-openjdk-amd64
+export JAVA_HOME=$J21
+export HADOOP_HOME=/opt/hadoop
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export SPARK_HOME=/usr/local/lib/python3.12/dist-packages/pyspark
+export PYSPARK_PYTHON=/usr/bin/python3
+export PATH=$J21/bin:$HADOOP_HOME/bin:$SPARK_HOME/bin:$PATH
+S=$1; shift
+exec spark-submit --master yarn --deploy-mode client \
+  --num-executors ${NEXEC:-3} --executor-cores ${ECORES:-2} --executor-memory ${EMEM:-2g} \
+  --driver-memory ${DMEM:-4g} --conf spark.driver.maxResultSize=2g \
+  --conf spark.executor.memoryOverhead=${EOVER:-512m} --conf spark.yarn.am.memory=512m \
+  --conf spark.executorEnv.JAVA_HOME=$J21 --conf spark.yarn.appMasterEnv.JAVA_HOME=$J21 \
+  --conf spark.sql.adaptive.enabled=true --conf spark.ui.showConsoleProgress=false \
+  --conf spark.yarn.archive=hdfs:///project/spark-jars.zip \
+  "$S" "$@"
+[exit=0]
+[2026-12-04 22:13:14] ubuntu@ubuntu-master$ bash ~/project/run_spark.sh ~/project/05_smoke.py 2>&1 | grep -E 'SMOKE|Exception'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+SMOKE groups= 1000 spark= 4.1.1 executors= 3 java= 21.0.13.1
+SMOKE pandas UDF @ubuntu-s1 python=3.12.3 numpy=2.5.5 pandas=3.1.1 scipy=1.18.1 pyarrow=26.0.1 recsys_common=ok(K=10) rows=40000
+SMOKE pandas UDF @ubuntu-s2 python=3.12.3 numpy=2.5.5 pandas=3.1.1 scipy=1.18.1 pyarrow=26.0.1 recsys_common=ok(K=10) rows=20000
+SMOKE pandas UDF @ubuntu-s3 python=3.12.3 numpy=2.5.5 pandas=3.1.1 scipy=1.18.1 pyarrow=26.0.1 recsys_common=ok(K=10) rows=60000
+[exit=0]
