@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Node
+web/node_modules/
+web/dist/
+# 데이터·중간 결과 (원본 CSV와 내보낸 모델 파일은 저장소에 넣지 않는다)
+data/raw/
+data/export/
+*.log
+.DS_Store
