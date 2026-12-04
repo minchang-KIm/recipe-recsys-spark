@@ -3,7 +3,7 @@
 import { METHOD_KO, FEAT_KO } from './model.js';
 
 const COL = { pop: '#d9822b', cb: '#2e8b57', als: '#2f6db5', me: '#d7263d' };
-const fmt = (v) => (Math.abs(v) >= 100 ? d3.format(',.0f')(v) : Math.abs(v) >= 10 ? d3.format('.1f')(v) : d3.format('.3~f')(v));
+const fmt = (v) => (Number.isInteger(v) || Math.abs(v) >= 100 ? d3.format(',.0f')(v) : Math.abs(v) >= 10 ? d3.format('.1f')(v) : d3.format('.3~f')(v));
 
 function svgIn(el, w, h) {
   const root = d3.select(el);

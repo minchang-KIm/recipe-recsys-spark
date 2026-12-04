@@ -86,7 +86,7 @@ python pipeline/make_sample.py data/raw data/sample   # 사용자 4% 표본 (평
 bash pipeline/run_all_local.sh data/sample
 ```
 
-모든 단계를 차례로 실행하고 `work/results`에 결과 JSON·CSV·그림을, `work/demo_data`에 웹 데모 파일을 만든다. 단계별 로그는 `work/logs`에 남는다. 표본에 맞춰 군집 수 후보, 검증 사용자 수, 교차검증 반복을 줄여 두었고 환경 변수로 바꿀 수 있다(스크립트 머리 주석 참고). 이 저장소를 새로 받아 표본으로 끝까지 돌려 본 시간은 2코어 클라우드 작업 공간에서 약 RUNTIME분이었다. 전체 데이터는 클러스터에서만 실행했다.
+모든 단계를 차례로 실행하고 `work/results`에 결과 JSON·CSV·그림을, `work/demo_data`에 웹 데모 파일을 만든다. 단계별 로그는 `work/logs`에 남는다. 표본에 맞춰 군집 수 후보, 검증 사용자 수, 교차검증 반복을 줄여 두었고 환경 변수로 바꿀 수 있다(스크립트 머리 주석 참고). 이 저장소를 새로 받아 표본으로 끝까지 돌려 본 시간은 2코어 클라우드 작업 공간에서 약 7분 30초였다. 전체 데이터는 클러스터에서만 실행했다.
 
 단계 하나만 돌릴 때는 `bash pipeline/run_local.sh pipeline/<스크립트> [인자]`를 쓴다. 스크립트는 `RECSYS_BASE`(HDFS 대신 쓸 경로)와 `RECSYS_HOME`(결과 폴더)만 바꿔 클러스터와 같은 코드로 돈다.
 

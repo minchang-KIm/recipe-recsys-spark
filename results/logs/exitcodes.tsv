@@ -36,3 +36,6 @@
 2026-12-04 22:51:35	11_plots	master	0	yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -22
 2026-12-04 22:53:02	09_tree	master	0	bash ~/project/run_spark.sh ~/project/30_tree.py 3 3 > ~/project/logs/30_tree.log 2>&1; rc=$?; grep -E '^(==|   [^ ])|Error:' ~/project/logs/30_tree.log | grep -v '최종 트리'; exit $rc
 2026-12-04 22:54:43	09_tree	master	0	sed -n '/^== 최종 트리/,$p' ~/project/logs/30_tree.log
+2026-12-05 00:20:59	12_demo_export	master	0	bash ~/project/run_spark.sh ~/project/50_export_demo.py > ~/project/logs/50_export_demo.log 2>&1; rc=$?; grep -E '^(==|LAP)|Error:' ~/project/logs/50_export_demo.log; exit $rc
+2026-12-05 00:22:14	12_demo_export	master	0	du -sh ~/project/results/demo_export; ls -l ~/project/results/demo_export | awk 'NR>1 {printf "%-20s %10s\n", $9, $5}' | paste - -
+2026-12-05 00:22:14	12_demo_export	host	0	docker.exe cp hw2-master:/home/ubuntu/project/results/demo_export results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/50_export_demo.log logs/ && echo "copied: $(ls results/demo_export | wc -l) files"

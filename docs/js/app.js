@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'recipe-recsys-demo-v1';
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const addDays = (d, k) => { const t = new Date(d + 'T00:00:00'); t.setDate(t.getDate() + k); return t.toISOString().slice(0, 10); };
+const addDays = (d, k) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
 const r2 = (v) => Math.round(v * 100) / 100;
 
 let M, META, ITEMS, PRESETS, LR;
@@ -129,7 +129,7 @@ function whyText(C) {
   if ((m === 'cb' || m === 'als') && C.F.f.n_pos === 0) s += '<br>4점 이상 평가가 아직 없어 이 기법의 점수가 모두 0입니다. 같은 점수끼리는 인기 순서로 정렬됩니다.';
   return s;
 }
-function fmtNum(v) { return Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : Math.abs(v) >= 10 ? v.toFixed(1) : (+v.toFixed(3)).toString(); }
+function fmtNum(v) { return Number.isInteger(v) || Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : Math.abs(v) >= 10 ? v.toFixed(1) : (+v.toFixed(3)).toString(); }
 function renderRecs(C) {
   const top = C.ranks[C.method].ord.slice(0, 10);
   $('#rec-status').textContent = `후보 ${C.cand.length.toLocaleString()}개 중 상위 ${top.length}개`;

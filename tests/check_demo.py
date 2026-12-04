@@ -11,6 +11,7 @@
 준비: pip install playwright numpy && python -m playwright install chromium
 실행: python tests/check_demo.py            (docs/를 임시 웹 서버로 띄워 검사)
       CHROME=/usr/bin/google-chrome python tests/check_demo.py   (설치된 크롬 사용)
+      DEMO_URL=https://minchang-kim.github.io/recipe-recsys-spark/ python tests/check_demo.py   (배포된 페이지 검사)
 """
 import functools, http.server, json, math, os, re, sys, threading
 from datetime import date
@@ -126,7 +127,9 @@ def main():
     handler = functools.partial(Quiet, directory=DOCS)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = "http://127.0.0.1:%d/index.html" % srv.server_address[1]
+    # DEMO_URL을 주면 배포된 페이지를 검사한다(기준 계산은 로컬 docs/data로 하므로 같은 커밋이어야 한다)
+    url = os.environ.get("DEMO_URL") or "http://127.0.0.1:%d/index.html" % srv.server_address[1]
+    print("검사 주소:", url)
     cases = [(p["name"], p["h"]) for p in presets]
     r5 = [5, n // 100, n // 17, n // 5, n // 2]
     cases.append(("임의 기록", [
