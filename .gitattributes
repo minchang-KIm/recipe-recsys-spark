@@ -1,0 +1,4 @@
+# 웹 데모(docs/)의 JavaScript도 언어 통계에 넣고, 외부 라이브러리와 생성 데이터는 뺀다
+docs/** -linguist-documentation
+docs/vendor/** linguist-vendored
+docs/data/** linguist-generated
