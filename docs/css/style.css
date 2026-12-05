@@ -51,7 +51,7 @@ select { padding-right: 0.4rem; }
 .top select { min-width: 17rem; font-weight: 600; color: var(--ink); }
 
 /* 배치 */
-.layout { display: grid; grid-template-columns: minmax(19rem, 22rem) minmax(0, 1fr) minmax(31rem, 37%); gap: 1.25rem; padding: 1.25rem 1.6rem 2rem; align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(19rem, 22rem) minmax(0, 1fr) minmax(31rem, 37%); gap: 1.25rem; padding: 1.25rem 1.6rem 1rem; align-items: start; }
 .col { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
 .panel { background: var(--panel); border: 1.5px solid var(--line); border-radius: 1.1rem; padding: 1.15rem 1.25rem 1.25rem; }
 .panel > h2, .head h2 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
@@ -60,7 +60,9 @@ select { padding-right: 0.4rem; }
 .note { color: var(--steel); font-size: 0.9rem; margin: 0.6rem 0 0; line-height: 1.55; }
 
 /* 냉장고 */
-.fridge { background: var(--door); border-color: #cddbdb; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+.fridge { background: var(--door); border-color: #cddbdb; }
+/* 왼쪽 냉장고와 오른쪽 설명은 화면에 붙여 두고 가운데 목록만 스크롤한다 */
+.col-fridge, .col-side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b9c8c7 transparent; border-radius: 1.1rem; }
 .fridge .tools { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.2rem 0 0.7rem; }
 .fridge .check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--steel); margin-bottom: 0.6rem; }
 .fridge .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
@@ -220,7 +222,7 @@ dialog textarea, dialog input[type=date] { width: 100%; margin-top: 0.3rem; font
 
 .loading { position: fixed; inset: 0; background: rgba(238,243,242,.94); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--steel); z-index: 50; }
 .loading.hide { display: none; }
-.foot { padding: 0 1.6rem 2rem; color: var(--steel); font-size: 0.88rem; }
+.foot { padding: 0 0.3rem; color: var(--steel); font-size: 0.88rem; }
 .foot p { margin: 0.3rem 0; max-width: 90rem; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -228,12 +230,12 @@ dialog textarea, dialog input[type=date] { width: 100%; margin-top: 0.3rem; font
 }
 @media (max-width: 1500px) {
   .layout { grid-template-columns: minmax(18rem, 21rem) minmax(0, 1fr); }
-  .col-side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .col-side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: start; position: static; max-height: none; overflow: visible; }
 }
 @media (max-width: 1000px) {
   .layout { grid-template-columns: 1fr; padding: 1rem; }
   .col-side { display: flex; }
-  .fridge { position: static; max-height: none; }
+  .col-fridge { position: static; max-height: none; overflow: visible; }
   .top { flex-direction: column; align-items: flex-start; }
   .top select { min-width: 0; }
   .rec { grid-template-columns: 4rem minmax(0, 1fr); }

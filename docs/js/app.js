@@ -95,7 +95,8 @@ function renderFridge() {
   else if (S.cat !== 'all') list = list.filter(({ it }) => it.cat === S.cat);
   if (q) list = list.filter(({ it }) => it.ko.toLowerCase().includes(q) || it.id.includes(q));
   // 들어 있는 식재료를 앞에 둔다
-  list.sort((a, b) => ((S.fridge[b.it.id] > 0) - (S.fridge[a.it.id] > 0)) || a.k - b.k);
+  // 방금 요리에 쓴 식재료를 맨 앞에, 그다음 들어 있는 식재료를 앞에 둔다
+  list.sort((a, b) => (USED.has(b.it.id) - USED.has(a.it.id)) || ((S.fridge[b.it.id] > 0) - (S.fridge[a.it.id] > 0)) || a.k - b.k);
   $('#tiles').innerHTML = list.map(({ it }) => {
     const qv = S.fridge[it.id] || 0, st = it.staple && S.staples;
     const cls = ['tile', qv > 0 || st ? 'has' : '', st ? 'staple' : '', USED.has(it.id) ? 'used' : ''].join(' ');
@@ -105,6 +106,7 @@ function renderFridge() {
       ${minusBtn}${itemIcon(it)}
       <div class="nm">${esc(it.ko)}</div><div class="qty">${qty}</div></div>`;
   }).join('') || '<p class="sub">맞는 식재료가 없습니다.</p>';
+  if (USED.size) document.querySelector('.col-fridge').scrollTo({ top: 0, behavior: 'smooth' });
   USED = new Set();
   const n = M.items.filter(it => (S.fridge[it.id] || 0) > 0).length;
   $('#fridge-count').textContent = `${n}종 들어 있음`;
