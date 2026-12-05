@@ -24,7 +24,7 @@ import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_items import ITEMS, CATS, GENERIC, NONFOOD, PRESET_FRIDGE, PANTRY_SET   # noqa: E402
-from tag_ko import TAG_KO, CLUSTER_KO, CLUSTER_SIG                              # noqa: E402
+from tag_ko import TAG_KO, CLUSTER_KO, CLUSTER_SIG, CLUSTER_ICON                # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--export", default="data/export")
@@ -179,6 +179,7 @@ meta = {
     "bucket_ci": bci, "overall": {m: {"ndcg": ex["overall"][m]["ndcg"], "ci": ex["overall"][m]["ndcg_ci"], "recall": ex["overall"][m]["recall"]}
                                   for m in ["pop", "cb", "als"]},
     "clusters": {str(c["cluster"]): {"ko": cluster_name(c), "size": c["size"],
+                                     "icon": CLUSTER_ICON.get(c["cluster"], "fork_and_knife_with_plate") if REPORT_CLUSTERS else "fork_and_knife_with_plate",
                                      "top": [t[2:] for t in c["top_terms"][:6]]} for c in rt["clusters"]},
     "review": {"auc_report": rv["auc"], "auc_demo": meta_x["review_lr"]["auc"], "zero_pos_share": rv["groups"]["0점"]["pos_share"]},
     "map": {"mean": mu.tolist(), "comps": comps.tolist(), "explained": expl},
@@ -206,7 +207,7 @@ def pick(clusters, n, max_cnt=None, min_cnt=None, skip=()):
         c = c[c["cnt"] >= min_cnt]
     out = [rid2ix[int(r)] for r in c["recipe_id"].values if rid2ix[int(r)] not in skip]
     return out[:n]
-d0 = date(2026, 9, 1)
+d0 = date(2026, 7, 15)   # 가장 긴 예시 기록이 오늘(2026-12-05) 전에 끝나도록
 def hist(ixs, ratings, gaps):
     d, h = d0, []
     for i, (ix, r) in enumerate(zip(ixs, ratings)):

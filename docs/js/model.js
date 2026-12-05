@@ -10,6 +10,13 @@ export const FEAT_KO = {
   n_topics: ['좋아한 음식 범주 수', '레시피 군집'], topic_entropy: ['음식 범주 엔트로피', '레시피 군집'], top_topic_share: ['가장 많이 좋아한 범주 비중', '레시피 군집'],
 };
 
+// 트리 마디와 설명 문장에 쓰는 짧은 이름과 단위
+export const FEAT_SHORT = {
+  n_train: ['평가 수', '건'], n_pos: ['4점 이상 평가', '건'], mean_rating: ['평균 별점', '점'], avg_log_pop: ['요리 인기도', ''],
+  span_days: ['활동 기간', '일'], mean_review_len: ['리뷰 길이', '자'], n_terms: ['프로필 항목', '개'], conc: ['프로필 집중도', ''],
+  n_topics: ['좋아한 범주 수', '개'], topic_entropy: ['범주 다양성', ''], top_topic_share: ['최다 범주 비중', ''],
+};
+
 const DAY = 86400000;
 
 // ---------------------------------------------------------------- 데이터 준비

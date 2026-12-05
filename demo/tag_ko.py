@@ -26,6 +26,18 @@ CLUSTER_SIG = {
     35: "t:saltwater-fish", 36: "t:side-dishes", 37: "t:dips", 38: "t:apples", 39: "w:grill",
 }
 
+# 데모 화면에서 군집(음식 범주)을 나타내는 아이콘 (docs/icons, Fluent Emoji Flat). 보고서 군집일 때만 쓴다.
+CLUSTER_ICON = {
+    0: "custard", 1: "shallow_pan_of_food", 2: "sandwich", 3: "chocolate_bar", 4: "bread",
+    5: "hamburger", 6: "fish", 7: "pancakes", 8: "jar", 9: "pot_of_food",
+    10: "pie", 11: "potato", 12: "taco", 13: "beverage_box", 14: "cocktail_glass",
+    15: "baguette_bread", 16: "hot_dog", 17: "cooking", 18: "shrimp", 19: "cookie",
+    20: "poultry_leg", 21: "bowl_with_spoon", 22: "cup_with_straw", 23: "bacon", 24: "fondue",
+    25: "spaghetti", 26: "cupcake", 27: "peanuts", 28: "curry_rice", 29: "shortcake",
+    30: "steaming_bowl", 31: "croissant", 32: "green_salad", 33: "poultry_leg", 34: "banana",
+    35: "sushi", 36: "broccoli", 37: "avocado", 38: "red_apple", 39: "meat_on_bone",
+}
+
 TAG_KO = {
     "shellfish": "갑각류·조개", "gifts": "선물용", "mexican": "멕시코식", "crock-pot-slow-cooker": "슬로쿠커", "diabetic": "당뇨 식단",
     "finger-food": "핑거푸드", "casseroles": "캐서롤", "no-cook": "불 없이", "rice": "쌀 요리", "grains": "곡물",
