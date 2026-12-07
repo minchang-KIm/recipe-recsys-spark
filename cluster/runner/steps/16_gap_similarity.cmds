@@ -1,0 +1,4 @@
+!echo ==== [16] 같은 날 이어서 남긴 평가는 취향 프로필과 더 닮았는가 (47_gap_similarity.py, 결과 파일 후처리)
+@master python3 ~/project/47_gap_similarity.py 2>&1 | tail -12; ls -l ~/project/results | grep -E 'gap_similarity|explain_pairs|explain_users|user_table.csv' | awk '{printf "%-28s %10s\n", $9, $5}'
+docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+!cap 20_gap_similarity

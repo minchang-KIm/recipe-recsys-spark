@@ -1,0 +1,20 @@
+[2026-12-07 22:28:21] ubuntu@ubuntu-master$ python3 ~/project/47_gap_similarity.py 2>&1 | tail -12; ls -l ~/project/results | grep -E 'gap_similarity|explain_pairs|explain_users|user_table.csv' | awk '{printf "%-28s %10s\n", $9, $5}'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+== 정답 184021쌍: 평가 수와 쉰 기간별로 정답이 취향 프로필과 닮은 정도
+   평가 수     쉰 기간        정답 쌍   프로필과의 유사도   겹치는 항목이 있는 정답   전에 좋아한 범주 안 (무작위 기대)
+   1~2건      같은 날            4900       0.069                33.1%                 17.7% (  3.8%)
+   1~2건      하루 이상 뒤        21488       0.021                16.5%                  8.6% (  3.8%)
+   3~9건      같은 날            2482       0.044                38.4%                 29.2% ( 12.7%)
+   3~9건      하루 이상 뒤        14346       0.025                27.8%                 22.8% ( 12.7%)
+   10건 이상    같은 날           44385       0.046                48.3%                 91.6% ( 85.2%)
+   10건 이상    하루 이상 뒤        96420       0.042                44.4%                 83.9% ( 75.5%)
+   전체        같은 날           51767       0.048                46.4%                 81.6% ( 74.6%)
+   전체        하루 이상 뒤       132254       0.037                38.1%                 65.0% ( 58.0%)
+saved gap_similarity.json
+explain_pairs.csv              14552759
+explain_users.csv                764871
+gap_similarity.json                1781
+user_table.csv                  6425579
+[exit=0]
+[2026-12-07 22:28:21] mck@MCK$ docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+results: 40 files, logs: 37 files
+[exit=0]

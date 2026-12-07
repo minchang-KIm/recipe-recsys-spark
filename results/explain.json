@@ -1,0 +1,1436 @@
+{
+ "config": {
+  "als": {
+   "rank": 8,
+   "alpha": 0.1,
+   "reg": 0.05
+  },
+  "cb": {
+   "fields": "it",
+   "max_df": 0.03,
+   "topt": 25
+  }
+ },
+ "n_pairs": 184021,
+ "n_users": 52256,
+ "n_recipes": 231637,
+ "n_train_items": 208596,
+ "A": {
+  "bins": [
+   "1~10위",
+   "11~100위",
+   "101~300위",
+   "301~1,000위",
+   "1,001~10,000위",
+   "10,001위 이하",
+   "학습 구간에 없음"
+  ],
+  "test_pairs": [
+   1806,
+   6754,
+   6877,
+   12431,
+   40040,
+   91485,
+   24628
+  ],
+  "train_pos": [
+   9652,
+   31746,
+   32652,
+   60532,
+   207828,
+   477293,
+   0
+  ],
+  "items": [
+   10,
+   90,
+   200,
+   700,
+   9000,
+   198596,
+   23041
+  ],
+  "n_pos_train": 819703,
+  "top10": [
+   {
+    "recipe_id": 2886,
+    "c": 1192,
+    "name": "best banana bread"
+   },
+   {
+    "recipe_id": 27208,
+    "c": 1177,
+    "name": "to die for crock pot roast"
+   },
+   {
+    "recipe_id": 39087,
+    "c": 1101,
+    "name": "creamy cajun chicken pasta"
+   },
+   {
+    "recipe_id": 89204,
+    "c": 1060,
+    "name": "crock pot chicken with black beans   cream cheese"
+   },
+   {
+    "recipe_id": 22782,
+    "c": 955,
+    "name": "jo mama s world famous spaghetti"
+   },
+   {
+    "recipe_id": 67256,
+    "c": 948,
+    "name": "best ever banana cake with cream cheese frosting"
+   },
+   {
+    "recipe_id": 32204,
+    "c": 899,
+    "name": "whatever floats your boat  brownies"
+   },
+   {
+    "recipe_id": 54257,
+    "c": 891,
+    "name": "yes  virginia there is a great meatloaf"
+   },
+   {
+    "recipe_id": 69173,
+    "c": 753,
+    "name": "kittencal s italian melt in your mouth meatballs"
+   },
+   {
+    "recipe_id": 82102,
+    "c": 676,
+    "name": "kittencal s moist cheddar garlic oven fried chicken breast"
+   }
+  ]
+ },
+ "n_als_items": 194933,
+ "check": {
+  "pop": {
+   "stored_hits": 1898,
+   "same_rank": 1898,
+   "recomputed_top10": 1898,
+   "recomputed_top10_also_stored": 1898
+  },
+  "cb": {
+   "stored_hits": 270,
+   "same_rank": 257,
+   "recomputed_top10": 274,
+   "recomputed_top10_also_stored": 270
+  },
+  "als": {
+   "stored_hits": 1588,
+   "same_rank": 1588,
+   "recomputed_top10": 1590,
+   "recomputed_top10_also_stored": 1588
+  }
+ },
+ "B": {
+  "N": [
+   10,
+   30,
+   100,
+   300,
+   1000,
+   3000,
+   10000,
+   30000,
+   100000
+  ],
+  "recall_at": {
+   "pop": [
+    0.010314040245406775,
+    0.023024546111585092,
+    0.047679340944783474,
+    0.0855011112862119,
+    0.15307492079708293,
+    0.2396302595899381,
+    0.36967520011303057,
+    0.5239673732889181,
+    0.7210318387575331
+   ],
+   "cb": [
+    0.0014889604990734754,
+    0.0029290135364985516,
+    0.006298194227832693,
+    0.013373473679634389,
+    0.029741170844631862,
+    0.061753821574711584,
+    0.13452269034512365,
+    0.26427418609832576,
+    0.40403540900223345
+   ],
+   "als": [
+    0.008640318224550459,
+    0.019204329940604604,
+    0.0403812608343613,
+    0.07461648398824047,
+    0.13593557257052183,
+    0.2157579841431141,
+    0.3318045223099538,
+    0.47405459159552443,
+    0.6799006635112297
+   ]
+  },
+  "unreachable": {
+   "pop": 0.1338325517196407,
+   "cb": 0.5959645909977666,
+   "als": 0.15934594421288875
+  },
+  "pct_mean": {
+   "pop": 0.28952917188446314,
+   "cb": 0.40740658462285045,
+   "als": 0.3167544813555319
+  },
+  "pct_median": {
+   "pop": 0.11212371080613201,
+   "cb": 0.5475485349922508,
+   "als": 0.15232022517991511
+  }
+ },
+ "C": {
+  "pairs_with_profile": 181225,
+  "same_cluster": 0.6968824210280349,
+  "same_cluster_chance": 0.6173608552121567,
+  "same_cluster_pos_only": 0.707505323902945,
+  "chance_pos_only": 0.6267715738725809,
+  "cos_true_mean": 0.04049980634928021,
+  "cos_true_median": 0.0,
+  "cos_true_zero": 0.5897309973789489,
+  "cos_top1_mean": 0.5321209372647392,
+  "cos_all_mean": 0.00940839505169533,
+  "cos_hist": [
+   126245,
+   29636,
+   12636,
+   6201,
+   3003,
+   1553,
+   853,
+   448,
+   257,
+   149,
+   89,
+   37,
+   34,
+   18,
+   18,
+   9,
+   4,
+   5,
+   7,
+   2
+  ],
+  "cos_top1_hist": [
+   0,
+   0,
+   0,
+   0,
+   3,
+   277,
+   2368,
+   6182,
+   8303,
+   7674,
+   6222,
+   5064,
+   3735,
+   2579,
+   2348,
+   1476,
+   1177,
+   770,
+   518,
+   639
+  ],
+  "by_n_clusters": [
+   {
+    "group": "1개",
+    "pairs": 18606,
+    "same": 0.10620230033322584,
+    "chance": 0.0305002921986844
+   },
+   {
+    "group": "2~3개",
+    "pairs": 12307,
+    "same": 0.16429674169172015,
+    "chance": 0.07236221183065951
+   },
+   {
+    "group": "4~9개",
+    "pairs": 16827,
+    "same": 0.3346407559279729,
+    "chance": 0.193605518640651
+   },
+   {
+    "group": "10개 이상",
+    "pairs": 133518,
+    "same": 0.8883596219236357,
+    "chance": 0.8155567915725325
+   }
+  ],
+  "no_profile": 0.015193918085435902,
+  "zero_overlap": 0.5807706729123306
+ },
+ "D": {
+  "bins": [
+   "1~10위",
+   "11~100위",
+   "101~300위",
+   "301~1,000위",
+   "1,001~10,000위",
+   "10,001위 이하",
+   "학습 구간에 없음"
+  ],
+  "rec_slots": {
+   "pop": 522560,
+   "cb": 494599,
+   "als": 494934
+  },
+  "rec_by_bin": {
+   "pop": [
+    515285,
+    7275,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cb": [
+    207,
+    909,
+    1654,
+    4263,
+    39504,
+    410517,
+    37545
+   ],
+   "als": [
+    250891,
+    178506,
+    3353,
+    22029,
+    40155,
+    0,
+    0
+   ]
+  },
+  "list_overlap": {
+   "pop_als": {
+    "users_with_both": 49494,
+    "same_slots": 255821,
+    "mean_same_of_10": 5.168727522527983
+   },
+   "pop_cb": {
+    "users_with_both": 49461,
+    "same_slots": 208,
+    "mean_same_of_10": 0.0042053334950769294
+   },
+   "als_cb": {
+    "users_with_both": 49461,
+    "same_slots": 233,
+    "mean_same_of_10": 0.004710782232465983
+   }
+  },
+  "hit_pairs": {
+   "pop": 1898,
+   "cb": 270,
+   "als": 1588
+  },
+  "hit_by_bin": {
+   "pop": [
+    1806,
+    92,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cb": [
+    0,
+    3,
+    11,
+    36,
+    52,
+    119,
+    49
+   ],
+   "als": [
+    1028,
+    518,
+    10,
+    12,
+    20,
+    0,
+    0
+   ]
+  },
+  "hit_items": {
+   "pop": 27,
+   "cb": 207,
+   "als": 58
+  },
+  "cb_hits_also_other": 1,
+  "cb_hits_only": 269,
+  "pop_als_same_pair": 1087,
+  "cb_hit_median_c": 5.5,
+  "pop_hit_median_c": 948.0,
+  "als_hit_median_c": 753.0
+ },
+ "E": {
+  "label_counts": {
+   "zer": 49803,
+   "als": 1185,
+   "pop": 932,
+   "cb": 257,
+   "tie": 79
+  },
+  "hit_users": {
+   "pop": 1780,
+   "cb": 267,
+   "als": 1485
+  },
+  "hit_any": 2453,
+  "hit_pop_and_als": 1062,
+  "hit_cb_only": 250,
+  "both_als_higher": 769,
+  "both_pop_higher": 216,
+  "nrel_mean": 3.521528628291488,
+  "nrel_one": 0.780063533374158,
+  "by_bucket": [
+   {
+    "group": "1",
+    "users": 18494,
+    "labeled": 559,
+    "hit_pop": 0.021033848815832163,
+    "hit_cb": 0.006434519303557911,
+    "hit_als": 0.012166107926895209,
+    "ndcg_pop": 0.010379452551483283,
+    "ndcg_cb": 0.004428927954504494,
+    "ndcg_als": 0.006574505953750868,
+    "best_pop": 257,
+    "best_cb": 119,
+    "best_als": 183
+   },
+   {
+    "group": "2",
+    "users": 7894,
+    "labeled": 244,
+    "hit_pop": 0.020648593868761084,
+    "hit_cb": 0.006840638459589561,
+    "hit_als": 0.01444134785913352,
+    "ndcg_pop": 0.00991006842267168,
+    "ndcg_cb": 0.0038718222682610987,
+    "ndcg_als": 0.007350268110715009,
+    "best_pop": 96,
+    "best_cb": 54,
+    "best_als": 94
+   },
+   {
+    "group": "3-4",
+    "users": 7303,
+    "labeled": 210,
+    "hit_pop": 0.022593454744625496,
+    "hit_cb": 0.0017800903738189786,
+    "hit_als": 0.018485553881966314,
+    "ndcg_pop": 0.010134791529552595,
+    "ndcg_cb": 0.0012067305413845074,
+    "ndcg_als": 0.009530769971084154,
+    "best_pop": 82,
+    "best_cb": 13,
+    "best_als": 115
+   },
+   {
+    "group": "5-9",
+    "users": 8046,
+    "labeled": 225,
+    "hit_pop": 0.020879940343027592,
+    "hit_cb": 0.002361421824509073,
+    "hit_als": 0.018518518518518517,
+    "ndcg_pop": 0.008742165603589867,
+    "ndcg_cb": 0.0011712689094158276,
+    "ndcg_als": 0.007869009179007451,
+    "best_pop": 89,
+    "best_cb": 18,
+    "best_als": 118
+   },
+   {
+    "group": "10-19",
+    "users": 4911,
+    "labeled": 249,
+    "hit_pop": 0.03868865811443698,
+    "hit_cb": 0.0014253716147424149,
+    "hit_als": 0.04031765424557117,
+    "ndcg_pop": 0.009458970245972202,
+    "ndcg_cb": 0.0003540266818426751,
+    "ndcg_als": 0.010569856361565277,
+    "best_pop": 88,
+    "best_cb": 6,
+    "best_als": 155
+   },
+   {
+    "group": "20-49",
+    "users": 3355,
+    "labeled": 371,
+    "hit_pop": 0.08852459016393442,
+    "hit_cb": 0.004172876304023845,
+    "hit_als": 0.08375558867362146,
+    "ndcg_pop": 0.012361754408837144,
+    "ndcg_cb": 0.0006250592911511187,
+    "ndcg_als": 0.013306342612792054,
+    "best_pop": 130,
+    "best_cb": 13,
+    "best_als": 228
+   },
+   {
+    "group": "50+",
+    "users": 2253,
+    "labeled": 516,
+    "hit_pop": 0.1810918774966711,
+    "hit_cb": 0.018197958277851752,
+    "hit_als": 0.16999556147359077,
+    "ndcg_pop": 0.020817468783186972,
+    "ndcg_cb": 0.0020893759757068487,
+    "ndcg_als": 0.021205074083877073,
+    "best_pop": 190,
+    "best_cb": 34,
+    "best_als": 292
+   }
+  ],
+  "by_span": [
+   {
+    "group": "같은 날",
+    "users": 20775,
+    "labeled": 631,
+    "hit_pop": 0.02045728038507822,
+    "hit_cb": 0.007220216606498195,
+    "hit_als": 0.012178098676293622,
+    "ndcg_pop": 0.01007640805365837,
+    "ndcg_cb": 0.004845658345853384,
+    "ndcg_als": 0.006490883477885609,
+    "best_pop": 277,
+    "best_cb": 150,
+    "best_als": 204
+   },
+   {
+    "group": "1~3일",
+    "users": 776,
+    "labeled": 21,
+    "hit_pop": 0.020618556701030927,
+    "hit_cb": 0.005154639175257732,
+    "hit_als": 0.006443298969072165,
+    "ndcg_pop": 0.010209315432826594,
+    "ndcg_cb": 0.003205073377164278,
+    "ndcg_als": 0.0042373285262158,
+    "best_pop": 12,
+    "best_cb": 4,
+    "best_als": 5
+   },
+   {
+    "group": "4~30일",
+    "users": 2726,
+    "labeled": 69,
+    "hit_pop": 0.019809244314013204,
+    "hit_cb": 0.001467351430667645,
+    "hit_als": 0.016874541452677916,
+    "ndcg_pop": 0.009333504746886987,
+    "ndcg_cb": 0.0005379044664075557,
+    "ndcg_als": 0.008296602386980616,
+    "best_pop": 28,
+    "best_cb": 4,
+    "best_als": 37
+   },
+   {
+    "group": "31~365일",
+    "users": 9940,
+    "labeled": 367,
+    "hit_pop": 0.02806841046277666,
+    "hit_cb": 0.0025150905432595573,
+    "hit_als": 0.024446680080482897,
+    "ndcg_pop": 0.00975269165772576,
+    "ndcg_cb": 0.0009512516287390236,
+    "ndcg_als": 0.009016111657844182,
+    "best_pop": 145,
+    "best_cb": 25,
+    "best_als": 197
+   },
+   {
+    "group": "1년 초과",
+    "users": 18039,
+    "labeled": 1286,
+    "hit_pop": 0.0557680580963468,
+    "hit_cb": 0.004656577415599534,
+    "hit_als": 0.05199844780752813,
+    "ndcg_pop": 0.01162621395765913,
+    "ndcg_cb": 0.0013955954628240201,
+    "ndcg_als": 0.01144645530910896,
+    "best_pop": 470,
+    "best_cb": 74,
+    "best_als": 742
+   }
+  ],
+  "by_gap": [
+   {
+    "group": "같은 날",
+    "users": 9234,
+    "labeled": 493,
+    "hit_pop": 0.02978124323153563,
+    "hit_cb": 0.017868745938921377,
+    "hit_als": 0.02761533463287849,
+    "ndcg_pop": 0.006772926595828924,
+    "ndcg_cb": 0.010609735467828951,
+    "ndcg_als": 0.007181777083297246,
+    "best_pop": 131,
+    "best_cb": 161,
+    "best_als": 201,
+    "cb_minus_pop": [
+     0.0038368088720000266,
+     0.001843940897896789,
+     0.005969468711580637
+    ],
+    "cb_minus_als": [
+     0.003427958384531704,
+     0.0012754219667783972,
+     0.005684049748437492
+    ],
+    "als_minus_pop": [
+     0.00040885048746832286,
+     -0.0005058765948931385,
+     0.0013077263886031299
+    ]
+   },
+   {
+    "group": "1~7일 뒤",
+    "users": 5558,
+    "labeled": 446,
+    "hit_pop": 0.06099316300827636,
+    "hit_cb": 0.006477150053976251,
+    "hit_als": 0.052356962936308024,
+    "ndcg_pop": 0.014634235352409194,
+    "ndcg_cb": 0.0026902431351437154,
+    "ndcg_als": 0.011495970014842484,
+    "best_pop": 182,
+    "best_cb": 36,
+    "best_als": 228,
+    "cb_minus_pop": [
+     -0.011943992217265479,
+     -0.014266857803539076,
+     -0.009622573133991978
+    ],
+    "cb_minus_als": [
+     -0.008805726879698767,
+     -0.010864878162331526,
+     -0.0067169587707477324
+    ],
+    "als_minus_pop": [
+     -0.0031382653375667128,
+     -0.00521923378508628,
+     -0.001260406872561206
+    ]
+   },
+   {
+    "group": "8~30일 뒤",
+    "users": 6611,
+    "labeled": 351,
+    "hit_pop": 0.03947965512025412,
+    "hit_cb": 0.0033277870216306157,
+    "hit_als": 0.038420813795189836,
+    "ndcg_pop": 0.009698944621406391,
+    "ndcg_cb": 0.0010920333663454753,
+    "ndcg_als": 0.009926041397957866,
+    "best_pop": 122,
+    "best_cb": 18,
+    "best_als": 211,
+    "cb_minus_pop": [
+     -0.008606911255060915,
+     -0.010270361347546057,
+     -0.007037156974559045
+    ],
+    "cb_minus_als": [
+     -0.00883400803161239,
+     -0.010490369498955321,
+     -0.007192506408436759
+    ],
+    "als_minus_pop": [
+     0.00022709677655147564,
+     -0.0012497599398212165,
+     0.0016369066349093265
+    ]
+   },
+   {
+    "group": "31~365일 뒤",
+    "users": 19236,
+    "labeled": 719,
+    "hit_pop": 0.03155541692659596,
+    "hit_cb": 0.001455604075691412,
+    "hit_als": 0.023965481389062175,
+    "ndcg_pop": 0.010703562085236446,
+    "ndcg_cb": 0.0006357328452727964,
+    "ndcg_als": 0.008136499024660402,
+    "best_pop": 324,
+    "best_cb": 26,
+    "best_als": 369,
+    "cb_minus_pop": [
+     -0.010067829239963652,
+     -0.01114434483390731,
+     -0.009025102502759815
+    ],
+    "cb_minus_als": [
+     -0.007500766179387605,
+     -0.008508822911224843,
+     -0.0065192028328501786
+    ],
+    "als_minus_pop": [
+     -0.0025670630605760443,
+     -0.0036335476735907426,
+     -0.001579138516142043
+    ]
+   },
+   {
+    "group": "1년 넘어서",
+    "users": 11617,
+    "labeled": 365,
+    "hit_pop": 0.025652061633812517,
+    "hit_cb": 0.0013772918998020143,
+    "hit_als": 0.0192820865972282,
+    "ndcg_pop": 0.011662067767267503,
+    "ndcg_cb": 0.0005923686100645766,
+    "ndcg_als": 0.008996271037822638,
+    "best_pop": 173,
+    "best_cb": 16,
+    "best_als": 176,
+    "cb_minus_pop": [
+     -0.011069699157202927,
+     -0.012600817532710428,
+     -0.009630309685213376
+    ],
+    "cb_minus_als": [
+     -0.008403902427758061,
+     -0.009757299648326324,
+     -0.007061051779115255
+    ],
+    "als_minus_pop": [
+     -0.0026657967294448654,
+     -0.004101492075136199,
+     -0.0012507534703222168
+    ]
+   }
+  ],
+  "by_pop": [
+   {
+    "group": "가장 덜 알려진 25%",
+    "users": 13065,
+    "labeled": 300,
+    "hit_pop": 0.013547646383467279,
+    "hit_cb": 0.00711825487944891,
+    "hit_als": 0.008802143130501339,
+    "ndcg_pop": 0.005203038631723925,
+    "ndcg_cb": 0.00372285933110893,
+    "ndcg_als": 0.003037730862978582,
+    "best_pop": 117,
+    "best_cb": 91,
+    "best_als": 92
+   },
+   {
+    "group": "25~50%",
+    "users": 13069,
+    "labeled": 537,
+    "hit_pop": 0.03152498278368659,
+    "hit_cb": 0.004514499961741526,
+    "hit_als": 0.02632183028540822,
+    "ndcg_pop": 0.008496085232843124,
+    "ndcg_cb": 0.001957420800807927,
+    "ndcg_als": 0.006692646342960105,
+    "best_pop": 214,
+    "best_cb": 56,
+    "best_als": 267
+   },
+   {
+    "group": "50~75%",
+    "users": 13058,
+    "labeled": 734,
+    "hit_pop": 0.04472354112421504,
+    "hit_cb": 0.0039056517077653546,
+    "hit_als": 0.03997549395006892,
+    "ndcg_pop": 0.010935739283007492,
+    "ndcg_cb": 0.0016389977933923578,
+    "ndcg_als": 0.010202565100936303,
+    "best_pop": 269,
+    "best_cb": 49,
+    "best_als": 416
+   },
+   {
+    "group": "가장 유명한 25%",
+    "users": 13064,
+    "labeled": 803,
+    "hit_pop": 0.046463563992651565,
+    "hit_cb": 0.004898958971218616,
+    "hit_als": 0.0385793018983466,
+    "ndcg_pop": 0.017418711535642638,
+    "ndcg_cb": 0.0033397031232351923,
+    "ndcg_als": 0.01503952255261228,
+    "best_pop": 332,
+    "best_cb": 61,
+    "best_als": 410
+   }
+  ],
+  "hit_regions": {
+   "000": 49803,
+   "001": 416,
+   "010": 250,
+   "011": 7,
+   "100": 716,
+   "101": 1054,
+   "110": 2,
+   "111": 8
+  },
+  "persona_median": {
+   "als": {
+    "n_train": 14.0,
+    "n_pos": 12.0,
+    "span_days": 632.0,
+    "gap_days": 22.0,
+    "avg_log_pop": 3.3234450387749295,
+    "n_topics": 9.0,
+    "topic_entropy": 2.1186492470699507,
+    "n_terms": 81.0,
+    "nrel": 3.0
+   },
+   "cb": {
+    "n_train": 2.0,
+    "n_pos": 2.0,
+    "span_days": 0.0,
+    "gap_days": 0.0,
+    "avg_log_pop": 2.5249280036247685,
+    "n_topics": 1.0,
+    "topic_entropy": -0.0,
+    "n_terms": 13.0,
+    "nrel": 1.0
+   },
+   "pop": {
+    "n_train": 6.0,
+    "n_pos": 5.0,
+    "span_days": 381.5,
+    "gap_days": 40.5,
+    "avg_log_pop": 3.313188500696193,
+    "n_topics": 5.0,
+    "topic_entropy": 1.4941751382893085,
+    "n_terms": 38.5,
+    "nrel": 1.0
+   },
+   "tie": {
+    "n_train": 10.0,
+    "n_pos": 8.0,
+    "span_days": 413.0,
+    "gap_days": 52.0,
+    "avg_log_pop": 3.132904855147305,
+    "n_topics": 6.0,
+    "topic_entropy": 1.7917594692280547,
+    "n_terms": 54.0,
+    "nrel": 2.0
+   },
+   "zer": {
+    "n_train": 2.0,
+    "n_pos": 2.0,
+    "span_days": 57.0,
+    "gap_days": 69.0,
+    "avg_log_pop": 2.856824591916669,
+    "n_topics": 2.0,
+    "topic_entropy": 0.6931471805599453,
+    "n_terms": 16.0,
+    "nrel": 1.0
+   }
+  },
+  "win_gap_mean": {
+   "pop": 0.330150769363116,
+   "cb": 0.5344840914556643,
+   "als": 0.1811400387003152
+  }
+ },
+ "F": [
+  {
+   "best": "pop",
+   "user_id": 25638,
+   "train": [
+    {
+     "name": "cheechako chicken",
+     "rating": 5,
+     "date": "2002-11-08"
+    },
+    {
+     "name": "banana pumpkin bread with brown sugar icing",
+     "rating": 5,
+     "date": "2003-02-28"
+    }
+   ],
+   "answers": [
+    "best banana bread"
+   ],
+   "recs": {
+    "pop": [
+     {
+      "rank": 1,
+      "name": "best banana bread",
+      "hit": true
+     },
+     {
+      "rank": 2,
+      "name": "to die for crock pot roast",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "creamy cajun chicken pasta",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "crock pot chicken with black beans   cream cheese",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "jo mama s world famous spaghetti",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "best ever banana cake with cream cheese frosting",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "whatever floats your boat  brownies",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "yes  virginia there is a great meatloaf",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "kittencal s italian melt in your mouth meatballs",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+      "hit": false
+     }
+    ],
+    "cb": [
+     {
+      "rank": 1,
+      "name": "banana banana nut bread",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "kay s banana nut cake",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "banana popsicles",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "southern living s easiest banana bread ever",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "bananaumpkin muffins",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "chicken with rosemary sauce",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "spiced pumpkin nut bread",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "super moist banana bread",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "honey thyme mustard",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "skillet herb roasted chicken",
+      "hit": false
+     }
+    ],
+    "als": [
+     {
+      "rank": 1,
+      "name": "crock pot chicken with black beans   cream cheese",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "to die for crock pot roast",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "jo mama s world famous spaghetti",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "best banana bread",
+      "hit": true
+     },
+     {
+      "rank": 5,
+      "name": "creamy cajun chicken pasta",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "best ever banana cake with cream cheese frosting",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "oven fried chicken chimichangas",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "whatever floats your boat  brownies",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "kittencal s italian melt in your mouth meatballs",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+      "hit": false
+     }
+    ]
+   }
+  },
+  {
+   "best": "cb",
+   "user_id": 8639,
+   "train": [
+    {
+     "name": "best banana bread",
+     "rating": 5,
+     "date": "2001-04-24"
+    },
+    {
+     "name": "regular white icing  add butter to make buttercream icing",
+     "rating": 1,
+     "date": "2002-06-08"
+    },
+    {
+     "name": "lyla s baked chicken and rice",
+     "rating": 4,
+     "date": "2003-10-04"
+    },
+    {
+     "name": "chicken and mashed potato bake",
+     "rating": 5,
+     "date": "2003-10-06"
+    },
+    {
+     "name": "smothered fried chicken",
+     "rating": 5,
+     "date": "2003-11-02"
+    },
+    {
+     "name": "chicken in gravy",
+     "rating": 4,
+     "date": "2003-12-29"
+    }
+   ],
+   "answers": [
+    "betty s derby fried chicken"
+   ],
+   "recs": {
+    "pop": [
+     {
+      "rank": 1,
+      "name": "to die for crock pot roast",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "creamy cajun chicken pasta",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "crock pot chicken with black beans   cream cheese",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "jo mama s world famous spaghetti",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "best ever banana cake with cream cheese frosting",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "whatever floats your boat  brownies",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "yes  virginia there is a great meatloaf",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "kittencal s italian melt in your mouth meatballs",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "japanese mum s chicken",
+      "hit": false
+     }
+    ],
+    "cb": [
+     {
+      "rank": 1,
+      "name": "betty s derby fried chicken",
+      "hit": true
+     },
+     {
+      "rank": 2,
+      "name": "county fair chicken",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "oven fried paprika chicken",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "banana bread 3",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "banana banana bread",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "sour cream banana bread",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "bestest ever banana bread",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "mashed potato doughnuts   spudnuts",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "banana chocolate chip loaf",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "low calorie banana bread",
+      "hit": false
+     }
+    ],
+    "als": [
+     {
+      "rank": 1,
+      "name": "pulled pork  crock pot",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "banana banana bread",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "kittencal s italian melt in your mouth meatballs",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "the sweetest blueberry muffins",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "dark chocolate cake",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "country white bread or dinner rolls  bread machine",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "pete s scratch pancakes",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "perfect chocolate brownies",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "kittencal s 5 minute cinnamon flop brunch cake",
+      "hit": false
+     }
+    ]
+   }
+  },
+  {
+   "best": "als",
+   "user_id": 9441,
+   "train": [
+    {
+     "name": "pig in the blankets",
+     "rating": 5,
+     "date": "2001-05-16"
+    },
+    {
+     "name": "hot dorito dip",
+     "rating": 0,
+     "date": "2001-08-29"
+    },
+    {
+     "name": "ten minute cheater s pizza",
+     "rating": 4,
+     "date": "2001-10-03"
+    },
+    {
+     "name": "kentucky apple festival apple pie",
+     "rating": 4,
+     "date": "2001-10-15"
+    },
+    {
+     "name": "mushroom and cream cheese canapes",
+     "rating": 5,
+     "date": "2003-01-21"
+    },
+    {
+     "name": "root beer jelly",
+     "rating": 5,
+     "date": "2003-11-03"
+    }
+   ],
+   "answers": [
+    "yes  virginia there is a great meatloaf"
+   ],
+   "recs": {
+    "pop": [
+     {
+      "rank": 1,
+      "name": "best banana bread",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "to die for crock pot roast",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "creamy cajun chicken pasta",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "crock pot chicken with black beans   cream cheese",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "jo mama s world famous spaghetti",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "best ever banana cake with cream cheese frosting",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "whatever floats your boat  brownies",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "yes  virginia there is a great meatloaf",
+      "hit": true
+     },
+     {
+      "rank": 9,
+      "name": "kittencal s italian melt in your mouth meatballs",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+      "hit": false
+     }
+    ],
+    "cb": [
+     {
+      "rank": 1,
+      "name": "toad in the hole",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "1 minute meatballs",
+      "hit": false
+     },
+     {
+      "rank": 3,
+      "name": "blackberry jelly",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "breakfast sausage gravy",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "apple pepper jelly",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "port wine jelly",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "gaaaaarlic jelly",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "sweet apple bites",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "apple pot pie",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "honey lemon jelly",
+      "hit": false
+     }
+    ],
+    "als": [
+     {
+      "rank": 1,
+      "name": "best ever banana cake with cream cheese frosting",
+      "hit": false
+     },
+     {
+      "rank": 2,
+      "name": "yes  virginia there is a great meatloaf",
+      "hit": true
+     },
+     {
+      "rank": 3,
+      "name": "kittencal s italian melt in your mouth meatballs",
+      "hit": false
+     },
+     {
+      "rank": 4,
+      "name": "jo mama s world famous spaghetti",
+      "hit": false
+     },
+     {
+      "rank": 5,
+      "name": "oven fried chicken chimichangas",
+      "hit": false
+     },
+     {
+      "rank": 6,
+      "name": "the best easy beef and broccoli stir fry",
+      "hit": false
+     },
+     {
+      "rank": 7,
+      "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+      "hit": false
+     },
+     {
+      "rank": 8,
+      "name": "japanese mum s chicken",
+      "hit": false
+     },
+     {
+      "rank": 9,
+      "name": "my family s favorite sloppy joes  pizza joes",
+      "hit": false
+     },
+     {
+      "rank": 10,
+      "name": "kittencal s 5 minute cinnamon flop brunch cake",
+      "hit": false
+     }
+    ]
+   }
+  }
+ ],
+ "sec": {
+  "split": 13.3,
+  "A_popularity": 4.4,
+  "B_C_ranks": 43.3,
+  "B_C_summary": 0.1,
+  "D_overlap": 4.0,
+  "E_users": 3.9,
+  "F_examples": 1.8
+ }
+}

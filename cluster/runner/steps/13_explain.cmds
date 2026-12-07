@@ -1,0 +1,17 @@
+!echo ==== [13] 해석 분석: 정답의 인기 순위, 기법별 정답 순위, 취향과의 유사도 (35_explain.py, YARN 실행기 3개)
+@master EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/35_explain.py > ~/project/logs/35_explain.log 2>&1; rc=$?; grep -E '^LAP|Error:' ~/project/logs/35_explain.log | paste - - - - ; sed -n '/^== 대상/,/^== \[D\]/p' ~/project/logs/35_explain.log | grep -v '^== \[D\]'; exit $rc
+!cap 16_explain_ranks
+!clear
+!echo ==== [13] 해석 분석: 추천 목록과 적중의 겹침, 평가 수·활동 기간별 적중률
+@master sed -n '/^== \[D\]/,/-- 마지막 학습 평가/p' ~/project/logs/35_explain.log | grep -v '마지막 학습 평가'
+!cap 16b_explain_overlap
+!clear
+!echo ==== [13] 해석 분석: 다음 평가까지의 간격·레시피 인기도별 적중률, 기법별로 가장 잘 맞은 사용자의 중앙값
+@master sed -n '/-- 마지막 학습 평가/,/^== \[F\]/p' ~/project/logs/35_explain.log | grep -v '^== \[F\]'
+@master hdfs dfs -du -h /project/recsys/results 2>/dev/null
+!cap 16c_explain_users
+!clear
+!echo ==== [13] 해석 분석: 실제 사용자 세 명의 예 (좋아한 레시피, 세 기법의 추천, 정답)
+@master sed -n '/^== \[F\]/,$p' ~/project/logs/35_explain.log
+@master ls -l ~/project/results | grep -E 'explain' | awk '{printf "%-22s %10s\n", $9, $5}'
+!cap 16d_explain_examples

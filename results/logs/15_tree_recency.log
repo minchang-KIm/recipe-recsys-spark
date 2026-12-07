@@ -1,0 +1,83 @@
+[2026-12-07 22:20:43] ubuntu@ubuntu-master$ EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/36_tree_recency.py > ~/project/logs/36_tree_recency.log 2>&1; rc=$?; grep -E '^LAP|Error:' ~/project/logs/36_tree_recency.log | paste - - - - ; sed -n '/^== 쉰 기간(/,/^== 쉰 기간 구간별/p' ~/project/logs/36_tree_recency.log | grep -v '^== 쉰 기간 구간별'; exit $rc   (docker.exe exec -u ubuntu hw2-master bash -lc)
+LAP load            10.3 s	LAP cross_table      1.9 s	LAP cross_validation    75.4 s	LAP bootstrap       15.4 s
+== 쉰 기간(마지막 학습 평가에서 평가 구간 첫 평가까지): 같은 날 17.7%, 중앙값 66일, 사용자 52256명 (라벨 있는 사용자 2374명)
+== 평가 수 x 쉰 기간별 평균 NDCG@10 (괄호는 같은 사용자 짝 차이의 95% 신뢰구간)
+   평가 수     쉰 기간        사용자    pop      cb       als     | cb - pop                      als - pop
+   1~2건      같은 날           4900   0.0054   0.0173   0.0055  | +0.0119 (+0.0086 ~ +0.0155)   +0.0001 (-0.0013 ~ +0.0014)
+   1~2건      하루 이상 뒤       21488   0.0113   0.0013   0.0071  | -0.0101 (-0.0113 ~ -0.0089)   -0.0042 (-0.0053 ~ -0.0032)
+   3~9건      같은 날           2238   0.0050   0.0046   0.0059  | -0.0004 (-0.0035 ~ +0.0028)   +0.0008 (-0.0008 ~ +0.0027)
+   3~9건      하루 이상 뒤       13111   0.0101   0.0006   0.0091  | -0.0095 (-0.0109 ~ -0.0083)   -0.0010 (-0.0022 ~ +0.0002)
+   10건 이상    같은 날           2096   0.0118   0.0013   0.0125  | -0.0105 (-0.0126 ~ -0.0085)   +0.0008 (-0.0010 ~ +0.0025)
+   10건 이상    하루 이상 뒤        8423   0.0131   0.0007   0.0140  | -0.0124 (-0.0135 ~ -0.0113)   +0.0009 (-0.0001 ~ +0.0020)
+== 5묶음 교차검증 3회 반복 (30_tree.py와 같은 묶음), 전체 사용자 평균 NDCG@10 (괄호는 95% 신뢰구간, 고른 기법은 인기/콘텐츠/협업)
+   단일 기법(인기 기반)           0.0105 (0.0099~0.0111)
+   쉰 기간만                  0.0091 (0.0085~0.0097)  단일 대비 -0.0014 (-0.0020~-0.0009) -13.4%  고른 기법  9/ 0/91%
+   쉰 기간만 (가중)             0.0112 (0.0105~0.0118)  단일 대비 +0.0007 (+0.0003~+0.0010)  +6.2%  고른 기법 81/18/ 1%
+   평가 수 + 쉰 기간            0.0115 (0.0108~0.0122)  단일 대비 +0.0010 (+0.0005~+0.0014)  +9.3%  고른 기법 42/10/48%
+   평가 수 + 쉰 기간 (가중)       0.0117 (0.0110~0.0123)  단일 대비 +0.0011 (+0.0007~+0.0016) +10.9%  고른 기법 53/13/34%
+   11개 + 쉰 기간             0.0114 (0.0107~0.0120)  단일 대비 +0.0009 (+0.0004~+0.0013)  +8.4%  고른 기법 43/ 8/49%
+   11개 + 쉰 기간 (가중)        0.0118 (0.0111~0.0124)  단일 대비 +0.0013 (+0.0008~+0.0017) +12.0%  고른 기법 56/11/33%
+   기존 11개(대조) (가중)        0.0105 (0.0099~0.0110)  단일 대비 -0.0001 (-0.0004~+0.0003)  -0.6%  고른 기법 58/11/30%
+   상한(사용자별 최고)            0.0173 (0.0164~0.0181)
+   대조: 기존 11개 특성 가중 트리 tree.json 0.010452 (일치) / 다시 계산 0.010452
+[exit=0]
+[2026-12-07 22:22:40] ubuntu@ubuntu-master$ sed -n '/^== 쉰 기간 구간별/,$p' ~/project/logs/36_tree_recency.log   (docker.exe exec -u ubuntu hw2-master bash -lc)
+== 쉰 기간 구간별 NDCG@10과 가중 트리(평가 수 + 쉰 기간)가 고른 기법
+   쉰 기간          사용자    인기     콘텐츠    협업    | 트리가 고른 기법(인기/콘텐츠/협업)    트리      상한
+   같은 날             9234   0.0068   0.0106   0.0072  |          6% /  76% /  18%            0.0129   0.0207
+   1~7일 뒤           5558   0.0146   0.0027   0.0115  |         53% /   0% /  47%            0.0149   0.0225
+   8~30일 뒤          6611   0.0097   0.0011   0.0099  |         52% /   0% /  48%            0.0103   0.0156
+   31~365일 뒤       19236   0.0107   0.0006   0.0081  |         59% /   0% /  41%            0.0107   0.0151
+   1년 넘어서          11617   0.0117   0.0006   0.0090  |         80% /   0% /  20%            0.0115   0.0166
+== 최종 트리 (평가 수 + 쉰 기간, 가중치 있음, 깊이 3) 특성 중요도: gap_days 0.74, n_train 0.26
+     If (gap_days <= 0.5)
+      If (n_train <= 8.5)  -> cb
+      Else (n_train > 8.5)
+       If (n_train <= 15.5)  -> als
+       Else (n_train > 15.5)  -> pop
+     Else (gap_days > 0.5)
+      If (n_train <= 3.5)  -> pop
+      Else (n_train > 3.5)
+       If (gap_days <= 1129.5)  -> als
+       Else (gap_days > 1129.5)  -> pop
+== 최종 트리 (11개 + 쉰 기간, 가중치 있음, 깊이 3) 특성 중요도: gap_days 0.61, conc 0.14, avg_log_pop 0.14, n_terms 0.10, mean_rating 0.00
+     If (gap_days <= 0.5)
+      If (conc <= 0.024)
+       If (mean_rating <= 4.956)  -> pop
+       Else (mean_rating > 4.956)  -> als
+      Else (conc > 0.024)
+       If (avg_log_pop <= 4.865)  -> cb
+       Else (avg_log_pop > 4.865)  -> pop
+     Else (gap_days > 0.5)
+      If (n_terms <= 11.5)  -> pop
+      Else (n_terms > 11.5)
+       If (gap_days <= 1129.5)  -> als
+       Else (gap_days > 1129.5)  -> pop
+== 소요 시간(초): load 10.3, cross_table 1.9, cross_validation 75.4, bootstrap 15.4
+[exit=0]
+[2026-12-07 22:22:43] ubuntu@ubuntu-master$ RECSYS_HOME=/home/ubuntu/project python3 ~/project/46_recency_plots.py 2>&1 | tail -14; ls -l ~/project/results | grep -E 'recency' | awk '{printf "%-28s %9s\n", $9, $5}'   (docker.exe exec -u ubuntu hw2-master bash -lc)
+saved fig_n_recency.png
+   평가 수                     -2.7% (  -6.3% ~   +0.8%)
+   평가 수 (가중)                -0.5% (  -2.5% ~   +1.5%)
+   평가 기록 5개                 -5.3% (  -9.2% ~   -1.2%)
+   평가 기록 5개 (가중)            -1.3% (  -4.2% ~   +1.6%)
+   전체 11개                   -7.9% ( -12.4% ~   -3.3%)
+   전체 11개 (가중)              -0.6% (  -4.1% ~   +2.8%)
+   쉰 기간                    -13.4% ( -18.5% ~   -8.4%)
+   쉰 기간 (가중)                +6.2% (  +2.8% ~   +9.8%)
+   평가 수 + 쉰 기간              +9.3% (  +4.9% ~  +13.8%)
+   평가 수 + 쉰 기간 (가중)        +10.9% (  +6.7% ~  +15.2%)
+   11개 + 쉰 기간               +8.4% (  +4.1% ~  +12.7%)
+   11개 + 쉰 기간 (가중)         +12.0% (  +7.9% ~  +16.0%)
+fig_n_recency.png               171493
+tree_recency.json                16085
+tree_recency_oof_ndcg.csv      4788931
+[exit=0]
+[2026-12-07 22:22:44] mck@MCK$ docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+results: 39 files, logs: 36 files
+[exit=0]
+[2026-12-07 22:22:44] ubuntu@ubuntu-master$ yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -3   (docker.exe exec -u ubuntu hw2-master bash -lc)
+application_1796647187988_0002 recsys-35-explain SUCCEEDED 100%
+application_1796647187988_0003 recsys-36-tree-recency SUCCEEDED 100%
+application_1796647187988_0004 recsys-36-tree-recency SUCCEEDED 100%
+[exit=0]

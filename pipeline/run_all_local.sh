@@ -36,10 +36,14 @@ step 18_recipe_text.py "${KS:-10,20}"
 step 19_validation.py "${VAL_N:-2000}"
 step 20_experiment.py 0
 step 30_tree.py 3 "${TREE_REPS:-1}"
+step 35_explain.py
+step 36_tree_recency.py 3 "${TREE_REPS:-1}"
 step 25_perf.py scale 1
 step 25_perf.py bench "${BENCH_N:-500}"
-echo "== 40_plots.py"
-python3 "$ROOT/pipeline/40_plots.py" > "$LOG/40_plots.log" 2>&1 || { tail -n 30 "$LOG/40_plots.log"; exit 1; }
+echo "== 47_gap_similarity.py, 40_plots.py, 45_explain_plots.py, 46_recency_plots.py"
+for f in 47_gap_similarity 40_plots 45_explain_plots 46_recency_plots; do
+  python3 "$ROOT/pipeline/$f.py" > "$LOG/$f.log" 2>&1 || { tail -n 30 "$LOG/$f.log"; exit 1; }
+done
 echo "   그림 $(ls "$RECSYS_HOME"/results/fig_*.png | wc -l)개"
 step 50_export_demo.py
 echo "== demo/build_data.py"

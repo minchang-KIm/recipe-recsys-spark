@@ -1,0 +1,13 @@
+!echo ==== [15] 쉰 기간을 넣은 선택 기준: 평가 수 x 쉰 기간별 정확도와 5묶음 교차검증 (36_tree_recency.py, YARN 실행기 3개)
+@master EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/36_tree_recency.py > ~/project/logs/36_tree_recency.log 2>&1; rc=$?; grep -E '^LAP|Error:' ~/project/logs/36_tree_recency.log | paste - - - - ; sed -n '/^== 쉰 기간(/,/^== 쉰 기간 구간별/p' ~/project/logs/36_tree_recency.log | grep -v '^== 쉰 기간 구간별'; exit $rc
+!cap 18_recency_cv
+!clear
+!echo ==== [15] 쉰 기간을 넣은 선택 기준: 쉰 기간 구간별 배정, 전체 사용자로 학습한 최종 트리
+@master sed -n '/^== 쉰 기간 구간별/,$p' ~/project/logs/36_tree_recency.log
+!cap 18b_recency_tree
+!clear
+!echo ==== [15] 쉰 기간을 넣은 선택 기준: 그래프 (46_recency_plots.py), 결과 파일 회수
+@master RECSYS_HOME=/home/ubuntu/project python3 ~/project/46_recency_plots.py 2>&1 | tail -14; ls -l ~/project/results | grep -E 'recency' | awk '{printf "%-28s %9s\n", $9, $5}'
+docker.exe cp hw2-master:/home/ubuntu/project/results/. results/ && docker.exe cp hw2-master:/home/ubuntu/project/logs/. logs/ && echo "results: $(ls results | wc -l) files, logs: $(ls logs | wc -l) files"
+@master yarn application -list -appStates FINISHED,FAILED,KILLED 2>/dev/null | grep recsys | awk '{print $1, $2, $7, $8}' | sort | tail -3
+!cap 19_recency_plots

@@ -46,10 +46,16 @@ Food.com 평가 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 필�
 - 콘텐츠 기반은 정확도가 가장 낮았지만 추천한 레시피 종류가 다른 두 기법보다 훨씬 넓었다.
 - 세 기법 모두 테스트 레시피를 하나도 맞히지 못한 사용자가 95.3%였다. 사용자마다 가장 잘 맞은 기법을 사후에 고르면 NDCG@10이 0.0173(+64%)까지 오른다.
 - 사용자 특성으로 기법을 고르는 Decision Tree 6종(특성 조합 3개 × 가중치 유무)은 5묶음 교차검증 3회에서 모두 인기 기반 단일 적용을 넘지 못했다. 가중치 없는 트리는 -2.7~-7.9%, 1·2위 기법의 NDCG 차이로 가중한 트리는 -0.5~-1.3%였다. 기법 사이에 승패가 갈려 라벨을 만들 수 있는 사용자가 2,374명(4.5%)뿐이었다.
+- 왜 그런지는 정답 184,021쌍을 하나씩 놓고 봤다(`35_explain.py`). 정답 가운데 인기 10위 안의 레시피는 1.0%뿐이고 63.1%는 인기 1만 위 밖이거나 학습 구간에 없던 레시피였다. 인기 기반은 인기 10위 안의 정답 1,806쌍을 모두 맞혔다. ALS는 추천의 87.4%가 인기 300위 안이어서 추천 10개 중 평균 5.2개가 인기 기반과 같았다.
+- 콘텐츠 기반이 1위로 추천한 레시피는 사용자 프로필과의 코사인 유사도가 평균 0.53인데 실제 정답은 0.04였다. 정답의 58.1%는 프로필과 겹치는 재료·태그가 없었다. 그래도 콘텐츠 기반이 맞힌 270쌍 중 269쌍은 다른 두 기법이 못 맞힌 정답이었다.
+- 평가가 1~2건이고 다음 평가를 같은 날 이어서 남긴 사용자 4,900명에서는 콘텐츠 기반(0.0173)이 인기 기반(0.0054)의 3.2배였다. 하루 이상 지나서 평가한 21,488명에서는 인기 기반(0.0113)이 가장 높았다.
+- 쉰 기간(마지막 학습 평가에서 다음 평가까지의 날 수)을 Decision Tree의 입력에 더하면(`36_tree_recency.py`) 같은 교차검증에서 평가 수 + 쉰 기간 트리가 +10.9%(95% 신뢰구간 +6.7~+15.2%), 특성 11개 + 쉰 기간 트리가 +12.0% 높았다. 이득의 95%는 같은 날 구간에서 나왔다. 트리의 규칙은 "같은 날 이어서 보는 중이고 평가 8건 이하이면 콘텐츠 기반, 하루 이상 지나 다시 왔을 때 3건 이하이면 인기 기반, 4건 이상이면 ALS"이다.
 - 리뷰 분류기(로지스틱 회귀, 단어와 bigram) 검증 AUC는 0.9925였다. 별점 없이 남긴 0점 리뷰의 66.4%를 긍정으로 분류해서 0점은 선호 신호로 쓰지 않았다.
 - 콘텐츠 기반 점수 계산을 DataFrame 조인에서 브로드캐스트 + pandas UDF로 바꿔 사용자 5,000명 기준 104.2초를 3.5초로 줄였다(29.9배, 추천 일치 99.9%). 실행기를 1개에서 3개로 늘리면 리뷰 토큰화는 2.1배, UDF 계산은 1.4배 빨라졌고 ALS 학습은 그대로였다.
 
 ![평가 수 구간별 NDCG@10](results/figures/fig_e_bucket.png)
+
+![평가 수와 쉰 기간별 NDCG@10, 쉰 기간을 더한 선택 기준의 효과](results/figures/fig_n_recency.png)
 
 그림 전체는 `results/figures`, 수치는 `results/*.json`에 있다.
 
@@ -66,8 +72,11 @@ Food.com 평가 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 필�
 | 모델 선택 | 19_validation.py | 검증 분할로 ALS 설정과 콘텐츠 기반 변형 선택 | validation.json |
 | 비교 실험 | 20_experiment.py | 세 기법의 추천과 사용자별 NDCG@10, Recall@10, 사용자 특성 | experiment.json, user_table.csv |
 | 선택 기준 | 30_tree.py | 사용자 특성으로 기법을 고르는 Decision Tree, 교차검증과 부트스트랩 | tree.json, bucket_ci.json |
+| 결과 해석 | 35_explain.py | 정답의 인기 순위, 기법별 정답 순위, 프로필과의 유사도, 추천·적중의 겹침, 사용자 유형별 적중률 | explain.json, explain_pairs.csv.gz, explain_users.csv |
+| 쉰 기간 트리 | 36_tree_recency.py | 쉰 기간을 더한 Decision Tree의 교차검증, 기존 트리와 대조 | tree_recency.json, tree_recency_oof_ndcg.csv |
+| 유사도 집계 | 47_gap_similarity.py | 쉰 기간별로 정답과 프로필의 유사도 집계 (pandas) | gap_similarity.json |
 | 성능 | 25_perf.py | 실행기 1~3개 실행 시간, 조인 대 pandas UDF | perf_*.json |
-| 시각화 | 40_plots.py | matplotlib, seaborn 그림 | figures/ |
+| 시각화 | 40_plots.py, 45_explain_plots.py, 46_recency_plots.py | matplotlib, seaborn 그림 15종 | figures/ |
 | 데모 내보내기 | 50_export_demo.py | 본실험과 같은 학습 구간·설정으로 모델을 다시 만들어 저장 | demo_export/ |
 | 데모 데이터 | demo/build_data.py | 한국 식재료 대응, 웹 데모 파일 생성 | docs/data/ |
 
@@ -111,9 +120,12 @@ bash pipeline/run_all_local.sh data/sample
    EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/19_validation.py 10000
    EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/20_experiment.py 0
    bash ~/project/run_spark.sh ~/project/30_tree.py 3 3
+   EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/35_explain.py
+   EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/36_tree_recency.py
+   python3 ~/project/47_gap_similarity.py
    for r in 1 2; do for n in 1 2 3; do NEXEC=$n EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py scale $r; done; done
    EMEM=1200m EOVER=1800m bash ~/project/run_spark.sh ~/project/25_perf.py bench 5000
-   python3 ~/project/40_plots.py
+   python3 ~/project/40_plots.py && python3 ~/project/45_explain_plots.py && python3 ~/project/46_recency_plots.py
    bash ~/project/run_spark.sh ~/project/50_export_demo.py
    ```
    pandas UDF를 쓰는 단계는 파이썬 작업 프로세스가 JVM 밖 메모리를 쓰므로 `EMEM`, `EOVER`로 실행기 메모리를 나눴다.
@@ -159,6 +171,8 @@ tests/      check_demo.py: 브라우저 계산과 numpy 계산 비교, 화면 �
 - 평가가 1건뿐인 사용자(73.4%)는 시간순 분할을 할 수 없어 평가에서 빠졌다.
 - 사용자별 시간순 분할이라 다른 사용자의 더 늦은 평가가 학습에 들어갈 수 있다. 전체 시점을 하나로 자르는 분할로 다시 확인할 필요가 있다.
 - 가중 트리는 비가중 트리 결과를 본 뒤 추가한 변형이다. 그래서 여섯 가지를 모두 보고했다.
+- 쉰 기간은 방문 시점이 아니라 평가한 날짜로 계산했다. 평가 기록에 날짜만 있어 같은 날 남긴 평가들의 앞뒤는 알 수 없다. 쉰 기간을 넣은 트리는 평가 결과를 본 뒤에 세운 가설을 같은 데이터로 확인한 것이어서 다른 기간의 기록으로 다시 확인해야 한다.
+- 웹 데모의 배정 기준은 평가 기록·텍스트 특성 11개로 만든 가중 트리이다. 쉰 기간을 더한 트리는 데모에 넣지 않았다.
 - 데모는 2018년까지의 학습 구간 모델을 고정해 쓴다. 원본 데이터에 재료의 양이 없어 요리할 때 빼는 양은 식재료마다 정한 기본값이다.
 
 ## 출처와 라이선스
