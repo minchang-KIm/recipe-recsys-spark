@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 # 5단계 [해석 분석]: 세 기법의 정확도 차이가 어디에서 나왔는지 평가 결과를 다시 뜯어본다.
 #   20_experiment.py가 HDFS에 저장한 추천 목록(recs_pop, recs_cb, recs_als)과 사용자 특성 테이블을 그대로 쓰고,
-#   같은 설정으로 ALS를 다시 학습해 "각 기법이 정답을 몇 등에 두었는지"를 계산한다. (새 추천 기법을 만들지 않는다)
-#   A. 정답(평가 구간에서 4점 이상 준 레시피)은 인기 순위의 어디에 있는가
-#   B. 각 기법은 정답을 몇 등에 두었는가 (상위 N개 안에 든 정답의 비율)
-#   C. 정답은 사용자의 취향과 얼마나 닮았는가 (같은 범주 비율, 프로필과의 코사인 유사도)
-#   D. 세 기법의 추천 목록과 맞힌 정답은 얼마나 겹치는가
-#   E. 어떤 사용자에게 어느 기법이 맞았는가 (평가 수, 활동 기간, 다음 평가까지의 간격)
+#   같은 설정으로 ALS를 다시 학습해 기법별 정답 순위를 계산한다. (새 추천 기법을 만들지 않는다)
+#   A. 정답(평가 구간에서 4점 이상 준 레시피)의 인기 순위 분포 
+#   B. 기법별 정답 순위 (상위 N개 안에 든 정답의 비율)
+#   C. 정답과 사용자 취향 프로필의 유사도 (같은 범주 비율, 프로필과의 코사인 유사도)
+#   D. 세 기법의 추천 목록과 적중의 겹침
+#   E. 사용자 유형별 적중률과 가장 정확했던 기법 (평가 수, 활동 기간, 다음 평가까지의 간격)
 #   F. 실제 사용자 세 명의 예: 좋아한 레시피, 세 기법의 추천, 정답
 import os, json
 import numpy as np, pandas as pd
@@ -176,7 +176,7 @@ rk_cb = inp_c.repartition(NPARTS, "user_id").mapInPandas(
     cb_rank_udf(bc, cfg["cb"]["topt"]),
     schema="user_id int, recipe_id int, rank_cb double, cos double, cos_top1 double, cos_mean double, ncand int")
 
-# ---------- C-1. 정답은 사용자가 전에 좋아한 범주(레시피 군집 40개) 안에 있었는가
+# ---------- C-1. 정답이 사용자가 전에 좋아한 범주(레시피 군집 40개)에 속한 비율
 rc = spark.read.parquet(BASE + "/features/recipe_cluster").select("recipe_id", "cluster")
 csize = rc.groupBy("cluster").count().withColumn("share", F.col("count") / F.lit(N_ALL)).select("cluster", "share")
 uc = seen.filter("rating >= 4").join(F.broadcast(rc), "recipe_id").select("user_id", "cluster").distinct().cache()
@@ -257,7 +257,7 @@ D["als_hit_median_c"] = med(P.loc[P["hit_als"].notna(), "c"])
 out["D"] = D
 lap("D_overlap")
 
-# ---------- E. 어떤 사용자에게 어느 기법이 맞았는가
+# ---------- E. 사용자 유형별 적중률과 가장 정확했던 기법
 ut = spark.read.parquet(BASE + "/results/user_table").toPandas()
 gap = (seen.groupBy("user_id").agg(F.max("date").alias("d0")).join(test_all.groupBy("user_id").agg(F.min("date").alias("d1")), "user_id")
        .select("user_id", F.datediff("d1", "d0").alias("gap_days"))).toPandas()
@@ -305,7 +305,7 @@ for m in M:
 out["E"] = E
 lap("E_users")
 
-# ---------- F. 실제 사용자 예: 기법별로 "그 기법이 가장 좋았던 사용자" 가운데 기록이 짧은 사용자(번호가 가장 작은 사람)를 한 명씩
+# ---------- F. 실제 사용자 예: 기법별로 "그 기법이 가장 정확했던 사용자" 가운데 기록이 짧은 사용자(번호가 가장 작은 사람)를 한 명씩
 ex_users = {}
 for m in M:
     cnd = ut[(ut["label"] == m) & (ut["n_pos"] >= 2) & (ut["n_pos"] <= 6) & (ut["n_train"] <= 8) & (ut["nrel"] <= 3)]
@@ -341,12 +341,12 @@ for m in M:
     print("   %-4s 저장된 적중 %5d쌍 중 순위 일치 %5d쌍 | 다시 계산한 10위 안 %5d쌍 중 저장된 적중 %5d쌍" % (
         m, k["stored_hits"], k["same_rank"], k["recomputed_top10"], k["recomputed_top10_also_stored"]))
 A = out["A"]
-print("== [A] 정답은 인기 순위(학습 구간에서 4점 이상 받은 횟수 순)의 어디에 있는가")
+print("== [A] 정답의 인기 순위 분포 (인기 순위 = 학습 구간에서 4점 이상 받은 횟수 순)")
 print("   인기 순위            레시피 수   학습 구간 4점 이상 평가   정답(평가 구간)")
 for i, b in enumerate(BINS):
     print("   %-16s %9d   %9d (%s)      %7d (%s)" % (b, A["items"][i], A["train_pos"][i], pc(A["train_pos"][i] / n_pos_train),
                                                        A["test_pairs"][i], pc(A["test_pairs"][i] / n)))
-print("== [B] 각 기법은 정답을 몇 등에 두었는가: 상위 N개 안에 든 정답의 비율")
+print("== [B] 기법별 정답 순위: 상위 N개 안에 든 정답의 비율")
 print("   N        " + "".join("%8d" % k for k in NS))
 for m in M:
     print("   %-8s " % m + "".join("%7.2f%%" % (100 * v) for v in B["recall_at"][m]))
@@ -356,7 +356,7 @@ print("                           cb  %s (프로필 없음 %s + 프로필과 겹
 print("   정답의 평균 위치(상위 %%, 낮을수록 좋음, 무작위면 50%%): pop %s  cb %s  als %s" % (
     pc(B["pct_mean"]["pop"]), pc(B["pct_mean"]["cb"]), pc(B["pct_mean"]["als"])))
 Cx = out["C"]
-print("== [C] 정답은 사용자의 취향과 얼마나 닮았는가")
+print("== [C] 정답과 사용자 취향 프로필의 유사도")
 print("   전에 좋아한 범주(군집 40개) 안에 있던 정답 %s (4점 이상 기록이 있는 사용자만 %s, 무작위로 고르면 %s)" % (
     pc(Cx["same_cluster"]), pc(Cx["same_cluster_pos_only"]), pc(Cx["chance_pos_only"])))
 for r in Cx["by_n_clusters"]:
@@ -375,29 +375,29 @@ for k, v in D["list_overlap"].items():
     print("   추천 목록 겹침 %-8s 사용자당 10개 중 평균 %.2f개 같음" % (k, v["mean_same_of_10"]))
 print("   콘텐츠 기반이 맞힌 정답 %d쌍 중 다른 기법도 맞힌 것 %d쌍, 콘텐츠 기반만 맞힌 것 %d쌍 (학습 구간에 없던 레시피 %d쌍)" % (
     D["hit_pairs"]["cb"], D["cb_hits_also_other"], D["cb_hits_only"], D["hit_by_bin"]["cb"][6]))
-print("== [E] 어떤 사용자에게 어느 기법이 맞았는가 (적중 = 추천 10개 중 정답이 하나라도 있음)")
+print("== [E] 사용자 유형별 적중률과 가장 정확했던 기법 (적중 = 추천 10개 중 정답이 하나라도 있음)")
 print("   적중 사용자: pop %d명, cb %d명, als %d명, 하나라도 %d명 (정답이 1개뿐인 사용자 %s)" % (
     E["hit_users"]["pop"], E["hit_users"]["cb"], E["hit_users"]["als"], E["hit_any"], pc(E["nrel_one"])))
 print("   pop·als 둘 다 적중 %d명 (als가 정답을 더 앞에 둠 %d명, pop이 더 앞에 둠 %d명) | cb만 적중 %d명" % (
     E["hit_pop_and_als"], E["both_als_higher"], E["both_pop_higher"], E["hit_cb_only"]))
 def show(title, rows):
     print("   -- %s" % title)
-    print("      구분                  사용자   적중률 pop    cb     als   | 가장 좋았던 기법 pop / cb / als (명)")
+    print("      구분                  사용자   적중률 pop    cb     als   | 가장 정확했던 기법 pop / cb / als (명)")
     for r in rows:
         print("      %-18s %7d   %6.2f%% %6.2f%% %6.2f%%  | %4d / %4d / %4d" % (
             r["group"], r["users"], 100 * r["hit_pop"], 100 * r["hit_cb"], 100 * r["hit_als"], r["best_pop"], r["best_cb"], r["best_als"]))
 show("학습 구간 평가 수", E["by_bucket"])
 show("학습 구간 활동 기간", E["by_span"])
-show("마지막 학습 평가에서 다음 평가까지의 간격 (평가 구간 정보를 쓰는 사후 분석)", E["by_gap"])
-print("   -- 다음 평가까지의 간격별 NDCG@10 (괄호는 같은 사용자 짝 차이의 95% 신뢰구간)")
+show("쉰 기간: 마지막 학습 평가에서 다음 평가까지의 날 수 (평가 구간 정보를 쓰는 사후 분석)", E["by_gap"])
+print("   -- 쉰 기간별 NDCG@10 (괄호는 같은 사용자 짝 차이의 95% 신뢰구간)")
 print("      구분               사용자    pop      cb       als     | cb - pop                      cb - als")
 for r in E["by_gap"]:
     d1, d2 = r["cb_minus_pop"], r["cb_minus_als"]
     print("      %-14s %7d   %.4f   %.4f   %.4f  | %+.4f (%+.4f ~ %+.4f)   %+.4f (%+.4f ~ %+.4f)" % (
         r["group"], r["users"], r["ndcg_pop"], r["ndcg_cb"], r["ndcg_als"], d1[0], d1[1], d1[2], d2[0], d2[1], d2[2]))
 show("평가한 레시피의 인기도", E["by_pop"])
-print("   -- 가장 좋았던 기법별 사용자의 중앙값")
-print("      기법   사용자  평가 수  4점 이상  활동 기간(일)  다음 평가 간격(일)  좋아한 범주 수  레시피 인기도")
+print("   -- 가장 정확했던 기법별 사용자 특성의 중앙값")
+print("      기법   사용자  평가 수  4점 이상  활동 기간(일)       쉰 기간(일)  좋아한 범주 수  레시피 인기도")
 for m in M:
     q = E["persona_median"].get(m, {})
     if q:
@@ -406,7 +406,7 @@ for m in M:
 print("== [F] 실제 사용자 예 (★ = 정답과 일치)")
 cut = lambda t, k=30: " ".join(t.split())[:k]
 for e in out["F"]:
-    print("   -- %s이(가) 가장 좋았던 사용자 %d: 학습 구간에 평가 %d건" % (e["best"], e["user_id"], len(e["train"])))
+    print("   -- %s이(가) 가장 정확했던 사용자 %d: 학습 구간에 평가 %d건" % (e["best"], e["user_id"], len(e["train"])))
     print("      좋아한 레시피: " + " | ".join("%s(%d점)" % (cut(t["name"], 26), t["rating"]) for t in e["train"][:3])
           + (" 외 %d건" % (len(e["train"]) - 3) if len(e["train"]) > 3 else ""))
     print("      정답(이후 4점 이상): " + " | ".join(cut(t, 40) for t in e["answers"][:2]))

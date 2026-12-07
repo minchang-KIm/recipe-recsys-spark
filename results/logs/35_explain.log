@@ -1,148 +1,149 @@
 WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/12/07 22:01:44 INFO SparkContext: Running Spark version 4.1.1
-26/12/07 22:01:44 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
-26/12/07 22:01:44 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
-26/12/07 22:01:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-26/12/07 22:01:44 INFO ResourceUtils: ==============================================================
-26/12/07 22:01:44 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/07 22:01:44 INFO ResourceUtils: ==============================================================
-26/12/07 22:01:44 INFO SparkContext: Submitted application: recsys-35-explain
-26/12/07 22:01:44 INFO SecurityManager: Changing view acls to: ubuntu
-26/12/07 22:01:44 INFO SecurityManager: Changing modify acls to: ubuntu
-26/12/07 22:01:44 INFO SecurityManager: Changing view acls groups to: ubuntu
-26/12/07 22:01:44 INFO SecurityManager: Changing modify acls groups to: ubuntu
-26/12/07 22:01:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
-26/12/07 22:01:44 INFO Utils: Successfully started service 'sparkDriver' on port 37557.
-26/12/07 22:01:44 INFO SparkEnv: Registering MapOutputTracker
-26/12/07 22:01:44 INFO SparkEnv: Registering BlockManagerMaster
-26/12/07 22:01:44 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
-26/12/07 22:01:44 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/07 22:01:44 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/07 22:01:44 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cca1da93-7b4f-40b9-8584-090e2328d41d
-26/12/07 22:01:45 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/07 22:01:45 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/07 22:01:45 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/07 22:01:45 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1800, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1200, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/07 22:01:45 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
-26/12/07 22:01:45 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/07 22:01:45 INFO SecurityManager: Changing view acls to: ubuntu
-26/12/07 22:01:45 INFO SecurityManager: Changing modify acls to: ubuntu
-26/12/07 22:01:45 INFO SecurityManager: Changing view acls groups to: ubuntu
-26/12/07 22:01:45 INFO SecurityManager: Changing modify acls groups to: ubuntu
-26/12/07 22:01:45 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
-26/12/07 22:01:45 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ubuntu-master/172.30.0.10:8032
-26/12/07 22:01:45 INFO Configuration: resource-types.xml not found
-26/12/07 22:01:45 INFO ResourceUtils: Unable to find 'resource-types.xml'.
-26/12/07 22:01:45 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
-26/12/07 22:01:45 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
-26/12/07 22:01:45 INFO Client: Setting up container launch context for our AM
-26/12/07 22:01:45 INFO Client: Setting up the launch environment for our AM container
-26/12/07 22:01:45 INFO Client: Preparing resources for our AM container
-26/12/07 22:01:45 INFO Client: Source and destination file systems are the same. Not copying hdfs:/project/spark-jars.zip
-26/12/07 22:01:45 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796647187988_0002/pyspark.zip
-26/12/07 22:01:46 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796647187988_0002/py4j-0.10.9.9-src.zip
-26/12/07 22:01:46 INFO Client: Uploading resource file:/tmp/spark-82f4f451-f887-483a-9468-40ddf3c70229/__spark_conf__18125891862405891910.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796647187988_0002/__spark_conf__.zip
-26/12/07 22:01:46 INFO SecurityManager: Changing view acls to: ubuntu
-26/12/07 22:01:46 INFO SecurityManager: Changing modify acls to: ubuntu
-26/12/07 22:01:46 INFO SecurityManager: Changing view acls groups to: ubuntu
-26/12/07 22:01:46 INFO SecurityManager: Changing modify acls groups to: ubuntu
-26/12/07 22:01:46 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
-26/12/07 22:01:46 INFO Client: Submitting application application_1796647187988_0002 to ResourceManager
-26/12/07 22:01:46 INFO YarnClientImpl: Submitted application application_1796647187988_0002
-26/12/07 22:01:47 INFO Client: Application report for application_1796647187988_0002 (state: ACCEPTED)
-26/12/07 22:01:47 INFO Client: 
+26/12/07 23:15:26 INFO SparkContext: Running Spark version 4.1.1
+26/12/07 23:15:26 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/07 23:15:26 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/07 23:15:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/07 23:15:27 INFO ResourceUtils: ==============================================================
+26/12/07 23:15:27 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/07 23:15:27 INFO ResourceUtils: ==============================================================
+26/12/07 23:15:27 INFO SparkContext: Submitted application: recsys-35-explain
+26/12/07 23:15:27 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/07 23:15:27 INFO Utils: Successfully started service 'sparkDriver' on port 43291.
+26/12/07 23:15:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/07 23:15:27 INFO SparkEnv: Registering BlockManagerMaster
+26/12/07 23:15:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/07 23:15:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/07 23:15:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/07 23:15:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cebab873-f365-4944-9585-8581749ccb0e
+26/12/07 23:15:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/07 23:15:27 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/07 23:15:27 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/07 23:15:27 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 1800, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1200, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/07 23:15:27 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/07 23:15:27 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/07 23:15:27 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/07 23:15:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/07 23:15:27 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ubuntu-master/172.30.0.10:8032
+26/12/07 23:15:28 INFO Configuration: resource-types.xml not found
+26/12/07 23:15:28 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/07 23:15:28 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
+26/12/07 23:15:28 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/07 23:15:28 INFO Client: Setting up container launch context for our AM
+26/12/07 23:15:28 INFO Client: Setting up the launch environment for our AM container
+26/12/07 23:15:28 INFO Client: Preparing resources for our AM container
+26/12/07 23:15:28 INFO Client: Source and destination file systems are the same. Not copying hdfs:/project/spark-jars.zip
+26/12/07 23:15:28 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/pyspark.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796647187988_0005/pyspark.zip
+26/12/07 23:15:28 INFO Client: Uploading resource file:/usr/local/lib/python3.12/dist-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796647187988_0005/py4j-0.10.9.9-src.zip
+26/12/07 23:15:28 INFO Client: Uploading resource file:/tmp/spark-dab2d7a4-84c0-44d5-ad5a-adcae306b3c4/__spark_conf__8704468288398698209.zip -> hdfs://ubuntu-master:9000/user/ubuntu/.sparkStaging/application_1796647187988_0005/__spark_conf__.zip
+26/12/07 23:15:28 INFO SecurityManager: Changing view acls to: ubuntu
+26/12/07 23:15:28 INFO SecurityManager: Changing modify acls to: ubuntu
+26/12/07 23:15:28 INFO SecurityManager: Changing view acls groups to: ubuntu
+26/12/07 23:15:28 INFO SecurityManager: Changing modify acls groups to: ubuntu
+26/12/07 23:15:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/07 23:15:28 INFO Client: Submitting application application_1796647187988_0005 to ResourceManager
+26/12/07 23:15:28 INFO YarnClientImpl: Submitted application application_1796647187988_0005
+26/12/07 23:15:29 INFO Client: Application report for application_1796647187988_0005 (state: ACCEPTED)
+26/12/07 23:15:29 INFO Client: 
 	 client token: N/A
 	 diagnostics: AM container is launched, waiting for AM container to Register with RM
 	 ApplicationMaster host: N/A
 	 ApplicationMaster RPC port: -1
 	 queue: root.default
-	 start time: 1796648506288
+	 start time: 1796652928635
 	 final status: UNDEFINED
-	 tracking URL: http://ubuntu-master:8088/proxy/application_1796647187988_0002/
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796647187988_0005/
 	 user: ubuntu
-26/12/07 22:01:48 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.spark.deploy.yarn.AmIpFilter, Map(PROXY_HOSTS -> ubuntu-master, PROXY_URI_BASES -> http://ubuntu-master:8088/proxy/application_1796647187988_0002), /proxy/application_1796647187988_0002
-26/12/07 22:01:49 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
-26/12/07 22:01:49 INFO Client: Application report for application_1796647187988_0002 (state: RUNNING)
-26/12/07 22:01:49 INFO Client: 
+26/12/07 23:15:31 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.spark.deploy.yarn.AmIpFilter, Map(PROXY_HOSTS -> ubuntu-master, PROXY_URI_BASES -> http://ubuntu-master:8088/proxy/application_1796647187988_0005), /proxy/application_1796647187988_0005
+26/12/07 23:15:31 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/07 23:15:31 INFO Client: Application report for application_1796647187988_0005 (state: RUNNING)
+26/12/07 23:15:31 INFO Client: 
 	 client token: N/A
 	 diagnostics: N/A
-	 ApplicationMaster host: 172.30.0.13
+	 ApplicationMaster host: 172.30.0.12
 	 ApplicationMaster RPC port: -1
 	 queue: root.default
-	 start time: 1796648506288
+	 start time: 1796652928635
 	 final status: UNDEFINED
-	 tracking URL: http://ubuntu-master:8088/proxy/application_1796647187988_0002/
+	 tracking URL: http://ubuntu-master:8088/proxy/application_1796647187988_0005/
 	 user: ubuntu
-26/12/07 22:01:49 INFO YarnClientSchedulerBackend: Application application_1796647187988_0002 has started running.
-26/12/07 22:01:49 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36033.
-26/12/07 22:01:49 INFO NettyBlockTransferService: Server created on ubuntu-master:36033
-26/12/07 22:01:49 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
-26/12/07 22:01:49 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ubuntu-master, 36033, None)
-26/12/07 22:01:49 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-master:36033 with 2.2 GiB RAM, BlockManagerId(driver, ubuntu-master, 36033, None)
-26/12/07 22:01:49 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ubuntu-master, 36033, None)
-26/12/07 22:01:49 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ubuntu-master, 36033, None)
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /jobs: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /jobs/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /jobs/job: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/stage: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/pool: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/taskThreadDump: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/taskThreadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /storage: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /storage/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /environment: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /environment/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /executors: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /executors/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /static: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /api: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /metrics: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:49 INFO ServerInfo: Adding filter to /metrics/json: org.apache.spark.deploy.yarn.AmIpFilter
-26/12/07 22:01:51 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.13:40032) with ID 2, ResourceProfileId 0
-26/12/07 22:01:51 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s3:39395 with 540.0 MiB RAM, BlockManagerId(2, ubuntu-s3, 39395, None)
-26/12/07 22:01:52 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.11:48092) with ID 1, ResourceProfileId 0
-26/12/07 22:01:52 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.12:34386) with ID 3, ResourceProfileId 0
-26/12/07 22:01:52 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
-26/12/07 22:01:52 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s1:34633 with 540.0 MiB RAM, BlockManagerId(1, ubuntu-s1, 34633, None)
-26/12/07 22:01:52 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s2:45443 with 540.0 MiB RAM, BlockManagerId(3, ubuntu-s2, 45443, None)
-LAP split           13.3 s
-26/12/07 22:02:07 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:07 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:07 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:07 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:07 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:08 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:08 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:08 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-26/12/07 22:02:08 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-LAP A_popularity     4.4 s
-26/12/07 22:02:28 WARN TaskSetManager: Stage 529 contains a task of very large size (1310 KiB). The maximum recommended task size is 1000 KiB.
-LAP B_C_ranks       43.3 s
+26/12/07 23:15:31 INFO YarnClientSchedulerBackend: Application application_1796647187988_0005 has started running.
+26/12/07 23:15:31 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35681.
+26/12/07 23:15:31 INFO NettyBlockTransferService: Server created on ubuntu-master:35681
+26/12/07 23:15:31 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/07 23:15:31 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ubuntu-master, 35681, None)
+26/12/07 23:15:31 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-master:35681 with 2.2 GiB RAM, BlockManagerId(driver, ubuntu-master, 35681, None)
+26/12/07 23:15:31 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ubuntu-master, 35681, None)
+26/12/07 23:15:31 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ubuntu-master, 35681, None)
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /jobs: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /jobs/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /jobs/job: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/stage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/pool: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/taskThreadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/taskThreadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /storage: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /storage/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /environment: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /environment/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /executors: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /executors/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /static: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /api: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /metrics: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:31 INFO ServerInfo: Adding filter to /metrics/json: org.apache.spark.deploy.yarn.AmIpFilter
+26/12/07 23:15:33 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.12:47786) with ID 3, ResourceProfileId 0
+26/12/07 23:15:33 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s2:36145 with 540.0 MiB RAM, BlockManagerId(3, ubuntu-s2, 36145, None)
+26/12/07 23:15:34 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.13:48946) with ID 2, ResourceProfileId 0
+26/12/07 23:15:34 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.30.0.11:35702) with ID 1, ResourceProfileId 0
+26/12/07 23:15:34 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/07 23:15:34 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s3:36629 with 540.0 MiB RAM, BlockManagerId(2, ubuntu-s3, 36629, None)
+26/12/07 23:15:34 INFO BlockManagerMasterEndpoint: Registering block manager ubuntu-s1:38847 with 540.0 MiB RAM, BlockManagerId(1, ubuntu-s1, 38847, None)
+LAP split           11.5 s
+26/12/07 23:15:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/07 23:15:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+LAP A_popularity     3.9 s
+26/12/07 23:16:05 WARN TaskSetManager: Stage 529 contains a task of very large size (1310 KiB). The maximum recommended task size is 1000 KiB.
+LAP B_C_ranks       40.0 s
 LAP B_C_summary      0.1 s
-LAP D_overlap        4.0 s
-LAP E_users          3.9 s
-LAP F_examples       1.8 s
+LAP D_overlap        3.7 s
+LAP E_users          4.3 s
+LAP F_examples       1.9 s
+26/12/07 23:16:42 WARN Dispatcher: Message RemoteProcessDisconnected(172.30.0.12:47786) dropped. Could not find OutputCommitCoordinator.
 == 대상: 정답 184021쌍(사용자 52256명, 평가 구간에서 4점 이상 준 레시피), 전체 레시피 231637개
 == 검산: 저장된 추천 목록의 적중과 다시 계산한 순위 비교
    pop  저장된 적중  1898쌍 중 순위 일치  1898쌍 | 다시 계산한 10위 안  1898쌍 중 저장된 적중  1898쌍
    cb   저장된 적중   270쌍 중 순위 일치   257쌍 | 다시 계산한 10위 안   274쌍 중 저장된 적중   270쌍
    als  저장된 적중  1588쌍 중 순위 일치  1588쌍 | 다시 계산한 10위 안  1590쌍 중 저장된 적중  1588쌍
-== [A] 정답은 인기 순위(학습 구간에서 4점 이상 받은 횟수 순)의 어디에 있는가
+== [A] 정답의 인기 순위 분포 (인기 순위 = 학습 구간에서 4점 이상 받은 횟수 순)
    인기 순위            레시피 수   학습 구간 4점 이상 평가   정답(평가 구간)
    1~10위                   10        9652 (  1.2%)         1806 (  1.0%)
    11~100위                 90       31746 (  3.9%)         6754 (  3.7%)
@@ -151,7 +152,7 @@ LAP F_examples       1.8 s
    1,001~10,000위         9000      207828 ( 25.4%)        40040 ( 21.8%)
    10,001위 이하          198596      477293 ( 58.2%)        91485 ( 49.7%)
    학습 구간에 없음            23041           0 (  0.0%)        24628 ( 13.4%)
-== [B] 각 기법은 정답을 몇 등에 두었는가: 상위 N개 안에 든 정답의 비율
+== [B] 기법별 정답 순위: 상위 N개 안에 든 정답의 비율
    N              10      30     100     300    1000    3000   10000   30000  100000
    pop         1.03%   2.30%   4.77%   8.55%  15.31%  23.96%  36.97%  52.40%  72.10%
    cb          0.15%   0.29%   0.63%   1.34%   2.97%   6.18%  13.45%  26.43%  40.40%
@@ -159,7 +160,7 @@ LAP F_examples       1.8 s
    순위를 줄 수 없는 정답: pop  13.4% (학습 구간에 없는 레시피), als  15.9% (4점 이상이 없던 레시피 포함)
                            cb   59.6% (프로필 없음   1.5% + 프로필과 겹치는 항목 없음  58.1%)
    정답의 평균 위치(상위 %, 낮을수록 좋음, 무작위면 50%): pop  29.0%  cb  40.7%  als  31.7%
-== [C] 정답은 사용자의 취향과 얼마나 닮았는가
+== [C] 정답과 사용자 취향 프로필의 유사도
    전에 좋아한 범주(군집 40개) 안에 있던 정답  69.7% (4점 이상 기록이 있는 사용자만  70.8%, 무작위로 고르면  62.7%)
       전에 좋아한 범주가 1개       인 사용자의 정답  18606쌍: 같은 범주  10.6% (무작위 기대   3.1%)
       전에 좋아한 범주가 2~3개     인 사용자의 정답  12307쌍: 같은 범주  16.4% (무작위 기대   7.2%)
@@ -177,11 +178,11 @@ LAP F_examples       1.8 s
    추천 목록 겹침 pop_cb   사용자당 10개 중 평균 0.00개 같음
    추천 목록 겹침 als_cb   사용자당 10개 중 평균 0.00개 같음
    콘텐츠 기반이 맞힌 정답 270쌍 중 다른 기법도 맞힌 것 1쌍, 콘텐츠 기반만 맞힌 것 269쌍 (학습 구간에 없던 레시피 49쌍)
-== [E] 어떤 사용자에게 어느 기법이 맞았는가 (적중 = 추천 10개 중 정답이 하나라도 있음)
+== [E] 사용자 유형별 적중률과 가장 정확했던 기법 (적중 = 추천 10개 중 정답이 하나라도 있음)
    적중 사용자: pop 1780명, cb 267명, als 1485명, 하나라도 2453명 (정답이 1개뿐인 사용자  78.0%)
    pop·als 둘 다 적중 1062명 (als가 정답을 더 앞에 둠 769명, pop이 더 앞에 둠 216명) | cb만 적중 250명
    -- 학습 구간 평가 수
-      구분                  사용자   적중률 pop    cb     als   | 가장 좋았던 기법 pop / cb / als (명)
+      구분                  사용자   적중률 pop    cb     als   | 가장 정확했던 기법 pop / cb / als (명)
       1                    18494     2.10%   0.64%   1.22%  |  257 /  119 /  183
       2                     7894     2.06%   0.68%   1.44%  |   96 /   54 /   94
       3-4                   7303     2.26%   0.18%   1.85%  |   82 /   13 /  115
@@ -190,20 +191,20 @@ LAP F_examples       1.8 s
       20-49                 3355     8.85%   0.42%   8.38%  |  130 /   13 /  228
       50+                   2253    18.11%   1.82%  17.00%  |  190 /   34 /  292
    -- 학습 구간 활동 기간
-      구분                  사용자   적중률 pop    cb     als   | 가장 좋았던 기법 pop / cb / als (명)
+      구분                  사용자   적중률 pop    cb     als   | 가장 정확했던 기법 pop / cb / als (명)
       같은 날                 20775     2.05%   0.72%   1.22%  |  277 /  150 /  204
       1~3일                   776     2.06%   0.52%   0.64%  |   12 /    4 /    5
       4~30일                 2726     1.98%   0.15%   1.69%  |   28 /    4 /   37
       31~365일               9940     2.81%   0.25%   2.44%  |  145 /   25 /  197
       1년 초과                18039     5.58%   0.47%   5.20%  |  470 /   74 /  742
-   -- 마지막 학습 평가에서 다음 평가까지의 간격 (평가 구간 정보를 쓰는 사후 분석)
-      구분                  사용자   적중률 pop    cb     als   | 가장 좋았던 기법 pop / cb / als (명)
+   -- 쉰 기간: 마지막 학습 평가에서 다음 평가까지의 날 수 (평가 구간 정보를 쓰는 사후 분석)
+      구분                  사용자   적중률 pop    cb     als   | 가장 정확했던 기법 pop / cb / als (명)
       같은 날                  9234     2.98%   1.79%   2.76%  |  131 /  161 /  201
       1~7일 뒤                5558     6.10%   0.65%   5.24%  |  182 /   36 /  228
       8~30일 뒤               6611     3.95%   0.33%   3.84%  |  122 /   18 /  211
       31~365일 뒤            19236     3.16%   0.15%   2.40%  |  324 /   26 /  369
       1년 넘어서               11617     2.57%   0.14%   1.93%  |  173 /   16 /  176
-   -- 다음 평가까지의 간격별 NDCG@10 (괄호는 같은 사용자 짝 차이의 95% 신뢰구간)
+   -- 쉰 기간별 NDCG@10 (괄호는 같은 사용자 짝 차이의 95% 신뢰구간)
       구분               사용자    pop      cb       als     | cb - pop                      cb - als
       같은 날              9234   0.0068   0.0106   0.0072  | +0.0038 (+0.0018 ~ +0.0060)   +0.0034 (+0.0013 ~ +0.0057)
       1~7일 뒤            5558   0.0146   0.0027   0.0115  | -0.0119 (-0.0143 ~ -0.0096)   -0.0088 (-0.0109 ~ -0.0067)
@@ -211,33 +212,33 @@ LAP F_examples       1.8 s
       31~365일 뒤        19236   0.0107   0.0006   0.0081  | -0.0101 (-0.0111 ~ -0.0090)   -0.0075 (-0.0085 ~ -0.0065)
       1년 넘어서           11617   0.0117   0.0006   0.0090  | -0.0111 (-0.0126 ~ -0.0096)   -0.0084 (-0.0098 ~ -0.0071)
    -- 평가한 레시피의 인기도
-      구분                  사용자   적중률 pop    cb     als   | 가장 좋았던 기법 pop / cb / als (명)
+      구분                  사용자   적중률 pop    cb     als   | 가장 정확했던 기법 pop / cb / als (명)
       가장 덜 알려진 25%         13065     1.35%   0.71%   0.88%  |  117 /   91 /   92
       25~50%               13069     3.15%   0.45%   2.63%  |  214 /   56 /  267
       50~75%               13058     4.47%   0.39%   4.00%  |  269 /   49 /  416
       가장 유명한 25%           13064     4.65%   0.49%   3.86%  |  332 /   61 /  410
-   -- 가장 좋았던 기법별 사용자의 중앙값
-      기법   사용자  평가 수  4점 이상  활동 기간(일)  다음 평가 간격(일)  좋아한 범주 수  레시피 인기도
+   -- 가장 정확했던 기법별 사용자 특성의 중앙값
+      기법   사용자  평가 수  4점 이상  활동 기간(일)       쉰 기간(일)  좋아한 범주 수  레시피 인기도
       pop      932       6        5           382                40             5          3.31
       cb       257       2        2             0                 0             1          2.52
       als     1185      14       12           632                22             9          3.32
 == [F] 실제 사용자 예 (★ = 정답과 일치)
-   -- pop이(가) 가장 좋았던 사용자 25638: 학습 구간에 평가 2건
+   -- pop이(가) 가장 정확했던 사용자 25638: 학습 구간에 평가 2건
       좋아한 레시피: cheechako chicken(5점) | banana pumpkin bread with (5점)
       정답(이후 4점 이상): best banana bread
       pop  추천 1~3위: ★best banana bread | to die for crock pot roast | creamy cajun chicken pasta  [정답 적중 1위]
       cb   추천 1~3위: banana banana nut bread | kay s banana nut cake | banana popsicles
       als  추천 1~3위: crock pot chicken with blac | to die for crock pot roast | jo mama s world famous spag  [정답 적중 4위]
-   -- cb이(가) 가장 좋았던 사용자 8639: 학습 구간에 평가 6건
+   -- cb이(가) 가장 정확했던 사용자 8639: 학습 구간에 평가 6건
       좋아한 레시피: best banana bread(5점) | regular white icing add bu(1점) | lyla s baked chicken and r(4점) 외 3건
       정답(이후 4점 이상): betty s derby fried chicken
       pop  추천 1~3위: to die for crock pot roast | creamy cajun chicken pasta | crock pot chicken with blac
       cb   추천 1~3위: ★betty s derby fried chicken | county fair chicken | oven fried paprika chicken  [정답 적중 1위]
       als  추천 1~3위: pulled pork crock pot | banana banana bread | kittencal s italian melt in
-   -- als이(가) 가장 좋았던 사용자 9441: 학습 구간에 평가 6건
+   -- als이(가) 가장 정확했던 사용자 9441: 학습 구간에 평가 6건
       좋아한 레시피: pig in the blankets(5점) | hot dorito dip(0점) | ten minute cheater s pizza(4점) 외 3건
       정답(이후 4점 이상): yes virginia there is a great meatloaf
       pop  추천 1~3위: best banana bread | to die for crock pot roast | creamy cajun chicken pasta  [정답 적중 8위]
       cb   추천 1~3위: toad in the hole | 1 minute meatballs | blackberry jelly
       als  추천 1~3위: best ever banana cake with  | ★yes virginia there is a gre | kittencal s italian melt in  [정답 적중 2위]
-== 소요 시간(초): split 13.3, A_popularity 4.4, B_C_ranks 43.3, B_C_summary 0.1, D_overlap 4.0, E_users 3.9, F_examples 1.8
+== 소요 시간(초): split 11.5, A_popularity 3.9, B_C_ranks 40.0, B_C_summary 0.1, D_overlap 3.7, E_users 4.3, F_examples 1.9

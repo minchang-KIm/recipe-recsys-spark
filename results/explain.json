@@ -1425,12 +1425,12 @@
   }
  ],
  "sec": {
-  "split": 13.3,
-  "A_popularity": 4.4,
-  "B_C_ranks": 43.3,
+  "split": 11.5,
+  "A_popularity": 3.9,
+  "B_C_ranks": 40.0,
   "B_C_summary": 0.1,
-  "D_overlap": 4.0,
-  "E_users": 3.9,
-  "F_examples": 1.8
+  "D_overlap": 3.7,
+  "E_users": 4.3,
+  "F_examples": 1.9
  }
 }

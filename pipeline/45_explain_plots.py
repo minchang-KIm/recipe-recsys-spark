@@ -45,8 +45,8 @@ bb = ex["by_bucket"]; E = xp["E"]
 fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.9), gridspec_kw={"width_ratios": [1.25, 1]})
 ax = axes[0]; x = np.arange(len(BK))
 top = max(bb[b]["ndcg_" + m] for b in BK for m in M) * 1.28
-for lo, hi, col, txt in [(-0.5, 1.5, "#4C72B0", "① 1~2건\n인기 기반이\n뚜렷하게 앞섬"), (1.5, 3.5, "#888888", "② 3~9건\n인기 기반과 협업 필터링을\n구분할 수 없음"),
-                         (3.5, 6.5, "#55A868", "③ 10건 이상\n협업 필터링 평균이 조금 높음\n(차이는 구분되지 않음)")]:
+for lo, hi, col, txt in [(-0.5, 1.5, "#4C72B0", "① 1~2건\n인기 기반이\n유의하게 높음"), (1.5, 3.5, "#888888", "② 3~9건\n인기 기반과 협업 필터링의\n차이가 유의하지 않음"),
+                         (3.5, 6.5, "#55A868", "③ 10건 이상\n협업 필터링 평균이 조금 높음\n(차이는 유의하지 않음)")]:
     ax.axvspan(lo, hi, color=col, alpha=0.08, lw=0)
     ax.text((lo + hi) / 2, top * 0.985, txt, ha="center", va="top", fontsize=9, color="#222222", linespacing=1.35)
 for m in M:
@@ -63,12 +63,12 @@ for m in M:
             ax.text(a, b0 + b1 / 2, "%.0f%%" % b1, ha="center", va="center", fontsize=8.5, color="white", fontweight="bold")
     bot += v
 ax.set_xticks(x); ax.set_xticklabels(["%s건\n(%d명)" % (r["group"], r["labeled"]) for r in rows], fontsize=8.5)
-ax.set_ylim(0, 100); ax.set_ylabel("가장 좋았던 기법의 비율 (%)")
-ax.set_title("적중이 있던 사용자 가운데 누가 가장 잘 맞혔나", fontsize=12, fontweight="bold")
+ax.set_ylim(0, 100); ax.set_ylabel("가장 정확했던 기법의 비율 (%)")
+ax.set_title("적중이 있는 사용자 중 가장 정확했던 기법", fontsize=12, fontweight="bold")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=9, frameon=False)
 save(fig, "fig_i_story.png")
 
-# ---------- 그림 J: 정답은 어디에 있었나 (인기 순위 분포) + 각 기법이 정답을 몇 등에 두었나
+# ---------- 그림 J: 정답의 인기 순위 분포 + 기법별 정답 순위
 A, B = xp["A"], xp["B"]; n = xp["n_pairs"]
 fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.8), gridspec_kw={"width_ratios": [1.1, 1]})
 ax = axes[0]; x = np.arange(7)
@@ -82,16 +82,16 @@ for a, b in zip(x + 0.2, ts):
 ax.set_xticks(x); ax.set_xticklabels([b.replace("위 이하", "위\n이하").replace("학습 구간에 없음", "학습 구간에\n없던 레시피") + "\n(%s개)" % format(k, ",")
                                       for b, k in zip(A["bins"], A["items"])], fontsize=8)
 ax.set_ylabel("비율 (%)"); ax.set_xlabel("레시피의 인기 순위 (학습 구간에서 4점 이상 받은 횟수 순)")
-ax.set_title("정답은 인기 순위의 어디에 있었나", fontsize=12, fontweight="bold"); ax.legend(fontsize=9)
+ax.set_title("정답의 인기 순위 분포", fontsize=12, fontweight="bold"); ax.legend(fontsize=9)
 ax = axes[1]
 for m in M:
     ax.plot(B["N"], [100 * v for v in B["recall_at"][m]], marker="o", lw=2.2, color=C[m], label=NAME[m])
 ax.set_xscale("log"); ax.set_xlabel("추천 개수 N (로그 눈금)"); ax.set_ylabel("상위 N개 안에 든 정답의 비율 (%)")
 ax.axvline(10, color="#444444", ls="--", lw=1); ax.text(11, ax.get_ylim()[1] * 0.93, "실험의 기준\nN = 10", fontsize=9, va="top")
-ax.set_title("추천 개수를 늘리면 정답이 얼마나 들어오나", fontsize=12, fontweight="bold"); ax.legend(fontsize=9, loc="lower right")
+ax.set_title("추천 개수에 따른 정답 포함 비율", fontsize=12, fontweight="bold"); ax.legend(fontsize=9, loc="lower right")
 save(fig, "fig_j_answers.png")
 
-# ---------- 그림 K: 정답은 내 취향과 얼마나 닮았나
+# ---------- 그림 K: 정답과 취향 프로필의 유사도
 Cx = xp["C"]
 fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.6))
 ax = axes[0]; rows = Cx["by_n_clusters"]; x = np.arange(len(rows))
@@ -104,22 +104,22 @@ for a, b in zip(x + 0.2, s0):
     ax.text(a, b, "%.1f" % b, ha="center", va="bottom", fontsize=8.5)
 ax.set_xticks(x); ax.set_xticklabels(["%s\n(정답 %s쌍)" % (r["group"], format(r["pairs"], ",")) for r in rows], fontsize=9)
 ax.set_xlabel("학습 구간에서 4점 이상 준 레시피의 범주 수 (전체 40개 범주)"); ax.set_ylabel("비율 (%)")
-ax.set_title("다음에 좋아한 레시피는 전에 좋아한 범주였나", fontsize=12, fontweight="bold"); ax.legend(fontsize=9, loc="upper left")
+ax.set_title("정답이 이전에 좋아한 범주에 속한 비율", fontsize=12, fontweight="bold"); ax.legend(fontsize=9, loc="upper left")
 ax = axes[1]; edges = np.linspace(0, 1, 21); mid = (edges[:-1] + edges[1:]) / 2
 h1 = np.array(Cx["cos_hist"], dtype=float); h2 = np.array(Cx["cos_top1_hist"], dtype=float)
 ax.bar(mid - 0.011, 100 * h1 / h1.sum(), 0.022, color="#C44E52", label="정답 (평균 %.3f)" % Cx["cos_true_mean"])
 ax.bar(mid + 0.011, 100 * h2 / h2.sum(), 0.022, color="#DD8452", label="콘텐츠 기반의 1위 추천 (평균 %.3f)" % Cx["cos_top1_mean"])
 ax.set_xlabel("사용자 프로필과의 코사인 유사도"); ax.set_ylabel("비율 (%)")
-ax.set_title("정답과 추천이 내 프로필과 닮은 정도", fontsize=12, fontweight="bold"); ax.legend(fontsize=9)
+ax.set_title("정답과 추천의 프로필 유사도 분포", fontsize=12, fontweight="bold"); ax.legend(fontsize=9)
 save(fig, "fig_k_taste.png")
 
-# ---------- 그림 L: 어떤 사용자에게 어느 기법이 맞았나
+# ---------- 그림 L: 사용자 유형별 정확도와 적중률
 fig, axes = plt.subplots(2, 2, figsize=(13.2, 8.6))
 rows = E["by_gap"]; ax = axes[0][0]
 grouped(ax, ["%s\n(%s명)" % (r["group"], format(r["users"], ",")) for r in rows], {m: [r["ndcg_" + m] for r in rows] for m in M}, fmt="%.4f", fs=7)
-ax.tick_params(axis="x", labelsize=8); ax.set_xlabel("마지막 학습 평가에서 다음 평가까지 (평가 구간 정보를 쓰는 사후 분석)"); ax.set_ylabel("NDCG@10 (사용자 평균)")
-ax.set_title("다음 평가까지의 간격별 정확도", fontsize=12, fontweight="bold"); ax.legend(fontsize=9, loc="upper right")
-for ax, key, title, xl in [(axes[0][1], "by_gap", "다음 평가까지의 간격별 적중률", "마지막 학습 평가에서 다음 평가까지 (사후 분석)"),
+ax.tick_params(axis="x", labelsize=8); ax.set_xlabel("쉰 기간: 마지막 학습 평가에서 다음 평가까지 (평가 구간 정보를 쓰는 사후 분석)"); ax.set_ylabel("NDCG@10 (사용자 평균)")
+ax.set_title("쉰 기간별 정확도", fontsize=12, fontweight="bold"); ax.legend(fontsize=9, loc="upper right")
+for ax, key, title, xl in [(axes[0][1], "by_gap", "쉰 기간별 적중률", "쉰 기간: 마지막 학습 평가에서 다음 평가까지 (사후 분석)"),
                            (axes[1][0], "by_span", "활동 기간별 적중률", "학습 구간의 첫 평가와 마지막 평가 사이"),
                            (axes[1][1], "by_pop", "평가한 레시피의 인기도별 적중률", "학습 구간에 평가한 레시피의 평균 인기도")]:
     rows = E[key]
@@ -128,7 +128,7 @@ for ax, key, title, xl in [(axes[0][1], "by_gap", "다음 평가까지의 간격
     ax.set_title(title, fontsize=12, fontweight="bold")
 save(fig, "fig_l_users.png")
 
-# ---------- 그림 M: 세 기법은 무엇을 추천했고, 누구를 맞혔나
+# ---------- 그림 M: 기법별 추천 레시피의 인기 순위 분포와 적중 사용자 구성
 D = xp["D"]
 fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.4), gridspec_kw={"width_ratios": [1.25, 1]})
 ax = axes[0]; cols = ["#1F3B73", "#3F64A6", "#7C9BCB", "#B9C9E3", "#E6C9A8", "#DD8452", "#8C4A1F"]
@@ -142,7 +142,7 @@ for i, b in enumerate(D["bins"]):
     left += v
 ax.set_yticks(range(3)); ax.set_yticklabels([NAME[m] + "\n(%s종)" % format(ex["distinct_recipes"][m], ",") for m in M]); ax.invert_yaxis()
 ax.set_xlim(0, 100); ax.set_xlabel("추천한 레시피의 인기 순위 분포 (%)")
-ax.set_title("세 기법은 어떤 레시피를 추천했나", fontsize=12, fontweight="bold")
+ax.set_title("기법별 추천 레시피의 인기 순위 분포", fontsize=12, fontweight="bold")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, fontsize=8, frameon=False)
 ax = axes[1]
 R = E["hit_regions"]; g = lambda k: R.get(k, 0)
@@ -152,6 +152,6 @@ ax.bar(range(5), val, 0.62, color=cc)
 for a, b in zip(range(5), val):
     ax.text(a, b, format(b, ","), ha="center", va="bottom", fontsize=9, fontweight="bold")
 ax.set_xticks(range(5)); ax.set_xticklabels(lab, fontsize=8.5); ax.set_ylabel("적중 사용자 수 (명)")
-ax.set_title("추천 10개 중 정답이 있던 사용자는 누구에게 맞았나", fontsize=12, fontweight="bold")
+ax.set_title("적중 사용자의 기법별 구성", fontsize=12, fontweight="bold")
 save(fig, "fig_m_overlap.png")
 print("== 해석 그림 5개 생성 (글꼴 %s)" % FONT)
