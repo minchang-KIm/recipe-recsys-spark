@@ -9,7 +9,7 @@
   recipes.parquet, cb_vocab.parquet, meta.json
   tree.json, experiment.json, bucket_ci.json, recipe_text.json, validation.json, review_text.json, eda.json
 출력 (--out 폴더)
-  meta.json        설정, 보고서 결과(구간별 정확도, 트리, 교차검증), 군집 이름, ALS의 Y^T Y, 사용자 지도 PCA
+  meta.json        설정, 보고서 결과(구간별 정확도, 트리, 교차검증), 쉰 기간 트리, 군집 이름, ALS의 Y^T Y
   items.json       한국 마트 식재료 목록(이름, 분류, 단위, 아이콘)과 예시 냉장고
   recipes.json     데모 레시피(재료, 콘텐츠 기반 단어, 인기 점수, 군집)
   ingredients.json Food.com 재료 문자열과 대응 식재료
@@ -179,7 +179,14 @@ items = {"cats": CATS, "list": [{"id": it["id"], "ko": it["ko"], "cat": it["cat"
 # 같은 냉장고로 세 시점을 만든다. d는 '지금'을 0으로 둔 날짜 차이(일)이다.
 name2ix = {str(nm): rid2ix[int(r)] for r, nm in zip(cat["recipe_id"].values, cat["name"].values)}
 def H(rows):
-    return [{"r": name2ix[nm], "rating": rt, "d": d} for nm, rt, d in rows]
+    # 다른 데이터(예: 표본)에서 데모 레시피에 없는 요리는 빼고 만든다
+    out = []
+    for nm, rt, d in rows:
+        if nm in name2ix:
+            out.append({"r": name2ix[nm], "rating": rt, "d": d})
+        else:
+            print("예시 사용자 기록에서 뺀 요리 (데모 레시피에 없음): %s" % nm)
+    return out
 MONTH = [("easy stove top macaroni cheese", 5, -35), ("perfect pork tenderloin", 4, -29),
          ("mashed red potatoes with garlic and parmesan", 5, -22), ("grilled cheese diner style", 4, -16),
          ("kittencal s fluffiest scrambled eggs", 5, -11), ("easy fried rice", 5, -7)]

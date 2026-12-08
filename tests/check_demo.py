@@ -13,6 +13,8 @@
 준비: pip install playwright numpy && python -m playwright install chromium
 실행: python tests/check_demo.py            (docs/를 임시 웹 서버로 띄워 검사)
       DEMO_URL=https://minchang-kim.github.io/recipe-recsys-spark/ python tests/check_demo.py   (배포된 페이지 검사)
+      DEMO_DOCS=<docs 폴더> DEMO_SAMPLE=1 python tests/check_demo.py   (다른 데이터로 만든 데모: 발표용 예시의 기법 이름 확인은 빼고
+                                                                    브라우저 계산과 numpy 계산의 비교, 화면 동작만 확인)
 """
 import functools, http.server, json, math, os, sys, threading
 from datetime import date, timedelta
@@ -20,6 +22,8 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STRICT = not os.environ.get("DEMO_SAMPLE")   # 발표용 예시(전체 데이터)에서만 기대하는 기법 이름을 확인한다
+expect = lambda got, want: (not STRICT) or got == want
 DOCS = os.environ.get("DEMO_DOCS", os.path.join(ROOT, "docs"))
 D = os.path.join(DOCS, "data")
 J = lambda f: json.load(open(os.path.join(D, f), encoding="utf-8"))
@@ -155,8 +159,9 @@ def main():
         # 1. 처음 화면: 발표용 예시 '처음 온 날'
         print("1. 처음 화면")
         fails += not check(pg, "처음 온 날")
-        fails += pg.locator("#method").get_attribute("class") != "method m-pop"
-        fails += pg.locator(".rec").count() != 8
+        ok = pg.locator("#method").get_attribute("class") == "method m-pop" and (not STRICT or pg.locator(".rec").count() == 8)
+        print(("  통과" if ok else "  실패"), "처음 화면은 인기 기반, 추천", pg.locator(".rec").count(), "개")
+        fails += not ok
 
         # 2. 두 번째 요리에 별점 5점
         print("2. 별점 주기")
@@ -165,11 +170,16 @@ def main():
         pg.locator(".rec").nth(1).locator(".star").nth(4).click()
         pg.wait_for_timeout(300)
         st = pg.evaluate(JS)
-        ok = st["n"] == 1 and st["method"] == "cb" and "콘텐츠 기반" in pg.locator("#toast").inner_text()
+        ok = st["n"] == 1 and expect(st["method"], "cb") and (not STRICT or "콘텐츠 기반" in pg.locator("#toast").inner_text())
         print(("  통과" if ok else "  실패"), "별점 저장:", name, "->", st["method"])
         fails += not ok
         fails += not check(pg, "하나 만든 직후")
-        fails += pg.locator(".flow .term").count() == 0
+        # 1위 후보의 콘텐츠 기반 점수가 0보다 크면 겹치는 재료·태그가, 0이면 '겹치는 재료가 없어요'가 보여야 한다
+        top_cb = pg.evaluate("() => { const c = window.__demo.C; return c.ranks.cb.length ? c.scores.cb[c.ranks.cb[0]] : 0; }")
+        nt = pg.locator(".flow .term").count()
+        ok = st["method"] != "cb" or (nt > 0 if top_cb > 0 else "겹치는 재료가 없어요" in pg.locator(".why-title").first.inner_text())
+        print(("  통과" if ok else "  실패"), "콘텐츠 기반 근거 화면의 겹치는 재료·태그 %d개 (1위 점수 %.4f)" % (nt, top_cb))
+        fails += not ok
 
         # 3. 안 먹어요
         print("3. 안 먹어요")
@@ -193,7 +203,9 @@ def main():
         fails += not check(pg, "한 달 예시")
         st = pg.evaluate(JS)
         top = people["p"][st["people"][0]][0] if st["people"] else None
-        ok = st["method"] == "als" and pg.locator(".person .p-head b").inner_text() == top
+        if st["method"] != "als":
+            pg.locator('#why-tabs [data-view="als"]').click(); pg.wait_for_timeout(300)
+        ok = expect(st["method"], "als") and pg.locator(".person .p-head b").inner_text() == top
         print(("  통과" if ok else "  실패"), "가장 가까운 사람:", top)
         fails += not ok
 
@@ -202,11 +214,11 @@ def main():
         pg.locator('[data-visit="1461"]').click()
         pg.wait_for_timeout(300)
         fails += not check(pg, "4년 뒤")
-        ok = pg.evaluate(JS)["method"] == "pop"
+        ok = expect(pg.evaluate(JS)["method"], "pop")
         pg.locator('[data-visit="0"]').click()
         pg.wait_for_timeout(300)
         fails += not check(pg, "오늘 이어서")
-        ok &= pg.evaluate(JS)["method"] == "cb"
+        ok &= expect(pg.evaluate(JS)["method"], "cb")
         print(("  통과" if ok else "  실패"), "4년 뒤 -> 인기 기반, 오늘 이어서(6건) -> 콘텐츠 기반")
         fails += not ok
 
@@ -247,7 +259,7 @@ def main():
             js = [n // (i + 3) for i in range(cnt)]
             pg.evaluate("(h) => { const d = window.__demo; d.S.hist = h; d.S.visit = 0; d.render(); }",
                         [{"r": int(j), "rating": 5 if i % 3 else 3, "date": "2026-11-01"} for i, j in enumerate(js)])
-            ok = check(pg, "같은 날 %d건" % cnt) and pg.evaluate(JS)["method"] == want
+            ok = check(pg, "같은 날 %d건" % cnt) and expect(pg.evaluate(JS)["method"], want)
             fails += not ok
         b.close()
     srv.shutdown()

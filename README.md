@@ -95,7 +95,14 @@ python pipeline/make_sample.py data/raw data/sample   # 사용자 4% 표본 (평
 bash pipeline/run_all_local.sh data/sample
 ```
 
-모든 단계를 차례로 실행하고 `work/results`에 결과 JSON·CSV·그림을, `work/demo_data`에 웹 데모 파일을 만든다. 단계별 로그는 `work/logs`에 남는다. 표본에 맞춰 군집 수 후보, 검증 사용자 수, 교차검증 반복을 줄여 두었고 환경 변수로 바꿀 수 있다(스크립트 머리 주석 참고). 이 저장소를 새로 받아 표본으로 끝까지 돌려 본 시간은 2코어 클라우드 작업 공간에서 약 7분 30초였다. 전체 데이터는 클러스터에서만 실행했다.
+모든 단계를 차례로 실행하고 `work/results`에 결과 JSON·CSV·그림을, `work/demo_data`에 웹 데모 파일을 만든다. 단계별 로그는 `work/logs`에 남는다. 표본에 맞춰 군집 수 후보, 검증 사용자 수, 교차검증 반복을 줄여 두었고 환경 변수로 바꿀 수 있다(스크립트 머리 주석 참고). 비슷한 사람 화면의 가상 인물은 `PERSONAS`에 Nemotron-Personas-Korea parquet 경로를 주면 쓰고, 주지 않으면 번호로 된 이름을 만든다. 전체 데이터는 클러스터에서만 실행했다.
+
+만든 데모 파일은 다음처럼 띄우고 검사할 수 있다. 표본으로 만든 데모는 발표용 예시의 기법 이름이 전체 데이터와 다르므로 `DEMO_SAMPLE=1`로 브라우저 계산과 numpy 계산의 비교, 화면 동작만 확인한다.
+
+```bash
+cp -r docs /tmp/demo && cp work/demo_data/* /tmp/demo/data/
+DEMO_DOCS=/tmp/demo DEMO_SAMPLE=1 python tests/check_demo.py
+```
 
 단계 하나만 돌릴 때는 `bash pipeline/run_local.sh pipeline/<스크립트> [인자]`를 쓴다. 스크립트는 `RECSYS_BASE`(HDFS 대신 쓸 경로)와 `RECSYS_HOME`(결과 폴더)만 바꿔 클러스터와 같은 코드로 돈다.
 
