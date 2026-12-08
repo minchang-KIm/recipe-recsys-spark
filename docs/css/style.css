@@ -112,7 +112,7 @@ h1, h2, h3, h4 { margin: 0; }
 .m-grid { display: grid; grid-template-columns: auto repeat(5, 3.6rem); grid-template-rows: auto repeat(3, 2.05rem); gap: 3px; font-size: .78rem; }
 .g-col { grid-row: 1; text-align: center; color: var(--ink2); font-weight: 700; align-self: end; padding-bottom: 2px; }
 .g-row { grid-column: 1; border: 0; background: rgba(255, 255, 255, .55); border-radius: 8px; padding: 0 .55rem; font-weight: 700; font-size: .8rem; color: var(--ink2); text-align: right; white-space: nowrap; }
-.g-row:not([disabled]):hover { background: #fff; }
+.g-row:not([disabled]):not(.on):hover { background: #fff; }
 .g-row.on { background: var(--ink); color: #fff; }
 .g-row[disabled] { cursor: default; opacity: .6; }
 .g-cell { position: relative; display: grid; place-items: center; border-radius: 8px; font-weight: 700; color: rgba(18, 37, 43, .72); }

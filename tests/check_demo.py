@@ -210,6 +210,37 @@ def main():
         print(("  통과" if ok else "  실패"), "4년 뒤 -> 인기 기반, 오늘 이어서(6건) -> 콘텐츠 기반")
         fails += not ok
 
+        # 5-1. 마우스를 올려 둔 채로도 고른 '다시 온 날' 글자가 보인다 (배경과 글자색이 달라야 함)
+        pg.locator('[data-visit="1461"]').click()
+        pg.wait_for_timeout(300)
+        bg, fg = pg.evaluate("() => { const s = getComputedStyle(document.querySelector('.g-row.on')); return [s.backgroundColor, s.color]; }")
+        ok = bg != fg
+        print(("  통과" if ok else "  실패"), "고른 칸 위에 마우스를 둬도 글자가 보임", bg, fg)
+        fails += not ok
+
+        # 5-2. 숨긴 요리는 예시 사용자를 바꿔도 어디에도 다시 나오지 않는다
+        print("5-2. 숨긴 요리 유지")
+        top = pg.locator(".rec").first.get_attribute("data-j")
+        name = pg.locator(".rec").first.locator(".name").inner_text().strip()
+        pg.locator(".rec").first.locator(".nope").click()
+        pg.wait_for_timeout(400)
+        pg.locator("#preset-btn").click()
+        pg.locator('[data-preset="cooked"]').click()
+        pg.wait_for_timeout(500)
+        st = pg.evaluate(JS)
+        ok = int(top) in st["hidden"] and pg.locator(f'.rec[data-j="{top}"]').count() == 0 \
+            and name not in pg.locator(".col-why").inner_text()
+        fails += not check(pg, "예시 바꾼 뒤")
+        print(("  통과" if ok else "  실패"), "기록이 있는 예시로 바꿔도 숨긴 요리 유지:", name)
+        fails += not ok
+        # '처음 온 날'은 아무것도 숨기기 전이므로 숨긴 요리를 비운다 (발표 전에 다시 고르면 처음 상태로 돌아감)
+        pg.locator("#preset-btn").click()
+        pg.locator('[data-preset="day1"]').click()
+        pg.wait_for_timeout(500)
+        ok = pg.evaluate(JS)["hidden"] == [] and pg.locator(f'.rec[data-j="{top}"]').count() == 1
+        print(("  통과" if ok else "  실패"), "'처음 온 날'을 고르면 숨긴 요리 없음")
+        fails += not ok
+
         # 6. 임의 기록 (같은 날 평가 12건 -> 협업, 20건 -> 인기)
         print("6. 임의 기록")
         for cnt, want in [(12, "als"), (20, "pop")]:
