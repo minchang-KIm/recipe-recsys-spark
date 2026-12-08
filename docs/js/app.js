@@ -1,10 +1,11 @@
 // 냉장고 레시피 추천 데모: 화면 상태와 그리기
 import { METHODS, METHOD_KO, prepare, features, chooseMethod, foldIn, profileTop, scoreAll, availability,
-         rankCandidates, recipeItems, similarPeople, likersOf, cbExplain, foodUrl } from './model.js';
+         rankCandidates, recipeItems, similarPeople, likersOf, cbExplain, foodUrl } from './model.js?v=20261208a';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'fridge-recsys-v2';
+const VER = '20261208a';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
 const SHOW = 8;                                            // 목록에 보여 줄 요리 수
 const VISITS = [{ d: 0, ko: '오늘 이어서' }, { d: 7, ko: '일주일 뒤' }, { d: 1461, ko: '4년 뒤' }];
 const COLS = [{ n: 0, ko: '0건' }, { n: 2, ko: '1~3건' }, { n: 6, ko: '4~8건' }, { n: 12, ko: '9~15건' }, { n: 20, ko: '16건+' }];
@@ -23,8 +24,8 @@ let C = null;
 
 // ---------------------------------------------------------------- 불러오기와 저장
 async function load() {
-  const j = (f) => fetch('data/' + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  const b = (f) => fetch('data/' + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.arrayBuffer(); });
+  const j = (f) => fetch('data/' + f + '?v=' + VER).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+  const b = (f) => fetch('data/' + f + '?v=' + VER).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.arrayBuffer(); });
   const [meta, items, recipes, ingredients, cb, people, presets, yb, pb] = await Promise.all([
     j('meta.json'), j('items.json'), j('recipes.json'), j('ingredients.json'), j('cb.json'), j('people.json'), j('presets.json'),
     b('item_factors.bin'), b('people.bin')]);
