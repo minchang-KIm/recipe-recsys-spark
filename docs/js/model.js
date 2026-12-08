@@ -1,37 +1,22 @@
-// 추천 계산: 보고서의 PySpark 코드(recsys_common.py, 20_experiment.py, 30_tree.py)를 브라우저용으로 옮긴 것.
-// 모든 값은 demo/build_data.py가 만든 docs/data 파일에서 읽는다.
+// 추천 계산: 보고서의 PySpark 코드(recsys_common.py, 20_experiment.py, 36_tree_recency.py)를 브라우저용으로 옮긴 것.
+// 모든 값은 demo/build_data.py, demo/build_people.py가 만든 docs/data 파일에서 읽는다.
 
 export const METHODS = ['pop', 'cb', 'als'];
-export const METHOD_KO = { pop: '인기 기반', cb: '콘텐츠 기반', als: '협업 필터링(ALS)' };
-export const FEAT_KO = {
-  n_train: ['평가 수', '평가 기록'], n_pos: ['4점 이상 평가 수', '평가 기록'], mean_rating: ['평균 별점(0점 제외)', '평가 기록'],
-  avg_log_pop: ['평가한 레시피 인기도 log(1+평가 수) 평균', '평가 기록'], span_days: ['첫 평가~마지막 평가 일수', '평가 기록'],
-  mean_review_len: ['리뷰 평균 글자 수', '리뷰 본문'], n_terms: ['프로필 항목 수', '레시피 텍스트'], conc: ['프로필 집중도', '레시피 텍스트'],
-  n_topics: ['좋아한 음식 범주 수', '레시피 군집'], topic_entropy: ['음식 범주 엔트로피', '레시피 군집'], top_topic_share: ['가장 많이 좋아한 범주 비중', '레시피 군집'],
-};
-
-// 트리 마디와 설명 문장에 쓰는 짧은 이름과 단위
-export const FEAT_SHORT = {
-  n_train: ['평가 수', '건'], n_pos: ['4점 이상 평가', '건'], mean_rating: ['평균 별점', '점'], avg_log_pop: ['요리 인기도', ''],
-  span_days: ['활동 기간', '일'], mean_review_len: ['리뷰 길이', '자'], n_terms: ['프로필 항목', '개'], conc: ['프로필 집중도', ''],
-  n_topics: ['좋아한 범주 수', '개'], topic_entropy: ['범주 다양성', ''], top_topic_share: ['최다 범주 비중', ''],
-};
-
+export const METHOD_KO = { pop: '인기 기반', cb: '콘텐츠 기반', als: '협업 필터링' };
 const DAY = 86400000;
 
 // ---------------------------------------------------------------- 데이터 준비
 export function prepare(raw) {
   const R = raw.recipes, n = R.id.length, rank = raw.meta.als.rank;
   const M = { raw, n, rank, R };
-  // 레시피별 재료 (Food.com 재료 문자열 번호)
   M.ingPtr = new Int32Array(n + 1);
   R.ing.forEach((L, j) => { M.ingPtr[j + 1] = M.ingPtr[j] + L.length; });
   M.ingIdx = Int32Array.from(R.ing.flat());
-  M.ingItems = raw.ingredients.items;                       // 재료 문자열 -> 대응 식재료 번호 목록
+  M.ingItems = raw.ingredients.items;                        // 재료 문자열 -> 대응 식재료 번호 목록
   M.items = raw.items.list;
   M.itemIndex = Object.fromEntries(M.items.map((it, k) => [it.id, k]));
   M.staple = Uint8Array.from(M.items.map(it => (it.staple ? 1 : 0)));
-  // 콘텐츠 기반: 레시피 벡터 = 재료·태그 유무 x IDF 를 길이 1로 정규화 (ItemTerms.matrix와 같다)
+  // 콘텐츠 기반: 레시피 벡터 = 재료·태그 유무 x IDF 를 길이 1로 정규화
   const idf = raw.cb.idf;
   M.tPtr = new Int32Array(n + 1);
   R.t.forEach((L, j) => { M.tPtr[j + 1] = M.tPtr[j] + L.length; });
@@ -43,7 +28,6 @@ export function prepare(raw) {
     const nr = Math.sqrt(s) || 1;
     for (let p = M.tPtr[j]; p < M.tPtr[j + 1]; p++) M.tW[p] = idf[M.tIdx[p]] / nr;
   }
-  // 단어 -> 레시피 역색인 (프로필 상위 항목만으로 점수를 빠르게 계산)
   const V = idf.length, cnt = new Int32Array(V + 1);
   for (const t of M.tIdx) cnt[t + 1]++;
   for (let t = 0; t < V; t++) cnt[t + 1] += cnt[t];
@@ -52,60 +36,40 @@ export function prepare(raw) {
   for (let j = 0; j < n; j++) for (let p = M.tPtr[j]; p < M.tPtr[j + 1]; p++) {
     const t = M.tIdx[p], q = fill[t]++; M.invRec[q] = j; M.invW[q] = M.tW[p];
   }
+  M.termLabel = raw.cb.ko.map(s => String(s).replace(/\s*\(.*\)\s*$/, ''));
   M.Y = raw.Y; M.YtY = raw.meta.als.YtY;
-  M.logCnt = Float32Array.from(R.cnt, c => Math.log1p(c));
   M.nameLC = R.name.map(s => s.toLowerCase());
-  M.Un = raw.Un; M.users = raw.users;
+  // 비슷한 사람 후보 (가상 인물과 짝지은 학습 사용자)
+  M.P = raw.people; M.PU = raw.PU;
+  M.likers = new Map();
+  M.P.liked.forEach((L, i) => { for (const j of L) { if (!M.likers.has(j)) M.likers.set(j, []); M.likers.get(j).push(i); } });
   return M;
 }
 
-// ---------------------------------------------------------------- 사용자 특성 (20_experiment.py 6단계와 같은 정의)
-export function features(hist, M) {
-  const f = { n_train: hist.length, n_pos: 0, mean_rating: 0, avg_log_pop: 0, span_days: 0, mean_review_len: 0,
-              n_terms: 0, conc: 0, n_topics: 0, topic_entropy: 0, top_topic_share: 0 };
+// ---------------------------------------------------------------- 내 기록에서 계산하는 값
+export function features(hist, nowISO, M) {
   const liked = [], seen = new Set();
-  let rs = 0, rn = 0, lp = 0, rl = 0, tmin = Infinity, tmax = -Infinity;
+  let last = null;
   for (const h of hist) {
     seen.add(h.r);
-    if (h.rating >= 4) { f.n_pos++; liked.push(h.r); }
-    if (h.rating > 0) { rs += h.rating; rn++; }
-    lp += M.logCnt[h.r];
-    rl += (h.review || '').length;
-    const t = Date.parse(h.date);
-    if (!Number.isNaN(t)) { tmin = Math.min(tmin, t); tmax = Math.max(tmax, t); }
+    if (h.rating >= 4) liked.push(h.r);
+    if (!last || h.date > last) last = h.date;
   }
-  if (hist.length) {
-    f.mean_rating = rn ? rs / rn : 0;
-    f.avg_log_pop = lp / hist.length;
-    f.span_days = Number.isFinite(tmin) ? Math.round((tmax - tmin) / DAY) : 0;
-    f.mean_review_len = rl / hist.length;
-  }
-  // 콘텐츠 기반 프로필: 좋아한 레시피 벡터의 합
+  const gap = last ? Math.round((Date.parse(nowISO) - Date.parse(last)) / DAY) : null;
+  // 콘텐츠 기반 프로필: 좋아한(4점 이상) 레시피 벡터의 합
   const prof = new Map();
   for (const j of liked) for (let p = M.tPtr[j]; p < M.tPtr[j + 1]; p++) prof.set(M.tIdx[p], (prof.get(M.tIdx[p]) || 0) + M.tW[p]);
-  let s1 = 0, s2 = 0;
-  for (const w of prof.values()) { s1 += w; s2 += w * w; }
-  f.n_terms = prof.size; f.conc = s1 > 0 ? s2 / (s1 * s1) : 0;
-  // 좋아한 레시피의 군집 분포
-  const tc = new Map();
-  for (const j of liked) { const c = M.R.cl[j]; if (c >= 0) tc.set(c, (tc.get(c) || 0) + 1); }
-  const tot = [...tc.values()].reduce((a, b) => a + b, 0);
-  if (tot) {
-    f.n_topics = tc.size;
-    for (const v of tc.values()) { const p = v / tot; f.topic_entropy -= p * Math.log(p); f.top_topic_share = Math.max(f.top_topic_share, p); }
-  }
-  return { f, liked, seen, prof, topics: tc };
+  return { n: hist.length, liked, seen, last, gap, prof };
 }
 
-// 결정 트리 따라가기: 지나간 마디와 도착한 잎(기법) 반환
-export function walkTree(node, f) {
+// 쉰 기간을 추가한 선택 기준 (평가 수 + 쉰 기간, 가중 트리). 기록이 없으면 인기 기반만 쓸 수 있다.
+export function chooseMethod(tree, f) {
+  if (!f.n) return { leaf: 'pop', path: [] };
+  const x = { n_train: f.n, gap_days: f.gap };
   const path = [];
-  while (!node.leaf) {
-    const left = f[node.f] <= node.t;
-    path.push({ node, left });
-    node = left ? node.l : node.r;
-  }
-  return { leaf: node.leaf, path, node };
+  let node = tree;
+  while (!node.leaf) { const left = x[node.f] <= node.t; path.push({ f: node.f, t: node.t, left }); node = left ? node.l : node.r; }
+  return { leaf: node.leaf, path };
 }
 
 // ---------------------------------------------------------------- 협업 필터링: 새 사용자의 요인 (Spark ALS 암묵적 피드백의 사용자 갱신식)
@@ -138,29 +102,28 @@ function cholSolve(A, b) {
 export function profileTop(prof, topt) {
   return [...prof.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, topt);
 }
-export function scoreAll(state, M) {
+export function scoreAll(top, x, M) {
   const n = M.n, out = {};
   out.pop = Float32Array.from(M.R.pos);
   const cb = new Float32Array(n);
-  for (const [t, w] of state.top) for (let q = M.invPtr[t]; q < M.invPtr[t + 1]; q++) cb[M.invRec[q]] += w * M.invW[q];
+  for (const [t, w] of top) for (let q = M.invPtr[t]; q < M.invPtr[t + 1]; q++) cb[M.invRec[q]] += w * M.invW[q];
   out.cb = cb;
-  const als = new Float32Array(n), x = state.x, k = M.rank;
+  const als = new Float32Array(n), k = M.rank;
   if (x) for (let j = 0; j < n; j++) { let s = 0; for (let a = 0; a < k; a++) s += x[a] * M.Y[j * k + a]; als[j] = s; }
   out.als = als;
   return out;
 }
 
 // ---------------------------------------------------------------- 냉장고로 만들 수 있는지
-// 재료마다 대응 식재료 중 하나라도 있으면 갖춘 것. 기본 재료(staple)는 설정이 켜져 있으면 늘 있다.
-export function availability(fridge, staplesOn, M) {
+// 재료마다 대응 식재료 중 하나라도 있으면 갖춘 것. 소금·후추·설탕·식용유·물은 늘 있다고 본다.
+export function availability(fridge, M) {
   const have = new Uint8Array(M.items.length);
-  M.items.forEach((it, k) => { if ((fridge[it.id] || 0) > 0 || (staplesOn && M.staple[k])) have[k] = 1; });
+  M.items.forEach((it, k) => { if (fridge.has(it.id) || M.staple[k]) have[k] = 1; });
   const nIng = M.ingItems.length, ingOk = new Uint8Array(nIng), ingStapleOnly = new Uint8Array(nIng);
   for (let g = 0; g < nIng; g++) {
-    const L = M.ingItems[g];
-    let ok = 0, nonStapleHave = 0;
-    for (const k of L) if (have[k]) { ok = 1; if (!M.staple[k]) nonStapleHave = 1; }
-    ingOk[g] = ok; ingStapleOnly[g] = ok && !nonStapleHave ? 1 : 0;
+    let ok = 0, nonStaple = 0;
+    for (const k of M.ingItems[g]) if (have[k]) { ok = 1; if (!M.staple[k]) nonStaple = 1; }
+    ingOk[g] = ok; ingStapleOnly[g] = ok && !nonStaple ? 1 : 0;
   }
   const missing = new Uint8Array(M.n), usesFridge = new Uint8Array(M.n);
   for (let j = 0; j < M.n; j++) {
@@ -174,47 +137,71 @@ export function availability(fridge, staplesOn, M) {
   return { have, ingOk, ingStapleOnly, missing, usesFridge };
 }
 
-// 후보를 세 기법으로 각각 정렬해 순위를 매긴다 (점수가 같으면 인기 순서 = 데이터의 레시피 순서)
+// 후보를 세 기법으로 각각 정렬한다 (점수가 같으면 인기 순서 = 데이터의 레시피 순서)
 export function rankCandidates(cand, scores) {
   const ranks = {};
   for (const m of METHODS) {
     const s = scores[m];
-    const ord = cand.slice().sort((a, b) => (s[b] - s[a]) || (a - b));
-    const r = new Map(); ord.forEach((j, i) => r.set(j, i + 1));
-    ranks[m] = { ord, r };
+    ranks[m] = cand.slice().sort((a, b) => (s[b] - s[a]) || (a - b));
   }
   return ranks;
 }
 
-// ---------------------------------------------------------------- 비슷한 사용자 (요인 코사인 유사도)와 지도 좌표
-export function neighbors(x, M, k = 5) {
-  if (!x) return null;
+// 레시피에 들어가는 식재료 (재료 문자열마다 대표 식재료 하나, 소금 같은 기본 재료 제외)
+export function recipeItems(j, M) {
+  const out = new Set();
+  for (let p = M.ingPtr[j]; p < M.ingPtr[j + 1]; p++) {
+    const L = M.ingItems[M.ingIdx[p]];
+    const k = L.find(x => !M.staple[x]);
+    if (k !== undefined) out.add(k);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- 비슷한 사람
+// 같은 요리를 좋아했는지(덜 알려진 요리일수록 무겁게)와 ALS 사용자 요인의 코사인 유사도를 더한 점수로 고른다.
+export function similarPeople(liked, x, M, k = 6) {
+  if (!liked.length || !x) return null;
   const r = M.rank, nrm = Math.hypot(...x);
-  if (nrm < 1e-9) return null;
-  const xn = x.map(v => v / nrm), m = M.users.id.length, sims = new Float32Array(m);
-  for (let i = 0; i < m; i++) { let s = 0; for (let a = 0; a < r; a++) s += xn[a] * M.Un[i * r + a]; sims[i] = s; }
-  const top = Array.from(sims.keys()).sort((a, b) => sims[b] - sims[a]).slice(0, k);
-  const { mean, comps } = M.raw.meta.map;
-  const xy = comps.map(c => c.reduce((s, cv, a) => s + cv * (xn[a] - mean[a]), 0));
-  return { top, sims, xy };
+  if (nrm < 1e-12) return null;
+  const P = M.P, m = P.p.length, score = new Float64Array(m), cos = new Float32Array(m);
+  for (let i = 0; i < m; i++) { let s = 0; for (let a = 0; a < r; a++) s += x[a] * M.PU[i * r + a]; cos[i] = s / nrm; }
+  const w = new Map(liked.map(j => [j, Math.log(1 + 3000 / Math.max(1, M.R.pos[j]))]));
+  for (const [j, wj] of w) for (const i of (M.likers.get(j) || [])) score[i] += wj;
+  for (let i = 0; i < m; i++) score[i] += cos[i];
+  const top = Array.from(score.keys()).sort((a, b) => score[b] - score[a]).slice(0, k);
+  const unit = (j) => { const y = M.Y.subarray(j * r, j * r + r); const q = Math.hypot(...y) || 1; return Array.from(y, v => v / q); };
+  return top.map(i => {
+    const theirs = P.liked[i];
+    const shared = liked.filter(j => theirs.includes(j)).sort((a, b) => w.get(b) - w.get(a));
+    let pair = null;
+    if (!shared.length) {           // 같은 요리가 없으면, 함께 좋아한 사람이 가장 많이 겹치는(요인이 가장 가까운) 두 요리
+      let best = -2;
+      for (const a of liked) { const ua = unit(a); for (const b of theirs) { const ub = unit(b); const c = ua.reduce((s, v, t) => s + v * ub[t], 0); if (c > best) { best = c; pair = [a, b]; } } }
+    }
+    return { i, score: score[i], cos: cos[i], shared, pair };
+  });
 }
 
-// ---------------------------------------------------------------- 리뷰 어조 (15_review_text.py의 로지스틱 회귀)
-export function reviewTone(text, lr) {
-  const uni = (text || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length >= 2);
-  if (!uni.length) return null;
-  const toks = uni.concat(uni.slice(1).map((w, i) => uni[i] + ' ' + w));
-  let z = lr.b, hit = 0;
-  for (const t of toks) { const w = lr.w[t]; if (w !== undefined) { z += w; hit++; } }
-  if (!hit) return null;
-  return 1 / (1 + Math.exp(-z));
+// 인기 기반: 이 요리를 4점 이상 준 사람 (비슷한 사람 후보 가운데)
+export function likersOf(j, M, k = 6) {
+  const L = (M.likers.get(j) || []).slice();
+  L.sort((a, b) => ((a * 2654435761) >>> 0) % 9973 - ((b * 2654435761) >>> 0) % 9973);
+  return { list: L.slice(0, k), total: L.length };
 }
 
-// 평가 수 구간 (20_experiment.py와 같은 경계)
-export function bucketOf(n) {
-  if (n <= 0) return null;
-  if (n === 1) return '1'; if (n === 2) return '2'; if (n <= 4) return '3-4'; if (n <= 9) return '5-9';
-  if (n <= 19) return '10-19'; if (n <= 49) return '20-49'; return '50+';
+// 콘텐츠 기반: 내 프로필과 이 레시피가 함께 가진 재료·태그와 그 기여도
+export function cbExplain(top, j, liked, M) {
+  const pw = new Map(top);
+  const terms = [];
+  for (let p = M.tPtr[j]; p < M.tPtr[j + 1]; p++) {
+    const t = M.tIdx[p];
+    if (pw.has(t)) terms.push({ t, c: pw.get(t) * M.tW[p] });
+  }
+  terms.sort((a, b) => b.c - a.c);
+  const has = (l, t) => { for (let p = M.tPtr[l]; p < M.tPtr[l + 1]; p++) if (M.tIdx[p] === t) return true; return false; };
+  for (const x of terms) x.from = liked.filter(l => has(l, x.t));
+  return terms;
 }
 
 export function foodUrl(name, id) {

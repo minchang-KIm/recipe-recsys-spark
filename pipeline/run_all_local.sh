@@ -48,7 +48,11 @@ echo "   그림 $(ls "$RECSYS_HOME"/results/fig_*.png | wc -l)개"
 step 50_export_demo.py
 echo "== demo/build_data.py"
 python3 "$ROOT/demo/build_data.py" --export "$RECSYS_HOME/results/demo_export" --out "$RECSYS_HOME/demo_data" \
-  --min-cnt "${MIN_CNT:-5}" > "$LOG/build_data.log" 2>&1 || { tail -n 30 "$LOG/build_data.log"; exit 1; }
+  --recency "$RECSYS_HOME/results/tree_recency.json" --min-cnt "${MIN_CNT:-5}" > "$LOG/build_data.log" 2>&1 || { tail -n 30 "$LOG/build_data.log"; exit 1; }
 tail -n 3 "$LOG/build_data.log"
+# 비슷한 사람 화면의 가상 인물: PERSONAS에 Nemotron-Personas-Korea parquet 경로를 주면 쓰고, 없으면 번호로 된 이름을 만든다
+python3 "$ROOT/demo/build_people.py" --export "$RECSYS_HOME/results/demo_export" --out "$RECSYS_HOME/demo_data" \
+  --personas "${PERSONAS:-none}" --n "${PEOPLE_N:-6000}" > "$LOG/build_people.log" 2>&1 || { tail -n 30 "$LOG/build_people.log"; exit 1; }
+tail -n 2 "$LOG/build_people.log"
 printf '모든 단계 완료 [%d초]. 데모 확인: cp -r docs /tmp/demo && cp %s/demo_data/* /tmp/demo/data/ && python3 -m http.server -d /tmp/demo 8000\n' \
   $((SECONDS - T0)) "$RECSYS_HOME"

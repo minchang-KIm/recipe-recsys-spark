@@ -216,19 +216,11 @@ for (i, ko, cat, unit, step, use, icon, inc, exc) in _R:
     ITEMS.append({"id": i, "ko": ko, "cat": cat, "unit": unit, "step": step, "use": use, "icon": icon,
                   "inc": inc, "exc": exc, "staple": i in ("salt", "pepper", "water", "sugar", "oil")})
 
-# 처음 데모를 열었을 때 냉장고에 넣어 두는 예시 재료(수량). '비우기'로 지울 수 있다.
-PRESET_FRIDGE = {
-    "egg": 10, "onion": 3, "green_onion": 1, "garlic": 2, "potato": 4, "carrot": 2, "milk": 1, "butter": 2,
-    "flour": 1, "chicken_breast": 600, "pork": 600, "cheddar": 1, "soy": 1, "tomato": 3, "rice": 2,
-    "lemon": 2, "mushroom": 2, "bell_pepper": 2, "cinnamon": 1, "baking": 1, "brown_sugar": 1, "vanilla": 1,
-    "dried_herbs": 1, "garlic_powder": 1, "paprika": 1, "chili_flakes": 1, "sesame_oil": 1, "vinegar": 1,
-    "honey": 1, "ketchup": 1, "mayo": 1, "mustard": 1, "broth": 4, "pasta": 2, "parmesan": 1, "olive_oil": 1,
-}
-
-# 자주 쓰는 양념을 한 번에 넣는 버튼 (항목 id 목록)
-PANTRY_SET = ["soy", "sesame_oil", "vinegar", "garlic_powder", "paprika", "chili_flakes", "cinnamon", "dried_herbs",
-              "spices", "baking", "vanilla", "brown_sugar", "powdered_sugar", "honey", "ketchup", "mayo", "mustard",
-              "worcestershire", "hot_sauce", "broth", "starch", "flour", "butter"]
+# 발표용 예시 사용자 '내 냉장고'에 들어 있는 식재료 (자취하는 대학원생의 냉장고를 가정)
+MY_FRIDGE = ["egg", "onion", "green_onion", "garlic", "potato", "carrot", "mushroom", "tofu", "kimchi", "pork",
+             "chicken_breast", "ham", "cheddar", "milk", "butter", "rice", "asian_noodles", "pasta", "soy", "gochujang",
+             "sesame_oil", "sesame", "oyster_sauce", "ketchup", "mayo", "chili_flakes", "tomato", "banana", "apple",
+             "flour", "bread", "honey"]
 
 # 여러 항목 중 아무것이나 있으면 되는 일반 재료 (정규식, 항목 id 목록)
 GENERIC = [
