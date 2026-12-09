@@ -8,7 +8,7 @@ Food.com 평가 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 필�
 
 ![웹 데모 화면](assets/demo.png)
 
-시연 영상(1분 48초): [assets/demo-video.mp4](assets/demo-video.mp4). 웹 데모를 Chrome에서 스크립트로 조작하며 녹화했다.
+시연 영상(2분 28초): [assets/demo-video.mp4](assets/demo-video.mp4). 웹 데모를 Chrome에서 스크립트로 조작하며 녹화했다.
 
 ## 웹 데모
 
@@ -97,7 +97,7 @@ python pipeline/make_sample.py data/raw data/sample   # 사용자 4% 표본 (평
 bash pipeline/run_all_local.sh data/sample
 ```
 
-모든 단계를 차례로 실행하고 `work/results`에 결과 JSON·CSV·그림을, `work/demo_data`에 웹 데모 파일을 만든다. 단계별 로그는 `work/logs`에 남는다. 표본에 맞춰 군집 수 후보, 검증 사용자 수, 교차검증 반복을 줄여 두었고 환경 변수로 바꿀 수 있다(스크립트 머리 주석 참고). 비슷한 사람 화면의 가상 인물은 `PERSONAS`에 Nemotron-Personas-Korea parquet 경로를 주면 쓰고, 주지 않으면 번호로 된 이름을 만든다. 이 저장소를 새로 받아 표본으로 끝까지 돌려 본 시간은 2코어 클라우드 작업 공간에서 약 9분이었다. 전체 데이터는 클러스터에서만 실행했다.
+모든 단계를 차례로 실행하고 `work/results`에 결과 JSON·CSV·그림을, `work/demo_data`에 웹 데모 파일을 만든다. 단계별 로그는 `work/logs`에 남는다. 표본에 맞춰 군집 수 후보, 검증 사용자 수, 교차검증 반복을 줄여 두었고 환경 변수로 바꿀 수 있다(스크립트 머리 주석 참고). 비슷한 사람 화면의 가상 인물은 `PERSONAS`에 Nemotron-Personas-Korea parquet 경로를 주면 쓰고, 주지 않으면 번호로 된 이름을 만든다. 이 저장소를 새로 받아 표본으로 끝까지 돌려 본 시간은 2코어 클라우드 작업 공간에서 9~11분이었다. 전체 데이터는 클러스터에서만 실행했다.
 
 만든 데모 파일은 다음처럼 띄우고 검사할 수 있다. 표본으로 만든 데모는 발표용 예시의 기법 이름이 전체 데이터와 다르므로 `DEMO_SAMPLE=1`로 브라우저 계산과 numpy 계산의 비교, 화면 동작만 확인한다.
 
