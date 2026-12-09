@@ -52,22 +52,40 @@ def walk(node, x):
 
 
 def avail(fridge):
+    # miss: 없는 재료 가짓수, miss_g: 하나만 없을 때 그 재료 번호
     have = np.array([1 if (it["id"] in fridge or it["staple"]) else 0 for it in IT])
     ok, st_only = [], []
     for L in ing["items"]:
         hv = [x for x in L if have[x]]
         ok.append(bool(hv)); st_only.append(bool(hv) and all(staple[x] for x in hv))
-    miss = np.zeros(n, int); uses = np.zeros(n, bool)
+    miss = np.zeros(n, int); uses = np.zeros(n, bool); miss_g = np.full(n, -1)
     for j, L in enumerate(R["ing"]):
-        for g in L:
-            if not ok[g]:
-                miss[j] += 1
-            elif not st_only[g]:
-                uses[j] = True
-    return miss, uses
+        gs = {g for g in L if not ok[g]}
+        miss[j] = len(gs)
+        if len(gs) == 1:
+            miss_g[j] = next(iter(gs))
+        uses[j] = any(ok[g] and not st_only[g] for g in L)
+    return miss, uses, miss_g
 
 
-def ref(hist, now, fridge, hidden=()):
+def key_items(s, ranked, miss_g, skip, show=8, k=6):
+    # 하나만 없는 요리를 채워 줄 식재료: 목록 위 show개에 새로 들어올 요리 수, 더 만들 수 있는 요리 수 순
+    last = ranked[show - 1] if len(ranked) >= show else -1
+    by = {}
+    for j in range(n):
+        if miss_g[j] < 0 or j in skip:
+            continue
+        for it in set(ing["items"][miss_g[j]]):
+            if staple[it]:
+                continue
+            e = by.setdefault(it, [0, 0])
+            e[0] += 1
+            if last < 0 or s[j] > s[last] or (s[j] == s[last] and j < last):
+                e[1] += 1
+    return [it for it, _ in sorted(by.items(), key=lambda kv: (-kv[1][1], -kv[1][0], kv[0]))[:k]]
+
+
+def ref(hist, now, fridge, hidden=(), want=(), view=None):
     liked = [h["r"] for h in hist if h["rating"] >= 4]
     gap = (date.fromisoformat(now) - max(date.fromisoformat(h["date"]) for h in hist)).days if hist else None
     method = walk(meta["tree_gap"], {"n_train": len(hist), "gap_days": gap}) if hist else "pop"
@@ -83,10 +101,13 @@ def ref(hist, now, fridge, hidden=()):
         A = YtY + alpha * Yl.T @ Yl + reg * len(liked) * np.eye(k)
         x = np.linalg.solve(A, (1 + alpha) * Yl.sum(axis=0))
     scores = {"pop": pos, "cb": s_cb, "als": Y @ x if x is not None else np.zeros(n)}
-    miss, uses = avail(set(fridge))
+    miss, uses, miss_g = avail(set(fridge) | set(want))
     seen = {h["r"] for h in hist}
-    cand = np.array([j for j in range(n) if j not in seen and j not in hidden and miss[j] <= 1 and uses[j]])
+    cand = np.array([j for j in range(n) if j not in seen and j not in hidden and miss[j] == 0 and uses[j]], dtype=int)
     tops = {m: list(cand[np.lexsort((cand, -s[cand]))][:8]) for m, s in scores.items()}
+    vm = view or method
+    ranked = list(cand[np.lexsort((cand, -scores[vm][cand]))])
+    keys = key_items(scores[vm], ranked, miss_g, seen | set(hidden))
     ppl = None
     if x is not None:
         cos = PU @ (x / np.linalg.norm(x))
@@ -95,7 +116,7 @@ def ref(hist, now, fridge, hidden=()):
             for i in likers.get(j, []):
                 sc[i] += math.log(1 + 3000 / max(1.0, pos[j]))
         ppl = list(np.argsort(-sc, kind="stable")[:6])
-    return dict(method=method, x=x, scores=scores, tops=tops, people=ppl, cand=cand)
+    return dict(method=method, x=x, scores=scores, tops=tops, people=ppl, cand=cand, keys=keys, miss=miss)
 
 
 def same_top(js_top, s, cand, label, tol=2e-5):
@@ -114,12 +135,13 @@ def same_top(js_top, s, cand, label, tol=2e-5):
 JS = """() => { const d = window.__demo, c = d.C;
   return { now: c.now, method: c.method, x: c.x ? Array.from(c.x) : null, n: c.F.n,
            top: { pop: c.ranks.pop.slice(0, 8), cb: c.ranks.cb.slice(0, 8), als: c.ranks.als.slice(0, 8) },
-           people: c.people ? c.people.map(p => p.i) : null, fridge: [...d.S.fridge], hist: d.S.hist, hidden: d.S.hidden }; }"""
+           people: c.people ? c.people.map(p => p.i) : null, fridge: [...d.S.fridge], hist: d.S.hist, hidden: d.S.hidden,
+           keys: c.keys.map(e => e.it), want: d.U.want, view: d.U.view }; }"""
 
 
 def check(pg, label):
     st = pg.evaluate(JS)
-    r = ref(st["hist"], st["now"], st["fridge"], set(st["hidden"]))
+    r = ref(st["hist"], st["now"], st["fridge"], set(st["hidden"]), st["want"], st["view"])
     ok = st["method"] == r["method"]
     if not ok:
         print("   기법 불일치", st["method"], r["method"])
@@ -130,6 +152,8 @@ def check(pg, label):
         if m != "pop" and r["x"] is None:
             continue
         ok &= same_top(st["top"][m], r["scores"][m], r["cand"], label + " " + m)
+    if st["keys"] != [int(i) for i in r["keys"]]:
+        print("   재료 추천 불일치", st["keys"], r["keys"]); ok = False
     if r["people"] is not None:
         same = st["people"] == [int(i) for i in r["people"]]
         if not same:
@@ -163,6 +187,27 @@ def main():
         print(("  통과" if ok else "  실패"), "처음 화면은 인기 기반, 추천", pg.locator(".rec").count(), "개")
         fails += not ok
 
+        # 1-1. 기본 목록은 지금 재료로 다 만들 수 있는 요리만. 재료를 고르면 그 재료까지 있는 요리로 순위가 바뀐다
+        print("1-1. 이 재료가 있으면")
+        base = [x.get_attribute("data-j") for x in pg.locator(".rec").all()]
+        ok = pg.locator(".rec .ing.miss").count() == 0 and pg.locator(".wchip").count() > 0
+        print(("  통과" if ok else "  실패"), "없는 재료가 있는 요리는 기본 목록에 없음, 재료 추천", pg.locator(".wchip").count(), "개")
+        fails += not ok
+        first_key = pg.evaluate("() => window.__demo.C.keys[0]")
+        pg.locator(".wchip").first.click()
+        pg.wait_for_timeout(400)
+        st = pg.evaluate(JS)
+        ok = st["want"] == [items["list"][first_key["it"]]["id"]] and check(pg, "재료를 고른 뒤")
+        ok &= (pg.locator(".rec .ing.buy").count() > 0) == (first_key["top"] > 0)
+        ok &= items["list"][first_key["it"]]["ko"].split("(")[0].strip() in pg.locator("#recs-title").inner_text()
+        print(("  통과" if ok else "  실패"), "고른 재료:", items["list"][first_key["it"]]["ko"], "| 새로 들어온 요리", first_key["top"], "개")
+        fails += not ok
+        pg.locator(".wchip.on").first.click()
+        pg.wait_for_timeout(400)
+        ok = pg.evaluate(JS)["want"] == [] and [x.get_attribute("data-j") for x in pg.locator(".rec").all()] == base
+        print(("  통과" if ok else "  실패"), "고른 재료를 빼면 처음 목록으로 돌아감")
+        fails += not ok
+
         # 2. 두 번째 요리에 별점 5점
         print("2. 별점 주기")
         name = pg.locator(".rec").nth(1).locator(".name").inner_text()
@@ -179,6 +224,30 @@ def main():
         nt = pg.locator(".flow .term").count()
         ok = st["method"] != "cb" or (nt > 0 if top_cb > 0 else "겹치는 재료가 없어요" in pg.locator(".why-title").first.inner_text())
         print(("  통과" if ok else "  실패"), "콘텐츠 기반 근거 화면의 겹치는 재료·태그 %d개 (1위 점수 %.4f)" % (nt, top_cb))
+        fails += not ok
+
+        # 2-1. 표를 누르면 표의 근거가 된 실험 결과가 뜬다 (내 칸에 해당하는 묶음이 표시되고 값은 meta.json과 같다)
+        print("2-1. 표의 실험 결과")
+        pg.locator(".g-cell.me").click()
+        pg.wait_for_timeout(300)
+        X = meta["gap_cross"]
+        on = pg.locator("#ev .eg.on")
+        ok = pg.locator("#ev").is_visible() and pg.locator("#ev .eg").count() == len(X) and on.count() == 1
+        if ok:
+            g = next(g for g in X if g["b"] == "1~2건" and g["gap"] == "같은 날") if STRICT else None
+            vals = on.locator(".ev-v").all_inner_texts()
+            ok &= g is None or vals == ["%.3f" % g[m] for m in ["pop", "cb", "als"]]
+            ok &= pg.locator("#ev .cv-row").count() >= 3 and pg.locator("#ev .rule").count() >= 2
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(200)
+        ok &= not pg.locator("#ev").is_visible()
+        pg.locator(".g-ev").click()
+        pg.wait_for_timeout(200)
+        ok &= pg.locator("#ev").is_visible() and pg.locator("#ev .eg.on").count() == 0
+        pg.mouse.click(5, 5)
+        pg.wait_for_timeout(200)
+        ok &= not pg.locator("#ev").is_visible()
+        print(("  통과" if ok else "  실패"), "표를 누르면 실험 결과 창이 열리고 닫힘")
         fails += not ok
 
         # 3. 안 먹어요

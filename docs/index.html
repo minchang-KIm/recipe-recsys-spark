@@ -6,7 +6,7 @@
 <title>냉장고 레시피 추천</title>
 <meta name="description" content="냉장고 재료로 만들 수 있는 요리를 인기 기반·콘텐츠 기반·협업 필터링으로 추천하고, 내 기록에 맞는 기법을 골라 주는 데모">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261208b">
+<link rel="stylesheet" href="css/style.css?v=20261209a">
 <link rel="icon" href="icons/cooking.svg">
 </head>
 <body>
@@ -44,9 +44,10 @@
     <div class="hist" id="hist"></div>
     <div class="panel recs-panel">
       <div class="recs-head">
-        <h2>지금 만들 수 있는 요리</h2>
+        <h2 id="recs-title">지금 만들 수 있는 요리</h2>
         <div class="menu" id="hidden-menu"></div>
       </div>
+      <div class="want" id="want"></div>
       <ol class="recs" id="recs"></ol>
     </div>
   </section>
@@ -60,8 +61,14 @@
   </section>
 </main>
 
+<div id="ev" class="ev" hidden>
+  <div class="ev-box" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+    <button class="ev-x" data-evclose="1" aria-label="닫기">×</button>
+    <div id="ev-body"></div>
+  </div>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="loading" class="loading">불러오는 중</div>
-<script type="module" src="js/app.js?v=20261208b"></script>
+<script type="module" src="js/app.js?v=20261209a"></script>
 </body>
 </html>

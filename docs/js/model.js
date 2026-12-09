@@ -125,16 +125,36 @@ export function availability(fridge, M) {
     for (const k of M.ingItems[g]) if (have[k]) { ok = 1; if (!M.staple[k]) nonStaple = 1; }
     ingOk[g] = ok; ingStapleOnly[g] = ok && !nonStaple ? 1 : 0;
   }
-  const missing = new Uint8Array(M.n), usesFridge = new Uint8Array(M.n);
+  const missing = new Uint8Array(M.n), usesFridge = new Uint8Array(M.n), missG = new Int32Array(M.n).fill(-1);
+  const mgs = [];
   for (let j = 0; j < M.n; j++) {
-    let miss = 0, uses = 0;
+    let uses = 0;
+    mgs.length = 0;
     for (let p = M.ingPtr[j]; p < M.ingPtr[j + 1]; p++) {
       const g = M.ingIdx[p];
-      if (!ingOk[g]) miss++; else if (!ingStapleOnly[g]) uses = 1;
+      if (!ingOk[g]) { if (!mgs.includes(g)) mgs.push(g); } else if (!ingStapleOnly[g]) uses = 1;
     }
-    missing[j] = Math.min(miss, 255); usesFridge[j] = uses;
+    missing[j] = Math.min(mgs.length, 255); usesFridge[j] = uses;   // 없는 재료 가짓수
+    if (mgs.length === 1) missG[j] = mgs[0];                         // 하나만 없는 요리의 그 재료
   }
-  return { have, ingOk, ingStapleOnly, missing, usesFridge };
+  return { have, ingOk, ingStapleOnly, missing, usesFridge, missG };
+}
+
+// 하나만 없는 요리를 채워 줄 식재료: 지금 목록(위에서 show개)에 새로 들어올 요리가 많은 순, 같으면 더 만들 수 있는 요리가 많은 순
+export function keyItems(av, skip, scores, ranked, M, show = 8, k = 8) {
+  const s = scores, last = ranked.length >= show ? ranked[show - 1] : -1;
+  const enters = (j) => last < 0 || s[j] > s[last] || (s[j] === s[last] && j < last);
+  const by = new Map();
+  for (let j = 0; j < M.n; j++) {
+    if (av.missG[j] < 0 || skip(j)) continue;
+    for (const it of new Set(M.ingItems[av.missG[j]])) {
+      if (M.staple[it]) continue;
+      let e = by.get(it); if (!e) { e = { it, n: 0, top: 0, best: -1 }; by.set(it, e); }
+      e.n++; if (enters(j)) e.top++;
+      if (e.best < 0 || s[j] > s[e.best] || (s[j] === s[e.best] && j < e.best)) e.best = j;
+    }
+  }
+  return [...by.values()].sort((a, b) => b.top - a.top || b.n - a.n || a.it - b.it).slice(0, k);
 }
 
 // 후보를 세 기법으로 각각 정렬한다 (점수가 같으면 인기 순서 = 데이터의 레시피 순서)

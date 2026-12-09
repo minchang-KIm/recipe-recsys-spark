@@ -159,7 +159,11 @@ meta = {
                                      "top": [t[2:] for t in c["top_terms"][:6]]} for c in rt["clusters"]},
     "tree_gap": parse_tree(rc["final"]["tree_n_gap_w"]["tree"]),
     "gap_cv": {k: {"ndcg": rc["cv"][k]["ndcg"], "diff": rc["cv"][k]["diff_vs_single"], "rel": rc["cv"][k]["rel_gain"]}
-               for k in ["tree_n_gap_w", "tree_all_gap_w", "tree_all_w"]},
+               for k in ["tree_n_gap_w", "tree_all_gap_w", "tree_gap_w", "tree_all_w"]},
+    # 평가 수 구간 x 다시 평가한 시점별 세 기법의 NDCG@10 (웹 화면의 '실험 결과' 창)
+    "gap_cross": [{"b": c["bucket"], "gap": c["gap"], "users": c["users"], "pop": c["ndcg_pop"], "cb": c["ndcg_cb"], "als": c["ndcg_als"],
+                   "cb_pop": c["cb_minus_pop"], "als_pop": c["als_minus_pop"]} for c in rc["cross"]],
+    "gap_eval": {"n_users": rc["n_users"], "folds": rc["folds"], "reps": rc["reps"], "single": rc["single_cv"]},
     "counts": {"recipes": len(cat), "ingredients": len(used), "cb_terms": len(used_t), "coverage": cov,
                "min_cnt": args.min_cnt},
     "validation": va["chosen"],

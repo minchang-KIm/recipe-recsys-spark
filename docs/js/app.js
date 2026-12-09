@@ -1,11 +1,11 @@
 // 냉장고 레시피 추천 데모: 화면 상태와 그리기
-import { METHODS, METHOD_KO, prepare, features, chooseMethod, foldIn, profileTop, scoreAll, availability,
-         rankCandidates, recipeItems, similarPeople, likersOf, cbExplain, foodUrl } from './model.js?v=20261208b';
+import { METHODS, METHOD_KO, prepare, features, chooseMethod, foldIn, profileTop, scoreAll, availability, keyItems,
+         rankCandidates, recipeItems, similarPeople, likersOf, cbExplain, foodUrl } from './model.js?v=20261209a';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'fridge-recsys-v2';
-const VER = '20261208b';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
+const VER = '20261209a';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
 const SHOW = 8;                                            // 목록에 보여 줄 요리 수
 const VISITS = [{ d: 0, ko: '오늘 이어서' }, { d: 7, ko: '일주일 뒤' }, { d: 1461, ko: '4년 뒤' }];
 const COLS = [{ n: 0, ko: '0건' }, { n: 2, ko: '1~3건' }, { n: 6, ko: '4~8건' }, { n: 12, ko: '9~15건' }, { n: 20, ko: '16건+' }];
@@ -19,7 +19,7 @@ const nm = (j) => M.R.name[j].replace(/([a-z]) s(?=\s|$)/g, "$1's").replace(/(^|
 
 let M, META, PRESETS;
 const S = { fridge: new Set(), hist: [], hidden: [], visit: 0, preset: null };
-const U = { histOpen: false, ftab: 'in', cat: 'all', q: '', view: null, sel: null, person: null, rate: null, hint: true, adding: false };
+const U = { histOpen: false, ftab: 'in', cat: 'all', q: '', view: null, sel: null, person: null, rate: null, hint: true, adding: false, want: [] };
 let C = null;
 
 // ---------------------------------------------------------------- 불러오기와 저장
@@ -51,7 +51,7 @@ function applyPreset(p, announce = true) {
   S.visit = p.h.length ? -Math.max(...p.h.map(h => h.d)) : 0;
   if (!p.h.length) S.hidden = [];                                // 처음 온 날에는 숨긴 요리가 없다. 기록이 있는 예시로 바꿀 때는 그대로 둔다
   S.preset = p.key;
-  Object.assign(U, { view: null, sel: null, person: null, rate: null, hint: !p.h.length, adding: false, histOpen: false, ftab: p.fridge.length ? 'in' : 'add' });
+  Object.assign(U, { view: null, sel: null, person: null, rate: null, hint: !p.h.length, adding: false, histOpen: false, want: [], ftab: p.fridge.length ? 'in' : 'add' });
   if (announce) render();
 }
 
@@ -65,12 +65,16 @@ function compute() {
   const top = profileTop(F.prof, META.cb.topt);
   const x = foldIn(F.liked, M);
   const scores = scoreAll(top, x, M);
-  const av = availability(S.fridge, M);
+  // 지금 냉장고(와 고른 재료)로 재료를 모두 갖춘 요리만 후보로 삼는다
+  U.want = U.want.filter(id => id in M.itemIndex && !S.fridge.has(id));
+  const av = availability(U.want.length ? new Set([...S.fridge, ...U.want]) : S.fridge, M);
   const hid = new Set(S.hidden), cand = [];
-  for (let j = 0; j < M.n; j++) if (!F.seen.has(j) && !hid.has(j) && av.missing[j] <= 1 && av.usesFridge[j]) cand.push(j);
+  for (let j = 0; j < M.n; j++) if (!F.seen.has(j) && !hid.has(j) && av.missing[j] === 0 && av.usesFridge[j]) cand.push(j);
   const ranks = rankCandidates(cand, scores);
+  const vm = U.view || pick.leaf;
+  const keys = keyItems(av, (j) => F.seen.has(j) || hid.has(j), scores[vm], ranks[vm], M, SHOW, 6);
   const people = similarPeople(F.liked, x, M, 6);
-  return { now, F, pick, method: pick.leaf, top, x, scores, av, cand, ranks, people };
+  return { now, F, pick, method: pick.leaf, top, x, scores, av, cand, ranks, keys, people };
 }
 function render() {
   const before = C ? C.method : null;
@@ -128,11 +132,11 @@ function renderMethod(before) {
   const cell = (r, c) => {
     const leaf = chooseMethod(META.tree_gap, { n: COLS[c].n, gap: VISITS[r].d }).leaf;
     const me = c === mc && (c === 0 || r === mr);
-    return `<div class="g-cell ${leaf}${me ? ' me' : ''}" style="grid-row:${r + 2};grid-column:${c + 2}">${SHORT[leaf]}${me ? '<b class="dot-me">나</b>' : ''}</div>`;
+    return `<div class="g-cell ${leaf}${me ? ' me' : ''}" data-ev="${r},${c}" role="button" tabindex="0" aria-label="${VISITS[r].ko} ${COLS[c].ko}: ${METHOD_KO[leaf]}" style="grid-row:${r + 2};grid-column:${c + 2}">${SHORT[leaf]}${me ? '<b class="dot-me">나</b>' : ''}</div>`;
   };
-  let grid = '<div class="g-corner"></div>' + COLS.map((c, i) => `<div class="g-col" style="grid-column:${i + 2}">${c.ko}</div>`).join('');
+  let grid = '<button class="g-ev" data-ev="all" aria-label="이 표의 근거가 된 실험 결과">실험 결과</button>' + COLS.map((c, i) => `<div class="g-col" style="grid-column:${i + 2}">${c.ko}</div>`).join('');
   grid += VISITS.map((v, r) => `<button class="g-row${live && r === mr ? ' on' : ''}" data-visit="${v.d}" style="grid-row:${r + 2}" ${live ? '' : 'disabled'}>${v.ko}</button>`).join('');
-  grid += `<div class="g-cell pop span${mc === 0 ? ' me' : ''}" style="grid-row:2 / 5;grid-column:2">인기${mc === 0 ? '<b class="dot-me">나</b>' : ''}</div>`;
+  grid += `<div class="g-cell pop span${mc === 0 ? ' me' : ''}" data-ev="0,0" role="button" tabindex="0" aria-label="기록 0건: 인기 기반" style="grid-row:2 / 5;grid-column:2">인기${mc === 0 ? '<b class="dot-me">나</b>' : ''}</div>`;
   for (let r = 0; r < 3; r++) for (let c = 1; c < 5; c++) grid += cell(r, c);
   const view = U.view && U.view !== m ? `<button class="back" data-view="">지금 기준으로 보기</button>` : '';
   $('#method').className = 'method m-' + m;
@@ -174,7 +178,11 @@ function ingChips(j) {
     const g = M.ingIdx[p], L = M.ingItems[g];
     let k, cls = '';
     if (av.ingOk[g]) {
-      if (av.ingStapleOnly[g]) { k = L.find(x => M.staple[x]); cls = 'st'; } else k = L.find(x => !M.staple[x] && av.have[x]);
+      if (av.ingStapleOnly[g]) { k = L.find(x => M.staple[x]); cls = 'st'; }
+      else {
+        k = L.find(x => !M.staple[x] && S.fridge.has(M.items[x].id));
+        if (k === undefined) { k = L.find(x => !M.staple[x] && av.have[x]); cls = 'buy'; }   // 고른 재료로 채움
+      }
     } else { k = L.find(x => !M.staple[x]); if (k === undefined) k = L[0]; cls = 'miss'; }
     if (k === undefined) continue;
     const lab = itemShort(M.items[k]) + (cls === 'miss' ? ' 없음' : '');
@@ -182,19 +190,31 @@ function ingChips(j) {
     seen.add(lab);
     out.push({ cls, lab });
   }
-  out.sort((a, b) => (b.cls === 'miss') - (a.cls === 'miss') || (a.cls === 'st') - (b.cls === 'st'));
+  out.sort((a, b) => (b.cls === 'miss') - (a.cls === 'miss') || (b.cls === 'buy') - (a.cls === 'buy') || (a.cls === 'st') - (b.cls === 'st'));
   return out.map(o => `<span class="ing ${o.cls}">${esc(o.lab)}</span>`).join('');
 }
 const viewMethod = () => U.view || C.method;
 const shown = () => C.ranks[viewMethod()].slice(0, SHOW);
+function renderWant() {
+  const chosen = U.want.map(id => M.items[M.itemIndex[id]]);
+  const keys = C.keys.filter(e => !U.want.includes(M.items[e.it].id)).slice(0, Math.max(0, 6 - chosen.length));
+  if (!chosen.length && !keys.length) { $('#want').innerHTML = ''; return; }
+  const on = chosen.map(it => `<button class="wchip on" data-unwant="${it.id}" aria-pressed="true" title="${esc(it.ko)} 빼기">${itemIcon(it)}<span>${esc(itemShort(it))}</span><i aria-hidden="true">×</i></button>`).join('');
+  const off = keys.map(e => { const it = M.items[e.it]; return `<button class="wchip" data-want="${it.id}" aria-pressed="false" title="${esc(it.ko)}: ${e.n}가지를 더 만들 수 있어요">${itemIcon(it)}<span>${esc(itemShort(it))}</span><b>+${e.n}</b></button>`; }).join('');
+  $('#want').innerHTML = `<span class="w-lab">이 재료가 있으면</span>${on}${off}`;
+}
 function renderRecs() {
+  renderWant();
+  $('#recs-title').textContent = U.want.length
+    ? U.want.map(id => itemShort(M.items[M.itemIndex[id]])).join(', ') + '까지 있으면 만들 수 있는 요리'
+    : '지금 만들 수 있는 요리';
   const list = shown();
   if (U.sel === null || !list.includes(U.sel)) U.sel = list.length ? list[0] : null;
   $('#hidden-menu').innerHTML = S.hidden.length
     ? `<button class="btn ghost small" id="hidden-btn" aria-expanded="false">숨긴 요리 ${S.hidden.length}</button><div class="pop-menu right" id="hidden-list" hidden>${S.hidden.map(j => `<div class="hid-row"><span>${esc(nm(j))}</span><button class="btn small" data-unhide="${j}">다시 보기</button></div>`).join('')}</div>`
     : '';
   if (!list.length) {
-    $('#recs').innerHTML = '<li class="empty">이 냉장고로 만들 수 있는 요리가 없어요. 왼쪽에서 재료를 더 넣어 보세요.</li>';
+    $('#recs').innerHTML = '<li class="empty">냉장고 재료만으로 만들 수 있는 요리가 없어요. 위에서 재료를 고르거나 왼쪽에서 재료를 더 넣어 보세요.</li>';
     return;
   }
   const m = viewMethod();
@@ -324,6 +344,103 @@ function emptyWhy(m, text) {
   return `<div class="why-empty"><span class="dot ${m}"></span><p>${esc(text)}</p></div>`;
 }
 
+// ---------------------------------------------------------------- 표의 근거: 실험 결과
+const fmtN = (v) => Number(v).toLocaleString('ko-KR');
+// 평가 수 구간 x 다시 평가한 시점마다, 세 기법의 차이가 95% 신뢰구간에서 뚜렷하면 가장 높은 기법
+function groupWinner(g) {
+  if (g.cb_pop[1] > 0) return 'cb';
+  if (g.als_pop[1] > 0) return 'als';
+  if (g.cb_pop[2] < 0 && g.als_pop[2] < 0) return 'pop';
+  return null;
+}
+// 트리의 갈래 하나를 "같은 날 · 9~15건" 같은 말로
+function ruleText(bounds) {
+  const parts = [];
+  const g = bounds.gap_days;
+  if (g) {
+    const a = g[0] === -Infinity ? 0 : Math.ceil(g[0]), b = g[1] === Infinity ? null : Math.floor(g[1]);
+    if (b === 0) parts.push('같은 날');
+    else if (b === null) parts.push(a <= 1 ? '하루 이상 뒤' : `${fmtN(a)}일 이상 뒤`);
+    else parts.push(a === 0 ? `${fmtN(b)}일 이내` : `${fmtN(a)}~${fmtN(b)}일 뒤`);
+  }
+  const n = bounds.n_train;
+  if (n) {
+    const lo = n[0] === -Infinity ? null : Math.ceil(n[0]), hi = n[1] === Infinity ? null : Math.floor(n[1]);
+    parts.push(lo === null ? `${hi}건 이하` : hi === null ? `${lo}건 이상` : `${lo}~${hi}건`);
+  }
+  return parts.join(' · ');
+}
+function treeRules(node, bounds = {}) {
+  if (node.leaf) return [{ text: ruleText(bounds), leaf: node.leaf }];
+  const b = bounds[node.f] || [-Infinity, Infinity];
+  const L = { ...bounds, [node.f]: [b[0], Math.min(b[1], node.t)] }, R = { ...bounds, [node.f]: [Math.max(b[0], node.t), b[1]] };
+  return [...treeRules(node.l, L), ...treeRules(node.r, R)];
+}
+function evidenceHtml(key) {
+  const X = META.gap_cross, mx = Math.max(...X.flatMap(g => METHODS.map(m => g[m])));
+  let hb = null, hg = null;
+  if (key !== 'all') {
+    const [r, c] = key.split(',').map(Number);
+    if (c > 0) { const n = COLS[c].n; hb = n <= 2 ? '1~2건' : n <= 9 ? '3~9건' : '10건 이상'; hg = r === 0 ? '같은 날' : '하루 이상 뒤'; }
+  }
+  const BK = [...new Set(X.map(g => g.b))], GP = [...new Set(X.map(g => g.gap))];
+  const ROWLAB = { '같은 날': ['같은 날 다시 평가', '표의 오늘 이어서'], '하루 이상 뒤': ['하루 이상 지나 다시 평가', '표의 일주일 뒤, 4년 뒤'] };
+  const cell = (g) => {
+    const w = groupWinner(g), on = g.b === hb && g.gap === hg;
+    const bars = METHODS.map(m => `<div class="eb ${m}${m === w ? ' win' : ''}"><span class="el">${SHORT[m]}</span><span class="et"><i style="width:${(100 * g[m] / mx).toFixed(1)}%"></i></span><span class="ev-v">${g[m].toFixed(3)}</span></div>`).join('');
+    return `<div class="eg${on ? ' on' : ''}${w ? ' w-' + w : ''}"><div class="eg-h"><b>${w ? METHOD_KO[w] : '뚜렷한 차이 없음'}</b><span><span class="eg-b">평가 ${g.b} · </span>${fmtN(g.users)}명</span></div>${bars}</div>`;
+  };
+  let grid = `<div class="ex-grid" style="grid-template-columns:auto repeat(${BK.length}, 1fr)"><div></div>` + BK.map(b => `<div class="ex-col">평가 ${b}</div>`).join('');
+  for (const gp of GP) {
+    const lab = ROWLAB[gp] || [gp, ''];
+    grid += `<div class="ex-row"><b>${lab[0]}</b><small>${lab[1]}</small></div>` + BK.map(b => cell(X.find(g => g.b === b && g.gap === gp))).join('');
+  }
+  grid += '</div>';
+  // 선택 기준의 효과: 모두에게 인기 기반을 쓸 때 대비 NDCG@10 변화(%)와 95% 신뢰구간
+  const single = META.gap_eval.single[0];
+  const CVROWS = [['tree_n_gap_w', '평가 수 + 쉰 기간', true], ['tree_all_gap_w', '평가 기록 11가지 + 쉰 기간'], ['tree_gap_w', '쉰 기간만'],
+                  ['tree_all_w', '평가 기록 11가지'], ['tree_n_train_w', '평가 수만']];
+  const cv = CVROWS.map(([k, lab, me]) => {
+    const c = META.gap_cv[k] || META.tree_cv.rows.find(r => r.k === k);
+    return c ? { lab, me, d: c.diff.map(v => 100 * v / single) } : null;
+  }).filter(Boolean);
+  const lo = Math.min(0, ...cv.map(c => c.d[1])) - 1, hi = Math.max(0, ...cv.map(c => c.d[2])) + 1;
+  const xp = (v) => (100 * (v - lo) / (hi - lo)).toFixed(2);
+  const cvRows = cv.map(c => {
+    const a = Math.min(0, c.d[0]), b = Math.max(0, c.d[0]);
+    return `<div class="cv-row${c.me ? ' me' : ''}"><span class="cv-l">${c.lab}${c.me ? ' <em>이 표</em>' : ''}</span>
+      <span class="cv-t"><i class="z" style="left:${xp(0)}%"></i><i class="bar ${c.d[0] >= 0 ? 'up' : 'down'}" style="left:${xp(a)}%;width:${(xp(b) - xp(a)).toFixed(2)}%"></i><i class="ci" style="left:${xp(c.d[1])}%;width:${(xp(c.d[2]) - xp(c.d[1])).toFixed(2)}%"></i></span>
+      <span class="cv-v">${c.d[0] >= 0 ? '+' : ''}${c.d[0].toFixed(1)}%</span></div>`;
+  }).join('');
+  const meRel = cv.find(c => c.me);
+  const rules = treeRules(META.tree_gap).map(r => `<span class="rule ${r.leaf}">${r.text} <b>${SHORT[r.leaf]}</b></span>`).join('');
+  const first = BK[0], w1 = groupWinner(X.find(g => g.b === first && g.gap === GP[0])), w2 = groupWinner(X.find(g => g.b === first && g.gap === GP[1]));
+  const title = w1 && w2 && w1 !== w2
+    ? `평가가 ${first}이면, 같은 날 다시 올 때는 ${METHOD_KO[w1]}이, 하루 이상 지나서는 ${METHOD_KO[w2]}이 가장 정확했어요`
+    : '평가 수와 다시 온 시점에 따라 세 기법의 정확도가 달랐어요';
+  return `<h2 id="ev-title">${title}</h2>
+    <p class="ev-sub">평가 사용자 ${fmtN(META.gap_eval.n_users)}명이 실제로 다음에 좋아한 요리를 추천 10개 안에 얼마나 앞에 놓았는지 (NDCG@10)</p>
+    ${grid}
+    <h3 class="ev-h">${meRel ? `이 표대로 고르면 모두에게 인기 기반을 쓸 때보다 ${meRel.d[0].toFixed(1)}% 더 정확했어요` : '기준을 바꿨을 때의 정확도'}</h3>
+    <div class="cv">${cvRows}</div>
+    <p class="ev-note">${META.gap_eval.folds}겹 교차검증 ${META.gap_eval.reps}회, 가는 선은 95% 신뢰구간. 쉰 기간 없이 평가 기록만 쓰면 오르지 않았어요.</p>
+    <h3 class="ev-h">표의 칸을 나눈 규칙 (결정 트리)</h3>
+    <div class="rules">${rules}</div>`;
+}
+function openEvidence(key) {
+  $('#ev-body').innerHTML = evidenceHtml(key);
+  $('#ev').hidden = false;
+  document.body.classList.add('ev-open');
+  const on = $('#ev .eg.on');
+  if (on) on.scrollIntoView({ block: 'nearest' });
+  $('#ev .ev-x').focus();
+}
+function closeEvidence() {
+  if ($('#ev').hidden) return;
+  $('#ev').hidden = true;
+  document.body.classList.remove('ev-open');
+}
+
 // ---------------------------------------------------------------- 예시 사용자 메뉴
 function renderPreset() {
   const cur = PRESETS.find(p => p.key === S.preset);
@@ -357,9 +474,16 @@ function hide(j) {
 }
 function bind() {
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-person], li.rec');
+    if (!$('#ev').hidden) {                                   // 실험 결과 창: 바깥이나 닫기를 누르면 닫는다
+      if (!e.target.closest('.ev-box') || e.target.closest('[data-evclose]')) closeEvidence();
+      return;
+    }
+    const t = e.target.closest('button, [data-person], [data-ev], li.rec');
     if (!t) { closeMenus(); return; }
     const d = t.dataset;
+    if (d.ev) { openEvidence(d.ev); return; }
+    if (d.want) { U.want.push(d.want); U.sel = null; render(); return; }
+    if (d.unwant) { U.want = U.want.filter(id => id !== d.unwant); U.sel = null; render(); return; }
     if (d.add) { S.fridge.add(d.add); S.preset = null; render(); return; }
     if (d.del) { S.fridge.delete(d.del); S.preset = null; render(); return; }
     if (d.c) { U.cat = d.c; renderFridge(); return; }
@@ -385,7 +509,9 @@ function bind() {
     if (t.matches('li.rec') && !e.target.closest('a')) { U.sel = +d.j; renderRecs(); renderWhy(); }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeMenus(); if (U.adding) { U.adding = false; renderHist(); } }
+    if (e.key === 'Escape') { closeEvidence(); closeMenus(); if (U.adding) { U.adding = false; renderHist(); } }
+    const ev = e.target.closest && e.target.closest('[data-ev]');
+    if (ev && ev.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openEvidence(ev.dataset.ev); }
     const g = e.target.closest && e.target.closest('[data-person]');
     if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); U.person = +g.dataset.person; renderWhy(); }
   });
