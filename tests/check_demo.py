@@ -290,14 +290,16 @@ def main():
         ok = expect(st["method"], "als") and pg.locator(".person .p-head b").inner_text() == top
         print(("  통과" if ok else "  실패"), "가장 가까운 사람:", top)
         fails += not ok
-        # 4-1. 사람 지도: 내 점 근처에 마우스를 올리면 렌즈가 켜지고 그 자리 사람 이름이 뜬다
+        # 4-1. 사람 지도: 가장 가까운 사람의 점에 마우스를 올리면 렌즈가 켜지고 그 사람 이름이 뜬다
         box = pg.locator("#pmap").bounding_box()
-        me = pg.evaluate("() => window.__demo.C.pmap.me")
-        pg.mouse.move(box["x"] + 16 + (box["width"] - 32) * me[0] + 24, box["y"] + 16 + (box["height"] - 32) * me[1] + 6)
-        pg.wait_for_timeout(500)
+        i0 = st["people"][0]
+        px, py = people["xy"][2 * i0] / 9999, people["xy"][2 * i0 + 1] / 9999
+        pg.mouse.move(box["x"] + 16 + (box["width"] - 32) * px, box["y"] + 16 + (box["height"] - 32) * py)
+        pg.wait_for_timeout(600)
         tip = pg.locator(".pmap-tip")
-        ok = box["width"] > 200 and box["height"] > 200 and tip.is_visible() and len(tip.inner_text().strip()) > 0
-        print(("  통과" if ok else "  실패"), "사람 지도와 마우스 렌즈:", tip.inner_text().strip() if tip.is_visible() else "-")
+        txt = tip.inner_text().strip() if tip.is_visible() else ""
+        ok = box["width"] > 200 and box["height"] > 200 and txt.startswith(people["p"][i0][0])
+        print(("  통과" if ok else "  실패"), "사람 지도와 마우스 렌즈:", txt or "-")
         fails += not ok
         pg.mouse.move(2, 998)
 
