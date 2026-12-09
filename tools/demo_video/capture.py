@@ -1,7 +1,7 @@
-"""웹 데모 화면을 실제로 조작하면서 Chrome 화면 전송(screencast) 프레임을 받아 장면별 영상으로 만든다.
+"""새 웹 데모를 발표 시연 순서대로 조작하면서 Chrome 화면 전송(screencast) 프레임을 받아 장면별로 저장한다.
 사용: python3 capture.py URL OUTDIR [장면이름 ...]
 """
-import base64, json, os, shutil, subprocess, sys, time
+import base64, json, os, shutil, sys, time
 from playwright.sync_api import sync_playwright
 
 URL, OUT = sys.argv[1], sys.argv[2]
@@ -23,8 +23,11 @@ OVERLAY_JS = r"""
     .cap-ring { position: fixed; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%%; border: 4px solid #e0413a;
       pointer-events: none; animation: capring .55s ease-out forwards; z-index: 2147483647; }
     @keyframes capring { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
-    .col-fridge, .col-side { max-height: calc(100vh - 2rem - %(BAR)dpx) !important; }
+    .col-fridge, .col-why, .fridge { max-height: calc(100vh - 1.6rem - %(BAR)dpx) !important; }
+    .layout { padding-bottom: %(BAR)dpx; }
     .toast { bottom: %(TB)dpx !important; }
+    .ev { padding-bottom: calc(1.2rem + %(BAR)dpx) !important; }
+    .ev-box { max-height: calc(100vh - 2.4rem - %(BAR)dpx) !important; }
     html { scrollbar-width: none; }
   `;
   document.head.appendChild(st);
@@ -59,7 +62,6 @@ def run():
         pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(800)
         pg.evaluate(OVERLAY_JS)
         cdp = ctx.new_cdp_session(pg)
-        PRESETS = pg.evaluate('fetch("data/presets.json").then(r => r.json())')
         state = {'frames': [], 'on': False, 'dir': None}
 
         def on_frame(params):
@@ -85,33 +87,19 @@ def run():
                 t = i / n; e = t * t * (3 - 2 * t)
                 pg.mouse.move(x0 + (x - x0) * e, y0 + (y - y0) * e); wait(int(1000 * dur / n))
             CUR[:] = [x, y]
-        def box(sel, nth=0):
-            bb = pg.locator(sel).nth(nth).bounding_box()
-            return bb
         def to(sel, nth=0, dx=0.5, dy=0.5, dur=0.75):
-            bb = box(sel, nth); move(bb['x'] + bb['width'] * dx, bb['y'] + bb['height'] * dy, dur)
+            bb = pg.locator(sel).nth(nth).bounding_box(); move(bb['x'] + bb['width'] * dx, bb['y'] + bb['height'] * dy, dur)
         def click(sel, nth=0, dur=0.75):
             to(sel, nth, dur=dur); wait(180); pg.mouse.click(*CUR); wait(250)
-        def ripple():
-            pg.evaluate('([x, y]) => window.__ripple(x, y)', CUR)
-        def scroll_page(y, ms=900):
-            pg.evaluate('y => window.scrollTo({ top: y, behavior: "smooth" })', y); wait(ms)
-        def scroll_rail(sel, y, ms=900):
-            pg.evaluate('([s, y]) => document.querySelector(s).scrollTo({ top: y, behavior: "smooth" })', [sel, y]); wait(ms)
-        def rail_to(sel, target, offset=12, ms=1000):
+        def rail(sel, target, offset=12, ms=1000):
             y = pg.evaluate('([s, t, o]) => { const r = document.querySelector(s); return r.scrollTop + document.querySelector(t).getBoundingClientRect().top - r.getBoundingClientRect().top - o; }', [sel, target, offset])
-            scroll_rail(sel, y, ms)
-        def setup(hist_idx=None, mode='auto', page_y=0):
-            pg.evaluate("""([h, mode]) => { const d = window.__demo;
-              document.querySelector('#dlg').open && document.querySelector('#dlg').close();
-              document.querySelector('#fridge-example').click();
-              d.S.hist = h ? h.map(x => ({ ...x })) : []; d.S.mode = mode; d.S.tree = 'w'; d.S.cat = 'all'; d.S.q = '';
-              const t = document.querySelector('#side-tabs [data-tab=nb]'); t && t.click();
-              d.render();
+            pg.evaluate('([s, y]) => document.querySelector(s).scrollTo({ top: y, behavior: "smooth" })', [sel, y]); wait(ms)
+        def setup(preset='day1'):
+            if preset is None:
+                pg.evaluate("document.querySelector('#toast').classList.remove('show')"); pg.evaluate('window.__cap("")'); wait(700); return
+            pg.evaluate("""k => { const d = window.__demo; d.applyPreset(d.PRESETS.find(p => p.key === k));
               document.querySelector('#toast').classList.remove('show');
-              document.querySelector('.col-side').scrollTop = 0; document.querySelector('.col-fridge').scrollTop = 0; }""",
-              [PRESETS[hist_idx]['h'] if hist_idx is not None else None, mode])
-            pg.evaluate('y => window.scrollTo(0, y)', page_y)
+              document.querySelector('.col-why').scrollTop = 0; document.querySelector('#have').scrollTop = 0; window.scrollTo(0, 0); }""", preset)
             pg.evaluate('window.__cap("")'); pg.mouse.move(*CUR); wait(900)
 
         def scene(name, fn, **kw):
@@ -128,75 +116,96 @@ def run():
             t1 = time.time()
             cdp.send('Page.stopScreencast'); wait(300)
             state['on'] = False
-            fr = state['frames']
-            json.dump({'t0': t0, 't1': t1, 'frames': fr}, open(os.path.join(d, 'frames.json'), 'w'))
-            print('%-8s %5.1f s  frames %d' % (name, t1 - t0, len(fr)), flush=True)
+            json.dump({'t0': t0, 't1': t1, 'frames': state['frames']}, open(os.path.join(d, 'frames.json'), 'w'))
+            print('%-8s %5.1f s  frames %d' % (name, t1 - t0, len(state['frames'])), flush=True)
 
         # ---------------------------------------------------------------- 장면
         def s_first():
-            cap('처음 온 사용자입니다. 냉장고에 예시 식재료 36종이 있고 평가 기록은 없습니다.', 900)
-            to('#tiles .tile', 0, dur=0.8); wait(300); to('#tiles .tile', 4, dur=0.6); wait(700)
-            cap('기록이 없으니 결정 트리는 활동 기간 0일, 프로필 항목 0개를 따라 내려가 인기 기반을 고릅니다.')
-            to('#route', 0, dx=0.35, dur=0.9); wait(1600); to('#tree', 0, dx=0.15, dy=0.55, dur=0.7); wait(1500)
-            cap('레시피마다 냉장고에 있는 재료와 부족한 재료, 세 기법에서의 순위를 함께 보여 줍니다.')
-            to('#recs li.rec .ings', 0, dx=0.45, dur=0.9); wait(1400); to('#recs li.rec .ranks', 0, dx=0.25, dur=0.5); wait(1800)
+            cap('기록이 없을 때는 4점 이상 준 사람이 많은 요리부터 보여 줍니다.', 600)
+            to('.m-pill', 0, dur=0.9); wait(1000); to('.g-cell.me', 0, dur=0.7); wait(1100)
+            to('.why-title', 0, dx=0.3, dur=0.9); wait(1400)
+            cap('목록에는 지금 냉장고 재료로 다 만들 수 있는 요리만 나옵니다.')
+            to('#have .tile', 3, dur=0.9); wait(800); to('.rec .ings', 0, dx=0.35, dur=0.9); wait(1800)
 
-        def s_preset():
-            cap('넉 달 동안 요리 9개를 평가한 예시 사용자를 불러옵니다.', 300)
-            to('#preset', 0, dx=0.3, dur=0.9); wait(250); ripple(); wait(150)
-            pg.select_option('#preset', '1'); wait(1900)
-            cap('활동 기간 115일, 범주 다양성 1.494를 따라 트리 오른쪽 끝까지 내려가 협업 필터링(ALS)이 배정됩니다.')
-            to('#route', 0, dx=0.4, dur=0.9); wait(1400); to('#tree', 0, dx=0.93, dy=0.9, dur=0.8); wait(1800)
-            cap('추천 목록도 ALS 점수 순서로 바뀝니다. 아래에는 평가 수 구간별 정확도 위에 내 위치가 찍힙니다.')
-            to('#recs li.rec .ranks', 0, dx=0.4, dur=0.8); wait(1200)
-            rail_to('.col-side', '#bucket', 120, 1100); to('#bucket g.me text', 0, dur=0.7); wait(2200)
-            cap('내 기록으로 ALS 사용자 요인을 브라우저에서 다시 풀고, 가장 비슷한 학습 사용자 5명을 찾습니다.')
-            rail_to('.col-side', '#side-tabs', 10, 1100); to('#map g.mep circle', 0, dur=0.7); wait(1300)
-            to('#neighbors li', 0, dx=0.3, dur=0.6); wait(1800)
-            scroll_rail('.col-side', 0, 900)
+        def s_hide():
+            cap('팬 코팅제는 요리가 아니니 안 먹어요를 누릅니다. 숨긴 요리는 어디에도 다시 나오지 않습니다.', 300)
+            click('.rec .nope', 3, dur=0.9); wait(1300)
+            to('#hidden-btn', 0, dur=0.8); wait(1500)
+
+        def s_want():
+            cap('재료 하나를 고르면, 그 재료까지 있을 때 만들 수 있는 요리로 순위가 바뀝니다.', 300)
+            to('.w-lab', 0, dur=0.9); wait(700)
+            click('.wchip', 0, dur=0.7); wait(900)
+            to('#recs-title', 0, dx=0.3, dur=0.8); wait(900)
+            to('.rec .ing.buy', 0, dur=0.8); wait(1700)
+            cap('다시 누르면 빠집니다.')
+            click('.wchip.on', 0, dur=0.8); wait(1200)
+
+        def s_more():
+            cap('재료가 1~2개 모자란 요리도 함께 보려면 이 버튼을 켭니다.', 300)
+            click('#more', 0, dur=0.9); wait(1400)
+            to('.rec .meta .short', 0, dur=0.8); wait(800)
+            to('.rec .ing.miss', 0, dur=0.8); wait(1000)
+            cap('모자란 재료는 빨간색으로 표시되고, 카드마다 4점 이상 준 사람 수가 나옵니다.')
+            to('.rec .meta .likes', 0, dur=0.8); wait(2000)
+            cap('다시 누르면 지금 만들 수 있는 요리만 남습니다.')
+            click('#more', 0, dur=0.8); wait(1400)
 
         def s_cook():
-            cap('추천 1위 레시피를 요리합니다.', 200)
-            click('#recs li.rec [data-cook]', 0, dur=0.9); pg.evaluate('window.__raise()'); wait(600)
-            cap('쓴 양만큼 냉장고에서 뺍니다. 원본에 재료의 양이 없어 식재료마다 1회 사용량을 정해 두었고, 고칠 수 있습니다.')
-            to('#dlg-use input[data-use]', 0, dur=0.7); wait(900); to('#dlg-use input[data-use]', 2, dur=0.5); wait(1500)
-            cap('별점과 리뷰를 남기면, 클러스터에서 학습한 로지스틱 회귀 리뷰 분류기가 긍정 확률을 계산합니다.')
-            click('#dlg-stars label.st', 3, dur=0.7); wait(400)
-            click('#dlg-review', 0, dur=0.6); pg.keyboard.type('Turned out great, my kids loved it.', delay=48); wait(400)
-            to('#dlg-tone', 0, dx=0.3, dur=0.5); wait(1600)
-            cap('저장하면 사용한 재료가 줄고, 기록이 10건이 되면서 추천과 트리 계산이 다시 됩니다.')
-            click('#dlg-ok', 0, dur=0.7); wait(900)
-            to('#tiles .tile', 0, dur=0.8); wait(1400); to('#recs li.rec .name', 0, dx=0.3, dur=0.8); wait(2200)
+            cap('Easy Stove Top Macaroni Cheese를 만들고 별 다섯 개를 줍니다.', 300)
+            click('.rec .cook', 0, dur=0.9); wait(500)
+            click('.rec .rate .star', 4, dur=0.6); wait(1400)
+            cap('표의 내 칸이 같은 날, 1~3건으로 옮겨 가고 콘텐츠 기반이 재료가 겹치는 요리를 올립니다.')
+            to('.g-cell.me', 0, dur=0.9); wait(1200); to('.flow-terms .term', 0, dur=0.9); wait(1400)
+            to('.rec .name', 0, dx=0.3, dur=0.9); wait(1500)
 
-        def s_edit():
-            cap('이틀 동안 디저트 6개를 평가한 예시 사용자입니다. 트리는 콘텐츠 기반을 고릅니다.', 200)
-            to('#route', 0, dx=0.4, dur=0.9); wait(1500); to('#recs li.rec .name', 0, dx=0.3, dur=0.8); wait(1200)
-            to('#recs li.rec .name', 1, dx=0.3, dur=0.4); wait(800)
-            cap('기록의 날짜 하나를 8월 30일로 고쳐 활동 기간을 늘려 봅니다.', 200)
-            y = pg.evaluate("window.scrollY + document.querySelector('#hist').getBoundingClientRect().top - 260")
-            scroll_page(y, 1300)
-            to('#hist li input[data-f=date]', 0, dx=0.3, dur=0.8); wait(300); ripple(); wait(200)
-            pg.fill('#hist li input[data-f=date] >> nth=0', '2026-08-30'); wait(900)
-            cap('활동 기간이 2일에서 46일로 늘어 트리의 경로가 바뀌고, 배정 기법이 인기 기반으로 바뀝니다.')
-            to('#route', 0, dx=0.4, dur=1.0); wait(1500); to('#method-badge .badge', 0, dur=0.6); wait(1700)
-            cap('가운데 추천 목록도 인기 기반 순서로 다시 계산됩니다.', 200)
-            scroll_page(0, 1200); to('#recs li.rec .ranks', 0, dx=0.2, dur=0.7); wait(2000)
+        def s_evidence():
+            cap('표를 누르면 이 표의 근거가 된 실험 결과가 나옵니다.', 300)
+            click('.g-cell.me', 0, dur=0.9); wait(1300)
+            to('#ev .eg.on', 0, dx=0.5, dy=0.62, dur=0.9); wait(600)
+            cap('평가 1~2건이고 같은 날 다시 평가한 사용자에게는 콘텐츠 기반이 세 배 넘게 정확했습니다.')
+            wait(2600)
+            to('#ev .cv-row.me', 0, dx=0.55, dur=0.9); wait(600)
+            cap('이 표대로 고르면 모두에게 인기 기반을 쓸 때보다 10.9% 더 정확했습니다.')
+            wait(2400)
+            click('#ev .ev-x', 0, dur=0.8); wait(800)
 
-        def s_compare():
-            cap('세 기법의 목록을 직접 바꿔 비교할 수 있습니다.', 200)
-            for m in ['pop', 'cb', 'als']:
-                click('#mode [data-m=%s]' % m, 0, dur=0.6); wait(1500)
-            click('#mode [data-m=auto]', 0, dur=0.5); wait(600)
-            cap('내 취향 분포 탭에서는 별점 분포, 좋아한 음식 범주, 내 콘텐츠 프로필의 상위 항목을 봅니다.')
-            rail_to('.col-side', '#side-tabs', 10, 1100)
-            click('#side-tabs [data-tab=dist]', 0, dur=0.7); wait(800)
-            to('#dist-cluster', 0, dx=0.4, dy=0.3, dur=0.7); wait(1400); to('#dist-terms', 0, dx=0.4, dy=0.4, dur=0.6); wait(1800)
+        def mepos():
+            me = pg.evaluate("() => window.__demo.C.pmap.me"); bb = pg.locator('#pmap').bounding_box()
+            return bb['x'] + 16 + (bb['width'] - 32) * me[0], bb['y'] + 16 + (bb['height'] - 32) * me[1]
 
-        scene('first', s_first)
-        scene('preset', s_preset)
-        scene('cook', s_cook, hist_idx=1)
-        scene('edit', s_edit, hist_idx=2)
-        scene('compare', s_compare, hist_idx=1)
+        def s_month():
+            cap('평가 6건, 7일 뒤의 기록을 불러옵니다.', 300)
+            click('#preset-btn', 0, dur=0.9); wait(500); click('[data-preset=month]', 0, dur=0.7); wait(1600)
+            cap('협업 필터링 화면에는 6,000명 지도에 내 위치(빨간 점)와 입맛이 비슷한 6명이 나타납니다.')
+            to('.g-cell.me', 0, dur=0.9); wait(900)
+            mx, my = mepos(); move(mx - 140, my - 70, 0.9); wait(400)
+            cap('지도에 마우스를 올리면 그 근처를 크게 벌려 보여 줍니다.')
+            move(mx + 25, my + 12, 1.8); wait(1300); move(mx + 70, my + 55, 1.1); wait(1000)
+            to('.nb', 0, dur=0.8); wait(1000)
+            cap('아래에는 고른 사람과 둘 다 좋아한 요리, 그 사람이 좋아한 요리와 처음 써 보는 재료(초록색)가 나옵니다.')
+            rail('.col-why', '.person', 20, 1000); to('.dish-chips span', 0, dx=0.4, dur=0.8); wait(1400)
+            to('.their .fresh span', 0, dur=0.7); wait(1700)
+            rail('.col-why', '.why-tabs', 0, 800)
+            cap('요리를 하나 더 평가하면 내 위치와 비슷한 사람이 다시 계산됩니다.', 300)
+            click('.rec .cook', 0, dur=0.9); wait(500); click('.rec .rate .star', 4, dur=0.6); wait(1200)
+            click('#why-tabs [data-view="als"]', 0, dur=0.8); wait(400)
+            mx, my = mepos(); move(mx + 40, my - 90, 0.9); wait(1900)
+
+        def s_visit():
+            cap('같은 기록이라도 다시 온 날을 바꾸면 기법이 바뀝니다. 1~1,129일 뒤면 협업 필터링,', 300)
+            click('[data-visit="7"]', 0, dur=0.9); wait(1700)
+            cap('1,130일 이상 지나면 인기 기반입니다. 숨긴 팬 코팅제는 여기에도 나오지 않습니다.')
+            click('[data-visit="1461"]', 0, dur=0.8); wait(1200); to('.rec .name', 1, dx=0.3, dur=0.8); wait(1600)
+
+        scene('first', s_first, preset='day1')
+        scene('hide', s_hide, preset=None)
+        scene('want', s_want, preset=None)
+        scene('more', s_more, preset=None)
+        scene('cook', s_cook, preset=None)
+        scene('evidence', s_evidence, preset=None)
+        scene('month', s_month, preset=None)
+        scene('visit', s_visit, preset=None)
         print('errors', errs)
         b.close()
 
