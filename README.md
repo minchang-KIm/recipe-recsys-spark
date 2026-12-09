@@ -76,8 +76,9 @@ Food.com 평가 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 필�
 | 결과 해석 | 35_explain.py | 정답의 인기 순위, 기법별 정답 순위, 프로필과의 유사도, 추천·적중의 겹침, 사용자 유형별 적중률 | explain.json, explain_pairs.csv.gz, explain_users.csv |
 | 쉰 기간 트리 | 36_tree_recency.py | 쉰 기간을 추가한 Decision Tree의 교차검증, 기존 트리와 대조 | tree_recency.json, tree_recency_oof_ndcg.csv |
 | 유사도 집계 | 47_gap_similarity.py | 쉰 기간별로 정답과 프로필의 유사도 집계 (pandas) | gap_similarity.json |
+| 별점·반복 기록 | 48_rating_repeat.py, 49_rating_plots.py | 별점 높낮이와 같은 요리 반복의 영향, 무작위로 10개를 고를 때의 기준선, 한식 레시피 수 (pandas) | rating_repeat.json, figures/fig_o_rating.png |
 | 성능 | 25_perf.py | 실행기 1~3개 실행 시간, 조인 대 pandas UDF | perf_*.json |
-| 시각화 | 40_plots.py, 45_explain_plots.py, 46_recency_plots.py | matplotlib, seaborn 그림 15종 | figures/ |
+| 시각화 | 40_plots.py, 45_explain_plots.py, 46_recency_plots.py, 49_rating_plots.py | matplotlib, seaborn 그림 16종 | figures/ |
 | 데모 내보내기 | 50_export_demo.py | 본실험과 같은 학습 구간·설정으로 모델을 다시 만들어 저장 | demo_export/ |
 | 데모 데이터 | demo/build_data.py | 한국 식재료 대응, 웹 데모 파일 생성 | docs/data/ |
 
@@ -136,6 +137,8 @@ DEMO_DOCS=/tmp/demo DEMO_SAMPLE=1 python tests/check_demo.py
    python3 ~/project/40_plots.py && python3 ~/project/45_explain_plots.py && python3 ~/project/46_recency_plots.py
    bash ~/project/run_spark.sh ~/project/50_export_demo.py
    ```
+
+   48·49는 결과 파일과 데모 데이터를 함께 읽는 후처리라 저장소 루트에서 실행한다: `RECSYS_HOME=. python3 pipeline/48_rating_repeat.py && RECSYS_HOME=. python3 pipeline/49_rating_plots.py`
    pandas UDF를 쓰는 단계는 파이썬 작업 프로세스가 JVM 밖 메모리를 쓰므로 `EMEM`, `EOVER`로 실행기 메모리를 나눴다.
 
 실험할 때는 Windows의 WSL 창에서 `cluster/runner/runner.sh`를 띄워 두고 PowerShell의 `go.ps1 -Step <단계>`로 단계를 하나씩 실행했다. 러너는 `cluster/runner/steps/<단계>.cmds`의 명령을 컨테이너 안에서 실행하면서 화면을 캡처하고 로그와 종료 코드를 남긴다. 실제로 실행한 명령은 이 단계 파일에, 출력은 `results/logs`에, 화면 캡처는 `results/evidence`에 있다. 실패한 첫 실행(07_validation_fail1: 실행기에 공통 모듈이 배포되지 않아 생긴 오류)과 고치기 전 실행(이름에 _run1, _run2가 붙은 파일)의 기록도 그대로 두었다. 35_explain.py는 구간별 신뢰구간 계산을 추가한 뒤와 화면 출력의 제목을 고친 뒤에 다시 실행했고(2차와 최종 실행의 결과 수치는 같다), 36_tree_recency.py는 그래프를 고친 뒤 한 번 더 실행했다. 러너를 그대로 쓰려면 작업 폴더에 `scripts/`(pipeline, cluster/setup, cluster/runner의 파일)와 `scripts/steps/`(단계 파일)를 만들어 둔다.

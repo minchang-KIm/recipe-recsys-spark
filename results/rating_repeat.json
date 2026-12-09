@@ -1,0 +1,304 @@
+{
+ "users": 52256,
+ "ratings": {
+  "n": 1132367,
+  "good_4_5": 0.886394605282563,
+  "low_1_3": 0.05987104887373087,
+  "zero": 0.05373434584370615,
+  "dup_user_recipe": 0
+ },
+ "tone": {
+  "3점": {
+   "n": 40852,
+   "pos_share": 0.25484676392832667
+  },
+  "0점": {
+   "n": 60847,
+   "pos_share": 0.6638125133531645
+  },
+  "4점": {
+   "n": 187333,
+   "pos_share": 0.8343004169046564
+  }
+ },
+ "hit_by_bucket": [
+  {
+   "bucket": "1",
+   "users": 18494,
+   "pop": 2.1033848815832163,
+   "cb": 0.6434519303557911,
+   "als": 1.2166107926895209
+  },
+  {
+   "bucket": "2",
+   "users": 7894,
+   "pop": 2.0648593868761083,
+   "cb": 0.6840638459589561,
+   "als": 1.444134785913352
+  },
+  {
+   "bucket": "3-4",
+   "users": 7303,
+   "pop": 2.2593454744625494,
+   "cb": 0.17800903738189786,
+   "als": 1.8485553881966315
+  },
+  {
+   "bucket": "5-9",
+   "users": 8046,
+   "pop": 2.087994034302759,
+   "cb": 0.2361421824509073,
+   "als": 1.8518518518518516
+  },
+  {
+   "bucket": "10-19",
+   "users": 4911,
+   "pop": 3.868865811443698,
+   "cb": 0.1425371614742415,
+   "als": 4.031765424557117
+  },
+  {
+   "bucket": "20-49",
+   "users": 3355,
+   "pop": 8.852459016393443,
+   "cb": 0.4172876304023845,
+   "als": 8.375558867362146
+  },
+  {
+   "bucket": "50+",
+   "users": 2253,
+   "pop": 18.10918774966711,
+   "cb": 1.8197958277851751,
+   "als": 16.999556147359076
+  }
+ ],
+ "hit_all": {
+  "pop": 3.4063074096754438,
+  "cb": 0.5109461114513166,
+  "als": 2.8417789344764235
+ },
+ "random_hit_per100": 0.015200391047184831,
+ "only_low": {
+  "users": 2762,
+  "pop": {
+   "ndcg": 0.007251667979279865,
+   "hit": 1.7016654598117305
+  },
+  "cb": {
+   "ndcg": 0.0,
+   "hit": 0.0
+  },
+  "als": {
+   "ndcg": 0.0,
+   "hit": 0.0
+  }
+ },
+ "one_rating": {
+  "good": {
+   "users": 16020,
+   "pop": 2.1785268414481895,
+   "cb": 0.7428214731585517,
+   "als": 1.4044943820224718
+  },
+  "low": {
+   "users": 2474,
+   "pop": 1.6168148746968474,
+   "cb": 0.0,
+   "als": 0.0
+  }
+ },
+ "mixed_vs_good": [
+  {
+   "n_train": 2,
+   "method": "pop",
+   "all_good": 6164,
+   "mixed": 1501,
+   "ndcg_all_good": 0.010148953931556617,
+   "ndcg_mixed": 0.009253441884928038,
+   "diff": -0.0008955120466285788,
+   "ci": [
+    -0.004760019979164082,
+    0.0034979481907548736
+   ]
+  },
+  {
+   "n_train": 2,
+   "method": "cb",
+   "all_good": 6164,
+   "mixed": 1501,
+   "ndcg_all_good": 0.00433813451268891,
+   "ndcg_mixed": 0.002547570852390852,
+   "diff": -0.0017905636602980578,
+   "ci": [
+    -0.004187068943339173,
+    0.0010328461001140718
+   ]
+  },
+  {
+   "n_train": 2,
+   "method": "als",
+   "all_good": 6164,
+   "mixed": 1501,
+   "ndcg_all_good": 0.00794856359904762,
+   "ndcg_mixed": 0.006014703825086448,
+   "diff": -0.0019338597739611716,
+   "ci": [
+    -0.005533182136337919,
+    0.0019338767364683296
+   ]
+  },
+  {
+   "n_train": 3,
+   "method": "pop",
+   "all_good": 3154,
+   "mixed": 1198,
+   "ndcg_all_good": 0.010359135468900382,
+   "ndcg_mixed": 0.00977993323483527,
+   "diff": -0.0005792022340651119,
+   "ci": [
+    -0.005205977015080788,
+    0.004795419992824677
+   ]
+  },
+  {
+   "n_train": 3,
+   "method": "cb",
+   "all_good": 3154,
+   "mixed": 1198,
+   "ndcg_all_good": 0.0007722517296450467,
+   "ndcg_mixed": 0.001720873382007388,
+   "diff": 0.0009486216523623412,
+   "ci": [
+    -0.0009653573664109205,
+    0.0034771950445292165
+   ]
+  },
+  {
+   "n_train": 3,
+   "method": "als",
+   "all_good": 3154,
+   "mixed": 1198,
+   "ndcg_all_good": 0.00865924803712905,
+   "ndcg_mixed": 0.006980960915789405,
+   "diff": -0.0016782871213396446,
+   "ci": [
+    -0.006043985833613906,
+    0.003177416398204056
+   ]
+  },
+  {
+   "n_train": 4,
+   "method": "pop",
+   "all_good": 1898,
+   "mixed": 1006,
+   "ndcg_all_good": 0.009839976878273867,
+   "ndcg_mixed": 0.010211844440916409,
+   "diff": 0.0003718675626425416,
+   "ci": [
+    -0.004886263449765636,
+    0.006210540804088826
+   ]
+  },
+  {
+   "n_train": 4,
+   "method": "cb",
+   "all_good": 1898,
+   "mixed": 1006,
+   "ndcg_all_good": 0.00121994988239501,
+   "ndcg_mixed": 0.0019880715705765406,
+   "diff": 0.0007681216881815305,
+   "ci": [
+    -0.002079944554582854,
+    0.004383603542077357
+   ]
+  },
+  {
+   "n_train": 4,
+   "method": "als",
+   "all_good": 1898,
+   "mixed": 1006,
+   "ndcg_all_good": 0.011337614316175693,
+   "ndcg_mixed": 0.012335945964717092,
+   "diff": 0.0009983316485413993,
+   "ci": [
+    -0.005459829084822458,
+    0.0082331655578596
+   ]
+  }
+ ],
+ "candidates": 42289,
+ "top10": [
+  {
+   "name": "best banana bread",
+   "pos": 1192
+  },
+  {
+   "name": "to die for crock pot roast",
+   "pos": 1177
+  },
+  {
+   "name": "creamy cajun chicken pasta",
+   "pos": 1101
+  },
+  {
+   "name": "crock pot chicken with black beans cream cheese",
+   "pos": 1060
+  },
+  {
+   "name": "jo mama s world famous spaghetti",
+   "pos": 955
+  },
+  {
+   "name": "best ever banana cake with cream cheese frosting",
+   "pos": 948
+  },
+  {
+   "name": "whatever floats your boat brownies",
+   "pos": 899
+  },
+  {
+   "name": "yes virginia there is a great meatloaf",
+   "pos": 891
+  },
+  {
+   "name": "kittencal s italian melt in your mouth meatballs",
+   "pos": 753
+  },
+  {
+   "name": "kittencal s moist cheddar garlic oven fried chicken breast",
+   "pos": 676
+  }
+ ],
+ "korean": {
+  "pattern": "korean|kimchi|kimchee|bulgogi|bulgoki|bibimbap|gochujang|japchae",
+  "recipes": 58,
+  "share": 0.0013715150511953464,
+  "top": [
+   {
+    "name": "korean roast chicken thighs",
+    "pos": 137,
+    "rank": 256
+   },
+   {
+    "name": "korean hamburgers",
+    "pos": 56,
+    "rank": 1119
+   },
+   {
+    "name": "hot kimchi pickle quick",
+    "pos": 52,
+    "rank": 1254
+   },
+   {
+    "name": "korean pork strips",
+    "pos": 47,
+    "rank": 1475
+   },
+   {
+    "name": "korean spiced kidney beans",
+    "pos": 34,
+    "rank": 2322
+   }
+  ]
+ }
+}
