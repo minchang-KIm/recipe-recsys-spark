@@ -100,7 +100,7 @@ h1, h2, h3, h4 { margin: 0; }
   padding: 1.1rem 1.3rem; background: var(--soft); transition: background-color .5s;
 }
 .method.m-pop { background: var(--pop-bg); } .method.m-cb { background: var(--cb-bg); } .method.m-als { background: var(--als-bg); }
-.m-main { flex: 1 1 15rem; min-width: 0; }
+.m-main { flex: 1 1 10rem; min-width: 0; }
 .m-grid { flex: 0 0 auto; }
 .m-pill { display: inline-block; font-size: 1.9rem; font-weight: 850; letter-spacing: -.02em; line-height: 1.15; }
 .m-pop .m-pill { color: var(--pop-ink); } .m-cb .m-pill { color: var(--cb-ink); } .m-als .m-pill { color: var(--als-ink); }

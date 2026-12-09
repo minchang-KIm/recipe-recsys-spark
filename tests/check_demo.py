@@ -3,11 +3,11 @@
 """웹 데모(docs/)가 브라우저에서 계산한 값을 numpy로 따로 계산한 값과 비교하고, 화면 동작을 확인한다.
 
 비교 항목 (발표용 예시 사용자 세 시점 + 임의 기록)
-  쉰 기간 트리가 고른 기법, ALS 폴드인 요인, 냉장고로 만들 수 있는 후보와 세 기법의 상위 8개,
+  다음 평가까지의 간격을 넣은 트리가 고른 기법, ALS 폴드인 요인, 냉장고로 만들 수 있는 후보와 세 기법의 상위 8개,
   비슷한 사람 6명(같이 좋아한 요리 + ALS 코사인), 콘텐츠 기반의 겹치는 재료
 화면 확인
   처음 화면이 인기 기반인지, 별점을 주면 콘텐츠 기반으로 바뀌는지, '안 먹어요'로 숨긴 요리가 목록에서 빠지고
-  되돌릴 수 있는지, 평가 6건 예시에서 협업 필터링과 가장 가까운 사람이 보이는지, '4년 뒤'를 누르면 인기 기반이 되는지,
+  되돌릴 수 있는지, 평가 6건 예시에서 협업 필터링과 가장 가까운 사람이 보이는지, '1,130일 이상 뒤'를 누르면 인기 기반이 되는지,
   콘솔 오류가 없는지
 
 준비: pip install playwright numpy && python -m playwright install chromium
@@ -325,17 +325,17 @@ def main():
         fails += not ok
         pg.mouse.move(2, 998)
 
-        # 5. 4년 뒤로 바꾸면 인기 기반
+        # 5. 1,130일 이상 뒤로 바꾸면 인기 기반
         print("5. 다시 온 날 바꾸기")
         pg.locator('[data-visit="1461"]').click()
         pg.wait_for_timeout(300)
-        fails += not check(pg, "4년 뒤")
+        fails += not check(pg, "1,130일 이상 뒤")
         ok = expect(pg.evaluate(JS)["method"], "pop")
         pg.locator('[data-visit="0"]').click()
         pg.wait_for_timeout(300)
         fails += not check(pg, "같은 날")
         ok &= expect(pg.evaluate(JS)["method"], "cb")
-        print(("  통과" if ok else "  실패"), "4년 뒤 -> 인기 기반, 같은 날(6건) -> 콘텐츠 기반")
+        print(("  통과" if ok else "  실패"), "1,130일 이상 뒤 -> 인기 기반, 같은 날(6건) -> 콘텐츠 기반")
         fails += not ok
 
         # 5-1. 마우스를 올려 둔 채로도 고른 '다시 온 날' 글자가 보인다 (배경과 글자색이 달라야 함)

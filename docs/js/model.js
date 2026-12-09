@@ -62,7 +62,7 @@ export function features(hist, nowISO, M) {
   return { n: hist.length, liked, seen, last, gap, prof };
 }
 
-// 쉰 기간을 추가한 선택 기준 (평가 수 + 쉰 기간, 가중 트리). 기록이 없으면 인기 기반만 쓸 수 있다.
+// 다음 평가까지의 간격(마지막 평가일부터 다음 평가일까지의 날 수)을 추가한 선택 기준 (평가 수 + 간격, 가중 트리). 기록이 없으면 인기 기반만 쓸 수 있다.
 export function chooseMethod(tree, f) {
   if (!f.n) return { leaf: 'pop', path: [] };
   const x = { n_train: f.n, gap_days: f.gap };

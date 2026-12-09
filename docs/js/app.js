@@ -1,15 +1,16 @@
 // 냉장고 레시피 추천 데모: 화면 상태와 그리기
 import { METHODS, METHOD_KO, prepare, features, chooseMethod, foldIn, profileTop, scoreAll, availability, keyItems,
-         rankCandidates, recipeItems, nearest, similarPeople, mapPlace, NEAR, likersOf, cbExplain, foodUrl } from './model.js?v=20261209c';
+         rankCandidates, recipeItems, nearest, similarPeople, mapPlace, NEAR, likersOf, cbExplain, foodUrl } from './model.js?v=20261209e';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'fridge-recsys-v2';
-const VER = '20261209c';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
+const VER = '20261209e';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
 const SHOW = 8;                                            // 목록에 보여 줄 요리 수
 const MORE = 2;                                            // '모자라도 보기'에서 허용하는 없는 재료 수
-const VISITS = [{ d: 0, ko: '같은 날' }, { d: 7, ko: '7일 뒤' }, { d: 1461, ko: '4년 뒤' }];
-const COLS = [{ n: 0, ko: '0건' }, { n: 2, ko: '1~3건' }, { n: 6, ko: '4~8건' }, { n: 12, ko: '9~15건' }, { n: 20, ko: '16건+' }];
+// 다시 온 날: 보고서의 규칙표와 같은 구간 (마지막 평가일부터 다음 평가일까지 0일, 1~1,129일, 1,130일 이상). d는 그 구간에서 고른 대표 날 수
+const VISITS = [{ d: 0, ko: '같은 날' }, { d: 7, ko: '1~1,129일 뒤' }, { d: 1461, ko: '1,130일 이상 뒤' }];
+const COLS = [{ n: 0, ko: '0건' }, { n: 2, ko: '1~3건' }, { n: 6, ko: '4~8건' }, { n: 12, ko: '9~15건' }, { n: 20, ko: '16건 이상' }];
 const SHORT = { pop: '인기', cb: '콘텐츠', als: '협업' };
 const GROUP_COL = ['#f3d3df', '#ecd9c8', '#f6e2bd', '#cde9e4', '#ddd9f6', '#d9ead0', '#dde3ea'];
 
@@ -489,7 +490,7 @@ function evidenceHtml(key) {
     if (c > 0) { const n = COLS[c].n; hb = n <= 2 ? '1~2건' : n <= 9 ? '3~9건' : '10건 이상'; hg = r === 0 ? '같은 날' : '하루 이상 뒤'; }
   }
   const BK = [...new Set(X.map(g => g.b))], GP = [...new Set(X.map(g => g.gap))];
-  const ROWLAB = { '같은 날': ['같은 날 다시 평가', '표의 같은 날'], '하루 이상 뒤': ['하루 이상 지나 다시 평가', '표의 7일 뒤, 4년 뒤'] };
+  const ROWLAB = { '같은 날': ['같은 날 다시 평가', '표의 같은 날'], '하루 이상 뒤': ['하루 이상 지나 다시 평가', '표의 1~1,129일 뒤, 1,130일 이상 뒤'] };
   const cell = (g) => {
     const w = groupWinner(g), on = g.b === hb && g.gap === hg;
     const bars = METHODS.map(m => `<div class="eb ${m}${m === w ? ' win' : ''}"><span class="el">${SHORT[m]}</span><span class="et"><i style="width:${(100 * g[m] / mx).toFixed(1)}%"></i></span><span class="ev-v">${g[m].toFixed(3)}</span></div>`).join('');
@@ -503,7 +504,7 @@ function evidenceHtml(key) {
   grid += '</div>';
   // 선택 기준의 효과: 모두에게 인기 기반을 쓸 때 대비 NDCG@10 변화(%)와 95% 신뢰구간
   const single = META.gap_eval.single[0];
-  const CVROWS = [['tree_n_gap_w', '평가 수 + 쉰 기간', true], ['tree_all_gap_w', '평가 기록 11가지 + 쉰 기간'], ['tree_gap_w', '쉰 기간만'],
+  const CVROWS = [['tree_n_gap_w', '평가 수 + 다음 평가까지의 간격', true], ['tree_all_gap_w', '평가 기록 11가지 + 간격'], ['tree_gap_w', '간격만'],
                   ['tree_all_w', '평가 기록 11가지'], ['tree_n_train_w', '평가 수만']];
   const cv = CVROWS.map(([k, lab, me]) => {
     const c = META.gap_cv[k] || META.tree_cv.rows.find(r => r.k === k);
@@ -528,7 +529,7 @@ function evidenceHtml(key) {
     ${grid}
     <h3 class="ev-h">${meRel ? `이 표대로 고르면 모두에게 인기 기반을 쓸 때보다 ${meRel.d[0].toFixed(1)}% 더 정확했어요` : '기준을 바꿨을 때의 정확도'}</h3>
     <div class="cv">${cvRows}</div>
-    <p class="ev-note">${META.gap_eval.folds}겹 교차검증 ${META.gap_eval.reps}회, 가는 선은 95% 신뢰구간. 쉰 기간 없이 평가 기록만 쓰면 오르지 않았어요.</p>
+    <p class="ev-note">${META.gap_eval.folds}겹 교차검증 ${META.gap_eval.reps}회, 가는 선은 95% 신뢰구간. 간격은 마지막 평가일부터 다음 평가일까지 걸린 날 수예요. 간격 없이 평가 기록만 쓰면 오르지 않았어요.</p>
     <h3 class="ev-h">표의 칸을 나눈 규칙 (결정 트리)</h3>
     <div class="rules">${rules}</div>`;
 }
