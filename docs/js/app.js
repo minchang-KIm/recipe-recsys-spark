@@ -1,12 +1,13 @@
 // 냉장고 레시피 추천 데모: 화면 상태와 그리기
 import { METHODS, METHOD_KO, prepare, features, chooseMethod, foldIn, profileTop, scoreAll, availability, keyItems,
-         rankCandidates, recipeItems, nearest, similarPeople, mapPlace, NEAR, likersOf, cbExplain, foodUrl } from './model.js?v=20261209b';
+         rankCandidates, recipeItems, nearest, similarPeople, mapPlace, NEAR, likersOf, cbExplain, foodUrl } from './model.js?v=20261209c';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'fridge-recsys-v2';
-const VER = '20261209b';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
+const VER = '20261209c';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
 const SHOW = 8;                                            // 목록에 보여 줄 요리 수
+const MORE = 2;                                            // '모자라도 보기'에서 허용하는 없는 재료 수
 const VISITS = [{ d: 0, ko: '같은 날' }, { d: 7, ko: '7일 뒤' }, { d: 1461, ko: '4년 뒤' }];
 const COLS = [{ n: 0, ko: '0건' }, { n: 2, ko: '1~3건' }, { n: 6, ko: '4~8건' }, { n: 12, ko: '9~15건' }, { n: 20, ko: '16건+' }];
 const SHORT = { pop: '인기', cb: '콘텐츠', als: '협업' };
@@ -19,7 +20,7 @@ const nm = (j) => M.R.name[j].replace(/([a-z]) s(?=\s|$)/g, "$1's").replace(/(^|
 
 let M, META, PRESETS;
 const S = { fridge: new Set(), hist: [], hidden: [], visit: 0, preset: null };
-const U = { histOpen: false, ftab: 'in', cat: 'all', q: '', view: null, sel: null, person: null, rate: null, hint: true, adding: false, want: [] };
+const U = { histOpen: false, ftab: 'in', cat: 'all', q: '', view: null, sel: null, person: null, rate: null, hint: true, adding: false, want: [], more: false };
 let C = null;
 
 // ---------------------------------------------------------------- 불러오기와 저장
@@ -68,11 +69,16 @@ function compute() {
   // 지금 냉장고(와 고른 재료)로 재료를 모두 갖춘 요리만 후보로 삼는다
   U.want = U.want.filter(id => id in M.itemIndex && !S.fridge.has(id));
   const av = availability(U.want.length ? new Set([...S.fridge, ...U.want]) : S.fridge, M);
-  const hid = new Set(S.hidden), cand = [];
-  for (let j = 0; j < M.n; j++) if (!F.seen.has(j) && !hid.has(j) && av.missing[j] === 0 && av.usesFridge[j]) cand.push(j);
-  const ranks = rankCandidates(cand, scores);
+  // '1~2개 모자라도 보기'를 켜면 없는 재료가 두 가지까지인 요리도 같은 점수로 함께 줄 세운다
+  const hid = new Set(S.hidden), cand = [], cand0 = [], lim = U.more ? MORE : 0;
+  for (let j = 0; j < M.n; j++) {
+    if (F.seen.has(j) || hid.has(j) || !av.usesFridge[j]) continue;
+    if (av.missing[j] === 0) cand0.push(j);
+    if (av.need[j] <= lim) cand.push(j);
+  }
+  const ranks = rankCandidates(cand, scores), ranks0 = U.more ? rankCandidates(cand0, scores) : ranks;
   const vm = U.view || pick.leaf;
-  const keys = keyItems(av, (j) => F.seen.has(j) || hid.has(j), scores[vm], ranks[vm], M, SHOW, 6);
+  const keys = keyItems(av, (j) => F.seen.has(j) || hid.has(j), scores[vm], ranks0[vm], M, SHOW, 6);
   const nb = nearest(x, M);
   const people = similarPeople(F.liked, x, M, 6, nb);
   const pmap = people ? { me: mapPlace(nb, M), near: nb.order.slice(0, NEAR) } : null;
@@ -203,21 +209,26 @@ function renderWant() {
 }
 function renderRecs() {
   renderWant();
-  $('#recs-title').textContent = U.want.length
-    ? U.want.map(id => itemShort(M.items[M.itemIndex[id]])).join(', ') + '까지 있으면 만들 수 있는 요리'
-    : '지금 만들 수 있는 요리';
+  const plus = U.want.map(id => itemShort(M.items[M.itemIndex[id]])).join(', ');
+  $('#recs-title').textContent = U.more
+    ? (U.want.length ? `${plus}까지 넣고, 재료가 1~2개 모자란 요리도` : '재료가 1~2개 모자란 요리도 함께')
+    : (U.want.length ? plus + '까지 있으면 만들 수 있는 요리' : '지금 만들 수 있는 요리');
+  $('#more').setAttribute('aria-pressed', U.more ? 'true' : 'false');
+  $('#more').classList.toggle('on', U.more);
   const list = shown();
   if (U.sel === null || !list.includes(U.sel)) U.sel = list.length ? list[0] : null;
   $('#hidden-menu').innerHTML = S.hidden.length
     ? `<button class="btn ghost small" id="hidden-btn" aria-expanded="false">숨긴 요리 ${S.hidden.length}</button><div class="pop-menu right" id="hidden-list" hidden>${S.hidden.map(j => `<div class="hid-row"><span>${esc(nm(j))}</span><button class="btn small" data-unhide="${j}">다시 보기</button></div>`).join('')}</div>`
     : '';
   if (!list.length) {
-    $('#recs').innerHTML = '<li class="empty">냉장고 재료만으로 만들 수 있는 요리가 없어요. 위에서 재료를 고르거나 왼쪽에서 재료를 더 넣어 보세요.</li>';
+    $('#recs').innerHTML = U.more
+      ? '<li class="empty">재료가 두 가지까지 모자란 요리도 없어요. 왼쪽에서 재료를 더 넣어 보세요.</li>'
+      : '<li class="empty">냉장고 재료만으로 만들 수 있는 요리가 없어요. 위에서 재료를 고르거나 왼쪽에서 재료를 더 넣어 보세요.</li>';
     return;
   }
   const m = viewMethod();
   $('#recs').innerHTML = list.map((j, i) => {
-    const R = M.R, miss = C.av.missing[j], cl = clusterOf(j);
+    const R = M.R, miss = C.av.need[j], cl = clusterOf(j);
     const act = U.rate === j
       ? `<div class="rate" role="group" aria-label="별점">${[1, 2, 3, 4, 5].map(v => `<button class="star" data-star="${v}" data-j="${j}" aria-label="${v}점">★</button>`).join('')}<button class="btn ghost small" data-cancel="1">취소</button></div>`
       : `<button class="btn cook ${m}${U.hint && i === 0 ? ' hint' : ''}" data-cook="${j}">만들었어요</button><button class="btn ghost nope" data-hide="${j}">안 먹어요</button>`;
@@ -225,7 +236,7 @@ function renderRecs() {
       <img class="ic" src="${recIcon(j)}" alt="">
       <div class="body">
         <a class="name" href="${foodUrl(R.name[j], R.id[j])}" target="_blank" rel="noopener">${esc(nm(j))}</a>
-        <div class="meta">${cl ? `<span>${esc(cl.ko)}</span>` : ''}${R.min[j] ? `<span>${R.min[j]}분</span>` : ''}${miss ? `<span class="short">${miss}개 부족</span>` : ''}</div>
+        <div class="meta">${miss ? `<span class="short">${miss}개 모자람</span>` : ''}${cl ? `<span>${esc(cl.ko)}</span>` : ''}${R.min[j] ? `<span>${R.min[j]}분</span>` : ''}<span class="likes">4점 이상 ${R.pos[j].toLocaleString()}명</span></div>
         <div class="ings">${ingChips(j)}</div>
       </div>
       <div class="act">${act}</div>
@@ -584,6 +595,7 @@ function bind() {
     if (d.ftab) { U.ftab = d.ftab; renderFridge(); return; }
     if (d.cook) { U.rate = +d.cook; U.sel = +d.cook; U.hint = false; renderRecs(); renderWhy(); return; }
     if (d.cancel) { U.rate = null; renderRecs(); return; }
+    if (d.more) { U.more = !U.more; U.sel = null; render(); return; }
     if (d.star) { rate(+d.j, +d.star); return; }
     if (d.hide) { hide(+d.hide); return; }
     if (d.undo) { S.hidden = S.hidden.filter(x => x !== +d.undo); render(); $('#toast').classList.remove('show'); return; }

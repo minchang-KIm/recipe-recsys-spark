@@ -125,8 +125,10 @@ export function availability(fridge, M) {
     for (const k of M.ingItems[g]) if (have[k]) { ok = 1; if (!M.staple[k]) nonStaple = 1; }
     ingOk[g] = ok; ingStapleOnly[g] = ok && !nonStaple ? 1 : 0;
   }
-  const missing = new Uint8Array(M.n), usesFridge = new Uint8Array(M.n), missG = new Int32Array(M.n).fill(-1);
-  const mgs = [];
+  const missing = new Uint8Array(M.n), need = new Uint8Array(M.n), usesFridge = new Uint8Array(M.n), missG = new Int32Array(M.n).fill(-1);
+  const mgs = [], buy = new Set();
+  // 없는 재료를 채우려면 살 식재료: 재료 문자열마다 대응 식재료 가운데 기본양념이 아닌 첫 번째 (화면의 '없음' 표시와 같음)
+  const rep = (g) => { const L = M.ingItems[g]; const k = L.find(x => !M.staple[x]); return k === undefined ? L[0] : k; };
   for (let j = 0; j < M.n; j++) {
     let uses = 0;
     mgs.length = 0;
@@ -135,9 +137,11 @@ export function availability(fridge, M) {
       if (!ingOk[g]) { if (!mgs.includes(g)) mgs.push(g); } else if (!ingStapleOnly[g]) uses = 1;
     }
     missing[j] = Math.min(mgs.length, 255); usesFridge[j] = uses;   // 없는 재료 가짓수
+    buy.clear(); for (const g of mgs) buy.add(rep(g));
+    need[j] = Math.min(buy.size, 255);                               // 더 사야 할 식재료 수
     if (mgs.length === 1) missG[j] = mgs[0];                         // 하나만 없는 요리의 그 재료
   }
-  return { have, ingOk, ingStapleOnly, missing, usesFridge, missG };
+  return { have, ingOk, ingStapleOnly, missing, need, usesFridge, missG };
 }
 
 // 하나만 없는 요리를 채워 줄 식재료: 지금 목록(위에서 show개)에 새로 들어올 요리가 많은 순, 같으면 더 만들 수 있는 요리가 많은 순

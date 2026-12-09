@@ -60,14 +60,18 @@ def avail(fridge):
     for L in ing["items"]:
         hv = [x for x in L if have[x]]
         ok.append(bool(hv)); st_only.append(bool(hv) and all(staple[x] for x in hv))
-    miss = np.zeros(n, int); uses = np.zeros(n, bool); miss_g = np.full(n, -1)
+    miss = np.zeros(n, int); need = np.zeros(n, int); uses = np.zeros(n, bool); miss_g = np.full(n, -1)
+    def rep(g):
+        L = ing["items"][g]
+        return next((x for x in L if not staple[x]), L[0])
     for j, L in enumerate(R["ing"]):
         gs = {g for g in L if not ok[g]}
         miss[j] = len(gs)
+        need[j] = len({rep(g) for g in gs})
         if len(gs) == 1:
             miss_g[j] = next(iter(gs))
         uses[j] = any(ok[g] and not st_only[g] for g in L)
-    return miss, uses, miss_g
+    return miss, uses, miss_g, need
 
 
 def key_items(s, ranked, miss_g, skip, show=8, k=6):
@@ -87,7 +91,7 @@ def key_items(s, ranked, miss_g, skip, show=8, k=6):
     return [it for it, _ in sorted(by.items(), key=lambda kv: (-kv[1][1], -kv[1][0], kv[0]))[:k]]
 
 
-def ref(hist, now, fridge, hidden=(), want=(), view=None):
+def ref(hist, now, fridge, hidden=(), want=(), view=None, more=False):
     liked = [h["r"] for h in hist if h["rating"] >= 4]
     gap = (date.fromisoformat(now) - max(date.fromisoformat(h["date"]) for h in hist)).days if hist else None
     method = walk(meta["tree_gap"], {"n_train": len(hist), "gap_days": gap}) if hist else "pop"
@@ -103,12 +107,14 @@ def ref(hist, now, fridge, hidden=(), want=(), view=None):
         A = YtY + alpha * Yl.T @ Yl + reg * len(liked) * np.eye(k)
         x = np.linalg.solve(A, (1 + alpha) * Yl.sum(axis=0))
     scores = {"pop": pos, "cb": s_cb, "als": Y @ x if x is not None else np.zeros(n)}
-    miss, uses, miss_g = avail(set(fridge) | set(want))
+    miss, uses, miss_g, need = avail(set(fridge) | set(want))
     seen = {h["r"] for h in hist}
-    cand = np.array([j for j in range(n) if j not in seen and j not in hidden and miss[j] == 0 and uses[j]], dtype=int)
+    # 기본: 재료를 모두 갖춘 요리. '1~2개 모자라도 보기'를 켜면 더 사야 할 식재료가 2개까지인 요리도 함께
+    cand0 = np.array([j for j in range(n) if j not in seen and j not in hidden and miss[j] == 0 and uses[j]], dtype=int)
+    cand = np.array([j for j in range(n) if j not in seen and j not in hidden and need[j] <= 2 and uses[j]], dtype=int) if more else cand0
     tops = {m: list(cand[np.lexsort((cand, -s[cand]))][:8]) for m, s in scores.items()}
     vm = view or method
-    ranked = list(cand[np.lexsort((cand, -scores[vm][cand]))])
+    ranked = list(cand0[np.lexsort((cand0, -scores[vm][cand0]))])
     keys = key_items(scores[vm], ranked, miss_g, seen | set(hidden))
     ppl = me = None
     if x is not None and liked:
@@ -146,12 +152,12 @@ JS = """() => { const d = window.__demo, c = d.C;
   return { now: c.now, method: c.method, x: c.x ? Array.from(c.x) : null, n: c.F.n,
            top: { pop: c.ranks.pop.slice(0, 8), cb: c.ranks.cb.slice(0, 8), als: c.ranks.als.slice(0, 8) },
            people: c.people ? c.people.map(p => p.i) : null, me: c.pmap ? c.pmap.me : null, fridge: [...d.S.fridge], hist: d.S.hist, hidden: d.S.hidden,
-           keys: c.keys.map(e => e.it), want: d.U.want, view: d.U.view }; }"""
+           keys: c.keys.map(e => e.it), want: d.U.want, view: d.U.view, more: d.U.more }; }"""
 
 
 def check(pg, label):
     st = pg.evaluate(JS)
-    r = ref(st["hist"], st["now"], st["fridge"], set(st["hidden"]), st["want"], st["view"])
+    r = ref(st["hist"], st["now"], st["fridge"], set(st["hidden"]), st["want"], st["view"], st["more"])
     ok = st["method"] == r["method"]
     if not ok:
         print("   기법 불일치", st["method"], r["method"])
@@ -219,6 +225,22 @@ def main():
         pg.wait_for_timeout(400)
         ok = pg.evaluate(JS)["want"] == [] and [x.get_attribute("data-j") for x in pg.locator(".rec").all()] == base
         print(("  통과" if ok else "  실패"), "고른 재료를 빼면 처음 목록으로 돌아감")
+        fails += not ok
+
+        # 1-2. '재료 1~2개 모자라도 보기': 켜면 더 사야 할 식재료가 2개까지인 요리도 같은 점수로 들어오고, 끄면 돌아온다
+        print("1-2. 재료 1~2개 모자라도 보기")
+        pg.locator("#more").click()
+        pg.wait_for_timeout(400)
+        ok = check(pg, "모자라도 보기")
+        badges = [int(t.split("개")[0]) for t in pg.locator(".rec .meta .short").all_inner_texts()]
+        ok &= pg.evaluate(JS)["more"] is True and len(badges) > 0 and max(badges) <= 2 and min(badges) >= 1
+        print(("  통과" if ok else "  실패"), "모자란 요리 포함:", len(badges), "개 (최대", max(badges) if badges else 0, "개 모자람)")
+        fails += not ok
+        pg.locator("#more").click()
+        pg.wait_for_timeout(400)
+        ok = pg.evaluate(JS)["more"] is False and [x.get_attribute("data-j") for x in pg.locator(".rec").all()] == base \
+            and pg.locator(".rec .meta .short").count() == 0
+        print(("  통과" if ok else "  실패"), "끄면 다 있는 요리만 남음")
         fails += not ok
 
         # 2. 두 번째 요리에 별점 5점

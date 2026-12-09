@@ -159,7 +159,6 @@ h1, h2, h3, h4 { margin: 0; }
 .rec .name { font-size: 1.12rem; font-weight: 750; text-decoration: none; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rec .name:hover { text-decoration: underline; }
 .rec .meta { display: flex; flex-wrap: wrap; gap: .25rem .7rem; font-size: .84rem; color: var(--muted); margin: .15rem 0 .35rem; }
-.rec .meta .short { color: #c0392b; font-weight: 700; }
 .ings { display: flex; flex-wrap: wrap; gap: .25rem; }
 .ing { font-size: .78rem; padding: .08rem .5rem; border-radius: 999px; background: #e9efee; color: var(--ink2); font-weight: 600; }
 .ing.st { background: transparent; color: var(--muted); border: 1px solid var(--line); }
@@ -379,3 +378,12 @@ body.ev-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.recs-tools { display: flex; align-items: center; gap: .45rem; flex: none; }
+.more-btn { border: 1.5px solid var(--line); background: #fff; color: var(--ink2); border-radius: 999px; padding: .38rem .85rem; font-weight: 700; font-size: .86rem; cursor: pointer; white-space: nowrap; }
+.more-btn::before { content: ''; display: inline-block; width: .72rem; height: .72rem; border-radius: 50%; border: 1.5px solid var(--muted); margin-right: .4rem; vertical-align: -.08rem; }
+.more-btn:hover { border-color: var(--ink2); color: var(--ink); }
+.more-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.more-btn.on::before { background: #fff; border-color: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.rec .meta .likes { color: var(--muted); }
+.rec .meta .short { color: #b3261e; background: #fde8e6; border-radius: 999px; padding: 0 .5rem; font-weight: 800; }
