@@ -8,7 +8,7 @@ Food.com 평가 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 필�
 
 ![웹 데모 화면](assets/demo.png)
 
-시연 영상(2분 21초): [assets/demo-video.mp4](assets/demo-video.mp4). 웹 데모를 Chrome에서 스크립트로 조작하며 녹화했다.
+시연 영상(2분 18초): [assets/demo-video.mp4](assets/demo-video.mp4). 웹 데모를 Chrome에서 스크립트로 조작하며 녹화했다.
 
 ## 웹 데모
 
