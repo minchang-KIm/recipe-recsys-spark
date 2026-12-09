@@ -15,7 +15,7 @@
   ingredients.json Food.com 재료 문자열과 대응 식재료
   cb.json          콘텐츠 기반 사전(단어, IDF, 화면 표시 이름)
   item_factors.bin ALS 레시피 요인 (float32, 레시피 순서 x rank)
-  presets.json     발표용 예시 사용자 '내 냉장고'의 세 시점 (처음 온 날, 하나 만든 직후, 한 달 쓰고 다시 온 날)
+  presets.json     발표용 예시 사용자 '내 냉장고'의 세 기록 (기록 0건, 평가 1건과 같은 날, 평가 6건과 7일 뒤)
   (비슷한 사람 데이터 people.json, people.bin은 build_people.py가 만든다)
 """
 import argparse, ast, json, math, os, re, sys
@@ -195,9 +195,9 @@ MONTH = [("easy stove top macaroni cheese", 5, -35), ("perfect pork tenderloin",
          ("mashed red potatoes with garlic and parmesan", 5, -22), ("grilled cheese diner style", 4, -16),
          ("kittencal s fluffiest scrambled eggs", 5, -11), ("easy fried rice", 5, -7)]
 presets = [
-    {"key": "day1", "name": "처음 온 날", "fridge": MY_FRIDGE, "h": []},
-    {"key": "cooked", "name": "하나 만들고 별점 준 직후", "fridge": MY_FRIDGE, "h": H([("easy stove top macaroni cheese", 5, 0)])},
-    {"key": "month", "name": "한 달 쓰고 일주일 만에 다시 온 날", "fridge": MY_FRIDGE, "h": H(MONTH)},
+    {"key": "day1", "name": "기록 0건", "fridge": MY_FRIDGE, "h": []},
+    {"key": "cooked", "name": "평가 1건, 같은 날", "fridge": MY_FRIDGE, "h": H([("easy stove top macaroni cheese", 5, 0)])},
+    {"key": "month", "name": "평가 6건, 7일 뒤", "fridge": MY_FRIDGE, "h": H(MONTH)},
     {"key": "empty", "name": "빈 냉장고에서 시작", "fridge": [], "h": []},
 ]
 

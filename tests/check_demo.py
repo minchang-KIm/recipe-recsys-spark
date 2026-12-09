@@ -7,7 +7,7 @@
   비슷한 사람 6명(같이 좋아한 요리 + ALS 코사인), 콘텐츠 기반의 겹치는 재료
 화면 확인
   처음 화면이 인기 기반인지, 별점을 주면 콘텐츠 기반으로 바뀌는지, '안 먹어요'로 숨긴 요리가 목록에서 빠지고
-  되돌릴 수 있는지, 한 달 예시에서 협업 필터링과 가장 가까운 사람이 보이는지, '4년 뒤'를 누르면 인기 기반이 되는지,
+  되돌릴 수 있는지, 평가 6건 예시에서 협업 필터링과 가장 가까운 사람이 보이는지, '4년 뒤'를 누르면 인기 기반이 되는지,
   콘솔 오류가 없는지
 
 준비: pip install playwright numpy && python -m playwright install chromium
@@ -33,6 +33,8 @@ k = meta["als"]["rank"]; alpha = meta["als"]["alpha"]; reg = meta["als"]["reg"]
 n = len(R["id"])
 Y = np.fromfile(os.path.join(D, "item_factors.bin"), dtype="<f4").reshape(n, k).astype(np.float64)
 PU = np.fromfile(os.path.join(D, "people.bin"), dtype="<f4").reshape(len(people["p"]), k).astype(np.float64)
+XY = np.array(people["xy"], dtype=np.float64).reshape(-1, 2)
+NEAR, PLACE_K = 300, 10                                    # docs/js/model.js와 같은 값
 YtY = np.array(meta["als"]["YtY"], dtype=np.float64)
 idf = np.array(cb["idf"], dtype=np.float64)
 pos = np.array(R["pos"], dtype=np.float64)
@@ -108,15 +110,23 @@ def ref(hist, now, fridge, hidden=(), want=(), view=None):
     vm = view or method
     ranked = list(cand[np.lexsort((cand, -scores[vm][cand]))])
     keys = key_items(scores[vm], ranked, miss_g, seen | set(hidden))
-    ppl = None
-    if x is not None:
+    ppl = me = None
+    if x is not None and liked:
+        # 비슷한 사람: ALS 요인 코사인 유사도 상위 NEAR명 가운데 (함께 좋아한 요리 가중합 + 코사인) 상위 6명
         cos = PU @ (x / np.linalg.norm(x))
-        sc = cos.copy()
+        order = np.argsort(-cos, kind="stable")
+        sh = np.zeros(len(cos))
         for j in liked:
             for i in likers.get(j, []):
-                sc[i] += math.log(1 + 3000 / max(1.0, pos[j]))
-        ppl = list(np.argsort(-sc, kind="stable")[:6])
-    return dict(method=method, x=x, scores=scores, tops=tops, people=ppl, cand=cand, keys=keys, miss=miss)
+                sh[i] += math.log(1 + 3000 / max(1.0, pos[j]))
+        near = order[:NEAR]
+        sc = sh[near] + cos[near]
+        ppl = [int(near[t]) for t in np.lexsort((near, -sc))[:6]]
+        # 지도에서 내 위치: 코사인 유사도 상위 PLACE_K명의 자리를 유사도로 가중 평균
+        k10 = order[:PLACE_K]
+        w = np.maximum(cos[k10], 0.01)
+        me = (XY[k10] * w[:, None]).sum(axis=0) / w.sum() / 9999
+    return dict(method=method, x=x, scores=scores, tops=tops, people=ppl, me=me, cand=cand, keys=keys, miss=miss)
 
 
 def same_top(js_top, s, cand, label, tol=2e-5):
@@ -135,7 +145,7 @@ def same_top(js_top, s, cand, label, tol=2e-5):
 JS = """() => { const d = window.__demo, c = d.C;
   return { now: c.now, method: c.method, x: c.x ? Array.from(c.x) : null, n: c.F.n,
            top: { pop: c.ranks.pop.slice(0, 8), cb: c.ranks.cb.slice(0, 8), als: c.ranks.als.slice(0, 8) },
-           people: c.people ? c.people.map(p => p.i) : null, fridge: [...d.S.fridge], hist: d.S.hist, hidden: d.S.hidden,
+           people: c.people ? c.people.map(p => p.i) : null, me: c.pmap ? c.pmap.me : null, fridge: [...d.S.fridge], hist: d.S.hist, hidden: d.S.hidden,
            keys: c.keys.map(e => e.it), want: d.U.want, view: d.U.view }; }"""
 
 
@@ -159,6 +169,9 @@ def check(pg, label):
         if not same:
             print("   비슷한 사람 불일치", st["people"], r["people"])
         ok &= same
+        dme = float(np.max(np.abs(np.array(st["me"]) - r["me"]))) if st["me"] else 1.0
+        if dme > 1e-6:
+            print("   지도 위치 불일치", st["me"], list(r["me"])); ok = False
     print(("  통과" if ok else "  실패"), label, "| 기법", st["method"], "| 기록", st["n"], "| 비교 시각", st["now"])
     return ok
 
@@ -180,9 +193,9 @@ def main():
         pg.goto(url)
         pg.wait_for_function('document.querySelector("#loading").classList.contains("hide")', timeout=120000)
 
-        # 1. 처음 화면: 발표용 예시 '처음 온 날'
+        # 1. 처음 화면: 발표용 예시 '기록 0건'
         print("1. 처음 화면")
-        fails += not check(pg, "처음 온 날")
+        fails += not check(pg, "기록 0건")
         ok = pg.locator("#method").get_attribute("class") == "method m-pop" and (not STRICT or pg.locator(".rec").count() == 8)
         print(("  통과" if ok else "  실패"), "처음 화면은 인기 기반, 추천", pg.locator(".rec").count(), "개")
         fails += not ok
@@ -218,7 +231,7 @@ def main():
         ok = st["n"] == 1 and expect(st["method"], "cb") and (not STRICT or "콘텐츠 기반" in pg.locator("#toast").inner_text())
         print(("  통과" if ok else "  실패"), "별점 저장:", name, "->", st["method"])
         fails += not ok
-        fails += not check(pg, "하나 만든 직후")
+        fails += not check(pg, "별점 준 뒤")
         # 1위 후보의 콘텐츠 기반 점수가 0보다 크면 겹치는 재료·태그가, 0이면 '겹치는 재료가 없어요'가 보여야 한다
         top_cb = pg.evaluate("() => { const c = window.__demo.C; return c.ranks.cb.length ? c.scores.cb[c.ranks.cb[0]] : 0; }")
         nt = pg.locator(".flow .term").count()
@@ -264,12 +277,12 @@ def main():
         print(("  통과" if ok else "  실패"), "숨기기와 되돌리기")
         fails += not ok
 
-        # 4. 한 달 예시: 협업 필터링과 비슷한 사람
-        print("4. 한 달 쓰고 다시 온 날")
+        # 4. 평가 6건 예시: 협업 필터링과 비슷한 사람
+        print("4. 평가 6건, 7일 뒤")
         pg.locator("#preset-btn").click()
         pg.locator('[data-preset="month"]').click()
         pg.wait_for_timeout(400)
-        fails += not check(pg, "한 달 예시")
+        fails += not check(pg, "평가 6건 7일 뒤")
         st = pg.evaluate(JS)
         top = people["p"][st["people"][0]][0] if st["people"] else None
         if st["method"] != "als":
@@ -277,8 +290,18 @@ def main():
         ok = expect(st["method"], "als") and pg.locator(".person .p-head b").inner_text() == top
         print(("  통과" if ok else "  실패"), "가장 가까운 사람:", top)
         fails += not ok
+        # 4-1. 사람 지도: 내 점 근처에 마우스를 올리면 렌즈가 켜지고 그 자리 사람 이름이 뜬다
+        box = pg.locator("#pmap").bounding_box()
+        me = pg.evaluate("() => window.__demo.C.pmap.me")
+        pg.mouse.move(box["x"] + 16 + (box["width"] - 32) * me[0] + 24, box["y"] + 16 + (box["height"] - 32) * me[1] + 6)
+        pg.wait_for_timeout(500)
+        tip = pg.locator(".pmap-tip")
+        ok = box["width"] > 200 and box["height"] > 200 and tip.is_visible() and len(tip.inner_text().strip()) > 0
+        print(("  통과" if ok else "  실패"), "사람 지도와 마우스 렌즈:", tip.inner_text().strip() if tip.is_visible() else "-")
+        fails += not ok
+        pg.mouse.move(2, 998)
 
-        # 5. 4년 뒤에 다시 오면 인기 기반
+        # 5. 4년 뒤로 바꾸면 인기 기반
         print("5. 다시 온 날 바꾸기")
         pg.locator('[data-visit="1461"]').click()
         pg.wait_for_timeout(300)
@@ -286,9 +309,9 @@ def main():
         ok = expect(pg.evaluate(JS)["method"], "pop")
         pg.locator('[data-visit="0"]').click()
         pg.wait_for_timeout(300)
-        fails += not check(pg, "오늘 이어서")
+        fails += not check(pg, "같은 날")
         ok &= expect(pg.evaluate(JS)["method"], "cb")
-        print(("  통과" if ok else "  실패"), "4년 뒤 -> 인기 기반, 오늘 이어서(6건) -> 콘텐츠 기반")
+        print(("  통과" if ok else "  실패"), "4년 뒤 -> 인기 기반, 같은 날(6건) -> 콘텐츠 기반")
         fails += not ok
 
         # 5-1. 마우스를 올려 둔 채로도 고른 '다시 온 날' 글자가 보인다 (배경과 글자색이 달라야 함)
@@ -314,12 +337,12 @@ def main():
         fails += not check(pg, "예시 바꾼 뒤")
         print(("  통과" if ok else "  실패"), "기록이 있는 예시로 바꿔도 숨긴 요리 유지:", name)
         fails += not ok
-        # '처음 온 날'은 아무것도 숨기기 전이므로 숨긴 요리를 비운다 (발표 전에 다시 고르면 처음 상태로 돌아감)
+        # '기록 0건'은 아무것도 숨기기 전이므로 숨긴 요리를 비운다 (발표 전에 다시 고르면 처음 상태로 돌아감)
         pg.locator("#preset-btn").click()
         pg.locator('[data-preset="day1"]').click()
         pg.wait_for_timeout(500)
         ok = pg.evaluate(JS)["hidden"] == [] and pg.locator(f'.rec[data-j="{top}"]').count() == 1
-        print(("  통과" if ok else "  실패"), "'처음 온 날'을 고르면 숨긴 요리 없음")
+        print(("  통과" if ok else "  실패"), "'기록 0건'을 고르면 숨긴 요리 없음")
         fails += not ok
 
         # 6. 임의 기록 (같은 날 평가 12건 -> 협업, 20건 -> 인기)

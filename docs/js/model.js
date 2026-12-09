@@ -178,18 +178,30 @@ export function recipeItems(j, M) {
   return out;
 }
 
-// ---------------------------------------------------------------- 비슷한 사람
-// 같은 요리를 좋아했는지(덜 알려진 요리일수록 무겁게)와 ALS 사용자 요인의 코사인 유사도를 더한 점수로 고른다.
-export function similarPeople(liked, x, M, k = 6) {
-  if (!liked.length || !x) return null;
+// ---------------------------------------------------------------- 비슷한 사람과 사람 지도
+// 사람 지도(people.json의 xy)는 학습 사용자 6,000명의 ALS 사용자 요인을 코사인 거리의 t-SNE로 펼친 것이다.
+// 나와 ALS 요인의 코사인 유사도가 큰 NEAR명을 '입맛이 가까운 사람'으로 추리고, 그 안에서
+// 같은 요리를 좋아했는지(덜 알려진 요리일수록 무겁게)와 코사인 유사도를 더한 점수로 6명을 고른다.
+// 지도에서 내 자리는 코사인 유사도가 가장 큰 PLACE_K명의 자리를 유사도로 가중 평균한 곳이다.
+export const NEAR = 300, PLACE_K = 10;
+export function nearest(x, M) {
+  if (!x) return null;
   const r = M.rank, nrm = Math.hypot(...x);
   if (nrm < 1e-12) return null;
-  const P = M.P, m = P.p.length, score = new Float64Array(m), cos = new Float32Array(m);
+  const m = M.P.p.length, cos = new Float64Array(m);
   for (let i = 0; i < m; i++) { let s = 0; for (let a = 0; a < r; a++) s += x[a] * M.PU[i * r + a]; cos[i] = s / nrm; }
+  const order = Array.from(cos.keys()).sort((a, b) => cos[b] - cos[a] || a - b);
+  return { cos, order };
+}
+export function similarPeople(liked, x, M, k = 6, nb = nearest(x, M)) {
+  if (!liked.length || !nb) return null;
+  const r = M.rank, P = M.P;
   const w = new Map(liked.map(j => [j, Math.log(1 + 3000 / Math.max(1, M.R.pos[j]))]));
-  for (const [j, wj] of w) for (const i of (M.likers.get(j) || [])) score[i] += wj;
-  for (let i = 0; i < m; i++) score[i] += cos[i];
-  const top = Array.from(score.keys()).sort((a, b) => score[b] - score[a]).slice(0, k);
+  const sh = new Map();
+  for (const [j, wj] of w) for (const i of (M.likers.get(j) || [])) sh.set(i, (sh.get(i) || 0) + wj);
+  const score = (i) => (sh.get(i) || 0) + nb.cos[i];
+  const cand = nb.order.slice(0, Math.min(NEAR, nb.order.length));
+  const top = cand.slice().sort((a, b) => score(b) - score(a) || a - b).slice(0, k);
   const unit = (j) => { const y = M.Y.subarray(j * r, j * r + r); const q = Math.hypot(...y) || 1; return Array.from(y, v => v / q); };
   return top.map(i => {
     const theirs = P.liked[i];
@@ -199,8 +211,17 @@ export function similarPeople(liked, x, M, k = 6) {
       let best = -2;
       for (const a of liked) { const ua = unit(a); for (const b of theirs) { const ub = unit(b); const c = ua.reduce((s, v, t) => s + v * ub[t], 0); if (c > best) { best = c; pair = [a, b]; } } }
     }
-    return { i, score: score[i], cos: cos[i], shared, pair };
+    return { i, score: score(i), cos: nb.cos[i], shared, pair };
   });
+}
+export function mapPlace(nb, M, k = PLACE_K) {
+  if (!nb || !M.P.xy) return null;
+  let sx = 0, sy = 0, sw = 0;
+  for (const i of nb.order.slice(0, k)) {
+    const wi = Math.max(nb.cos[i], 0.01);
+    sx += wi * M.P.xy[2 * i]; sy += wi * M.P.xy[2 * i + 1]; sw += wi;
+  }
+  return [sx / sw / 9999, sy / sw / 9999];
 }
 
 // 인기 기반: 이 요리를 4점 이상 준 사람 (비슷한 사람 후보 가운데)

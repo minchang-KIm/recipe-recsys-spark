@@ -6,12 +6,13 @@
 각 사용자에게 NVIDIA Nemotron-Personas-Korea(CC BY 4.0)의 가상 인물 한 명을 짝지어 보여 준다.
 인물은 사용자가 좋아한 요리의 음식 범주와 인물의 음식 취향 문장(culinary_persona)의 낱말이 맞도록 고른다.
 비슷한 사람 찾기는 브라우저에서 같은 요리를 좋아했는지와 ALS 사용자 요인의 코사인 유사도로 계산한다.
+ALS 사용자 요인을 t-SNE로 펼친 '사람 지도'의 좌표도 함께 만든다(scikit-learn).
 
 사용 예
   python demo/build_people.py --export data/export --personas ~/personas/train-00000.parquet --out docs/data
   python demo/build_people.py --export data/export --personas none --out docs/data   (인물 데이터 없이: '이웃 001' 같은 이름만 만든다)
 출력
-  people.json  인물 정보, 평가 수, 좋아한 레시피(데모 레시피 번호, 최근 8개까지), 음식 범주
+  people.json  인물 정보, 평가 수, 좋아한 레시피(데모 레시피 번호, 최근 8개까지), 음식 범주, 사람 지도 좌표(0~9999)
   people.bin   ALS 사용자 요인(길이 1로 정규화, float32, 인물 순서 x rank)
 """
 import argparse, json, os, re
@@ -133,6 +134,21 @@ for k in range(len(pick)):
     occ = str(r["occupation"])
     occ = "" if occ in ("무직", "nan") else re.sub(r"^그 외\s*", "", occ)
     people.append([r["name"], int(r["age"]), 1 if r["sex"] == "여자" else 0, region(r["district"]), occ, r["food"]])
+# ---------------------------------------------------------------- 사람 지도 (2차원 배치)
+# ALS 사용자 요인(길이 1)을 코사인 거리의 t-SNE로 평면에 펼친다. 가까운 점일수록 요인이 비슷한 사람이다.
+# 브라우저는 내 요인과 코사인 유사도가 큰 사람들의 자리로 내 위치를 정하므로, 같은 공간에서 계산한 지도를 쓴다.
+from sklearn.manifold import TSNE
+m = len(liked)
+if m >= 8:
+    emb = TSNE(n_components=2, metric="cosine", init="pca", perplexity=min(40.0, (m - 1) / 3.0),
+               random_state=a.seed).fit_transform(Un.astype(np.float64))
+else:                                  # 사람이 너무 적으면 원 위에 놓는다
+    th = np.linspace(0, 2 * np.pi, m, endpoint=False)
+    emb = np.c_[np.cos(th), np.sin(th)]
+lo, hi = emb.min(axis=0), emb.max(axis=0)
+xy = np.round((emb - lo) / np.maximum(hi - lo, 1e-9) * 9999).astype(int)
+print("사람 지도: %d명, ALS 요인의 t-SNE 배치" % m)
+
 out = {
     "groups": [{"k": g[0], "ko": g[1]} for g in GROUPS],
     "src": None if a.personas == "none" else {"name": "NVIDIA Nemotron-Personas-Korea", "license": "CC BY 4.0",
@@ -141,6 +157,7 @@ out = {
     "g": grp.tolist(),
     "n": [int(x) for x in us["n_train"].values[pick]],
     "liked": liked,
+    "xy": xy.ravel().tolist(),
 }
 with open(os.path.join(a.out, "people.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

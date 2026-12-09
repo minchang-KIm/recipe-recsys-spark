@@ -1,13 +1,13 @@
 // 냉장고 레시피 추천 데모: 화면 상태와 그리기
 import { METHODS, METHOD_KO, prepare, features, chooseMethod, foldIn, profileTop, scoreAll, availability, keyItems,
-         rankCandidates, recipeItems, similarPeople, likersOf, cbExplain, foodUrl } from './model.js?v=20261209a';
+         rankCandidates, recipeItems, nearest, similarPeople, mapPlace, NEAR, likersOf, cbExplain, foodUrl } from './model.js?v=20261209b';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'fridge-recsys-v2';
-const VER = '20261209a';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
+const VER = '20261209b';                                         // 배포마다 바꿔 브라우저가 예전 파일을 쓰지 않게 한다
 const SHOW = 8;                                            // 목록에 보여 줄 요리 수
-const VISITS = [{ d: 0, ko: '오늘 이어서' }, { d: 7, ko: '일주일 뒤' }, { d: 1461, ko: '4년 뒤' }];
+const VISITS = [{ d: 0, ko: '같은 날' }, { d: 7, ko: '7일 뒤' }, { d: 1461, ko: '4년 뒤' }];
 const COLS = [{ n: 0, ko: '0건' }, { n: 2, ko: '1~3건' }, { n: 6, ko: '4~8건' }, { n: 12, ko: '9~15건' }, { n: 20, ko: '16건+' }];
 const SHORT = { pop: '인기', cb: '콘텐츠', als: '협업' };
 const GROUP_COL = ['#f3d3df', '#ecd9c8', '#f6e2bd', '#cde9e4', '#ddd9f6', '#d9ead0', '#dde3ea'];
@@ -49,7 +49,7 @@ function applyPreset(p, announce = true) {
   S.fridge = new Set(p.fridge);
   S.hist = p.h.map(h => ({ r: h.r, rating: h.rating, date: addDays(t, h.d) }));
   S.visit = p.h.length ? -Math.max(...p.h.map(h => h.d)) : 0;
-  if (!p.h.length) S.hidden = [];                                // 처음 온 날에는 숨긴 요리가 없다. 기록이 있는 예시로 바꿀 때는 그대로 둔다
+  if (!p.h.length) S.hidden = [];                                // 기록이 없는 예시에서는 숨긴 요리도 비운다. 기록이 있는 예시로 바꿀 때는 그대로 둔다
   S.preset = p.key;
   Object.assign(U, { view: null, sel: null, person: null, rate: null, hint: !p.h.length, adding: false, histOpen: false, want: [], ftab: p.fridge.length ? 'in' : 'add' });
   if (announce) render();
@@ -73,8 +73,10 @@ function compute() {
   const ranks = rankCandidates(cand, scores);
   const vm = U.view || pick.leaf;
   const keys = keyItems(av, (j) => F.seen.has(j) || hid.has(j), scores[vm], ranks[vm], M, SHOW, 6);
-  const people = similarPeople(F.liked, x, M, 6);
-  return { now, F, pick, method: pick.leaf, top, x, scores, av, cand, ranks, keys, people };
+  const nb = nearest(x, M);
+  const people = similarPeople(F.liked, x, M, 6, nb);
+  const pmap = people ? { me: mapPlace(nb, M), near: nb.order.slice(0, NEAR) } : null;
+  return { now, F, pick, method: pick.leaf, top, x, scores, av, cand, ranks, keys, people, pmap };
 }
 function render() {
   const before = C ? C.method : null;
@@ -113,17 +115,13 @@ function renderFridge() {
 }
 
 // ---------------------------------------------------------------- 추천 기법과 그 이유
+const METHOD_DESC = {
+  pop: '4점 이상 준 사람이 많은 요리부터',
+  cb: '내가 좋아한 요리와 재료·태그가 겹치는 요리부터',
+  als: '나와 같은 요리를 좋아한 사람들이 좋아한 요리부터',
+};
 function reasonText(C) {
-  const f = C.F, m = C.method;
-  if (!f.n) return '기록이 없으니 많은 사람이 좋아한 요리부터';
-  if (f.gap <= 0.5) {
-    if (m === 'cb') return '방금 별점을 줬으니 그 요리와 재료가 겹치는 요리부터';
-    if (m === 'als') return '기록이 쌓인 채로 이어서 보니 입맛이 비슷한 사람이 좋아한 요리부터';
-    return '기록이 많으면 같은 날에도 많은 사람이 좋아한 요리가 더 잘 맞았어요';
-  }
-  if (m === 'pop' && f.n <= 3) return `${f.gap}일 만에 왔고 기록이 3건 이하라 많은 사람이 좋아한 요리부터`;
-  if (m === 'als') return `${f.gap}일 만에 다시 왔고 기록이 쌓였으니 입맛이 비슷한 사람이 좋아한 요리부터`;
-  return '3년 넘게 쉬었으니 예전 기록보다 많은 사람이 좋아한 요리부터';
+  return METHOD_DESC[C.method];
 }
 const colOf = (n) => (n === 0 ? 0 : n <= 3 ? 1 : n <= 8 ? 2 : n <= 15 ? 3 : 4);
 const rowOf = (gap) => (gap === null ? 0 : gap <= 0.5 ? 0 : gap <= 1129.5 ? 1 : 2);
@@ -243,7 +241,7 @@ function renderWhy() {
   el.className = 'why-body w-' + m;
   if (m === 'pop') el.innerHTML = popView();
   else if (m === 'cb') el.innerHTML = cbView();
-  else el.innerHTML = alsView();
+  else { el.innerHTML = alsView(); mountMap(); }
 }
 const shortRegion = (s) => s.split(' ').slice(0, 2).join(' ');
 const occText = (o) => (/구직/.test(o) ? '구직 중' : o.length > 14 ? o.split(/[ ,]/)[0] : o);
@@ -299,22 +297,8 @@ function alsView() {
   if (!ppl) return emptyWhy('als', '별점 4점 이상을 준 요리가 생기면, 나와 같은 요리를 좋아한 사람을 찾아요');
   if (U.person === null || !ppl.some(p => p.i === U.person)) U.person = ppl[0].i;
   const cur = ppl.find(p => p.i === U.person);
-  // 나를 가운데 두고 비슷한 순서대로 둘러 세운다
-  const W = Math.max(340, Math.round($('#why').clientWidth || 560)), H = W < 470 ? 300 : 330, cx = W / 2, cy = H / 2;
-  const rx = Math.min(W / 2 - 62, 250), ry = H / 2 - 49;
-  const ang = [-90, -24, 24, 90, 156, 204], scale = [0.78, 1, 1, 1, 1, 1];
-  let edges = '', nodes = '';
-  ppl.forEach((p, r) => {
-    const a = ang[r] * Math.PI / 180;
-    const x = cx + rx * scale[r] * Math.cos(a), y = cy + ry * scale[r] * Math.sin(a);
-    const sel = p.i === U.person, pr = M.P.p[p.i], rr = r === 0 ? 29 : 24;
-    edges += `<line class="ed${sel ? ' on' : ''}" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke-width:${(r === 0 ? 7 : 4.4 - r * 0.45).toFixed(1)}"/>`;
-    const ly = r === 0 ? -(rr + 11) : rr + 21;
-    nodes += `<g class="pn${sel ? ' on' : ''}${r === 0 ? ' first' : ''}" data-person="${p.i}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(pr[0])}">
-      <circle r="${rr}" style="fill:${GROUP_COL[M.P.g[p.i]] || '#e3e8ea'}"/><text class="ini" y="7">${esc(pr[0][0])}</text>
-      <text class="lab" y="${ly}">${esc(pr[0])} ${pr[1]}세</text></g>`;
-  });
-  const me = `<g class="me"><circle cx="${cx}" cy="${cy}" r="30"/><text x="${cx}" y="${cy + 8}">나</text></g>`;
+  const chips = ppl.map((q, r) => { const pr = M.P.p[q.i];
+    return `<button class="nb${q.i === U.person ? ' on' : ''}" data-person="${q.i}" data-hl="${q.i}">${avatar(q.i)}<span><b>${esc(pr[0])}</b> ${pr[1]}세</span></button>`; }).join('');
   const p = M.P.p[cur.i];
   const reason = cur.shared.length
     ? `<h4 class="why-h">둘 다 좋아한 요리</h4><div class="dish-chips">${cur.shared.map(j => `<span>${esc(nm(j))}</span>`).join('')}</div>`
@@ -331,14 +315,124 @@ function alsView() {
       ${fresh.length ? `<div class="fresh">${fresh.map(k => `<span>${esc(itemShort(M.items[k]))}</span>`).join('')}</div>` : '<div class="fresh none">지금 냉장고 재료로 가능</div>'}</div>
       <button class="x" data-hide="${j}" title="안 먹어요" aria-label="안 먹어요">×</button></li>`;
   }).join('');
+  const total = M.P.p.length.toLocaleString('ko-KR');
   return `<h3 class="why-title">나와 입맛이 비슷한 사람</h3>
-    <svg class="ego" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="나와 입맛이 비슷한 사람 여섯 명">${edges}${me}${nodes}</svg>
+    <div class="pmap"><canvas id="pmap" role="img" aria-label="사람 ${total}명 가운데 내 위치와 입맛이 비슷한 사람"></canvas><div class="pmap-tip" hidden></div></div>
+    <div class="pmap-key"><span><i class="k-me"></i>나</span><span><i class="k-nb"></i>비슷한 6명</span><span><i class="k-near"></i>입맛이 가까운 ${NEAR}명</span><span><i class="k-all"></i>전체 ${total}명</span></div>
+    <div class="nbs">${chips}</div>
     <div class="person">
       <div class="p-head">${avatar(cur.i, true)}<div><b>${esc(p[0])}</b> <span>${p[1]}세 ${p[2] ? '여성' : '남성'}</span><div class="p-sub">${esc([p[3], p[4] ? occText(p[4]) : ''].filter(Boolean).join(' | '))}</div></div><span class="tag">가상 인물</span></div>
       ${p[5] ? `<p class="p-food">${esc(p[5])}</p>` : ''}
       ${reason}
       ${rows ? `<h4 class="why-h">이 사람이 좋아한 요리 <small>초록색은 처음 써 보는 재료</small></h4><ul class="their">${rows}</ul>` : ''}
     </div>`;
+}
+
+// ---------------------------------------------------------------- 사람 지도 (캔버스)
+// 점 하나가 학습 사용자 한 명(가상 인물). 가까울수록 ALS 요인이 비슷하다. 마우스 근처는 어안 렌즈처럼 벌려 크게 보여 준다.
+const PM = { me: null, from: null, t0: 0, born: 0, set: '', lens: 0, lensT: 0, mx: 0, my: 0, hover: -1, hl: -1, raf: 0, W: 0, H: 0 };
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mountMap() {
+  const cv = $('#pmap');
+  if (!cv || !C.pmap || !M.P.xy) return;
+  const box = cv.parentElement, W = Math.max(280, box.clientWidth), H = Math.round(Math.min(340, Math.max(240, W * 0.64)));
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = M.P.p.length, pad = 16, bx = new Float32Array(n), by = new Float32Array(n);
+  for (let i = 0; i < n; i++) { bx[i] = pad + (W - 2 * pad) * M.P.xy[2 * i] / 9999; by[i] = pad + (H - 2 * pad) * M.P.xy[2 * i + 1] / 9999; }
+  const near = new Uint8Array(n); for (const i of C.pmap.near) near[i] = 1;
+  const nbs = C.people.map(q => q.i);
+  const me = C.pmap.me, now = performance.now();
+  const key = nbs.join(',');
+  if (!PM.me || REDUCED) { PM.from = null; } else if (Math.hypot(PM.me[0] - me[0], PM.me[1] - me[1]) > 1e-6) { PM.from = PM.me.slice(); PM.t0 = now; }
+  if (key !== PM.set) { PM.born = REDUCED ? 0 : now; PM.set = key; }
+  PM.me = me.slice(); PM.W = W; PM.H = H; PM.hover = -1; PM.lens = 0; PM.lensT = 0;
+  const tip = box.querySelector('.pmap-tip');
+  const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+  const R = 92;
+  function fish(x, y) {
+    if (PM.lens < 0.002) return [x, y, 1];
+    const dx = x - PM.mx, dy = y - PM.my, d = Math.hypot(dx, dy);
+    if (d >= R || d < 1e-6) return [x, y, d < 1e-6 ? 1 + 1.6 * PM.lens : 1];
+    const k = 3.2 * PM.lens, t = d / R, f = ((k + 1) * t / (k * t + 1)) / t, g = 1 - t;
+    return [PM.mx + dx * f, PM.my + dy * f, 1 + 1.6 * PM.lens * g * g];
+  }
+  function draw() {
+    PM.raf = 0;
+    const t = performance.now();
+    PM.lens += (PM.lensT - PM.lens) * 0.22;
+    if (Math.abs(PM.lensT - PM.lens) < 0.004) PM.lens = PM.lensT;
+    let mx = me[0], my = me[1];
+    if (PM.from) { const e = ease((t - PM.t0) / 750); mx = PM.from[0] + (me[0] - PM.from[0]) * e; my = PM.from[1] + (me[1] - PM.from[1]) * e; if (e >= 1) PM.from = null; }
+    const pop = PM.born ? ease((t - PM.born) / 520) : 1;
+    ctx.clearRect(0, 0, W, H);
+    let best = -1, bd = 10;
+    // 전체 사람
+    ctx.fillStyle = 'rgba(52, 72, 79, 0.28)'; ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      if (near[i]) continue;
+      const [x, y, sc] = fish(bx[i], by[i]), r = 1.5 * sc;
+      ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+      if (PM.lens > 0.05) { const d = Math.hypot(x - PM.mx, y - PM.my); if (d < bd) { bd = d; best = i; } }
+    }
+    ctx.fill();
+    // 입맛이 가까운 사람
+    ctx.fillStyle = 'rgba(42, 91, 176, 0.55)'; ctx.beginPath();
+    for (const i of C.pmap.near) {
+      const [x, y, sc] = fish(bx[i], by[i]), r = 2.1 * sc;
+      ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+      if (PM.lens > 0.05) { const d = Math.hypot(x - PM.mx, y - PM.my); if (d < bd) { bd = d; best = i; } }
+    }
+    ctx.fill();
+    const [mex, mey] = fish(pad + (W - 2 * pad) * mx, pad + (H - 2 * pad) * my);
+    // 나와 비슷한 6명을 잇는 선
+    nbs.forEach((i, r) => {
+      const [x, y] = fish(bx[i], by[i]);
+      ctx.strokeStyle = i === U.person ? 'rgba(42, 91, 176, 0.95)' : 'rgba(42, 91, 176, 0.45)';
+      ctx.lineWidth = i === U.person ? 2.4 : 1.4;
+      ctx.beginPath(); ctx.moveTo(mex, mey); ctx.lineTo(mex + (x - mex) * pop, mey + (y - mey) * pop); ctx.stroke();
+    });
+    nbs.forEach((i, r) => {
+      const [x, y, sc] = fish(bx[i], by[i]);
+      const on = i === U.person, hl = i === PM.hl, grow = PM.born ? ease((t - PM.born - r * 60) / 420) : 1;
+      const rad = (on ? 7.5 : 6) * Math.max(1, sc * 0.8) * (0.2 + 0.8 * grow);
+      ctx.beginPath(); ctx.arc(x, y, rad + (hl ? 3 : 0), 0, 6.2832);
+      ctx.fillStyle = on ? '#2a5bb0' : '#7f9fd8'; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = '#fff'; ctx.stroke();
+      if (hl || on) { ctx.beginPath(); ctx.arc(x, y, rad + 4.5, 0, 6.2832); ctx.lineWidth = 1.6; ctx.strokeStyle = '#2a5bb0'; ctx.stroke(); }
+      if (PM.lens > 0.05) { const d = Math.hypot(x - PM.mx, y - PM.my) - 4; if (d < bd) { bd = d; best = i; } }
+    });
+    // 나
+    if (PM.from || PM.born && t - PM.born < 900) {
+      const e = PM.from ? ease((t - PM.t0) / 750) : ease((t - PM.born) / 900);
+      ctx.beginPath(); ctx.arc(mex, mey, 12 + 22 * e, 0, 6.2832); ctx.strokeStyle = `rgba(224, 59, 51, ${0.45 * (1 - e)})`; ctx.lineWidth = 3; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(mex, mey, 12.5, 0, 6.2832); ctx.fillStyle = '#e03b33'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = "800 12px 'Pretendard Variable', Pretendard, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('나', mex, mey + 0.5);
+    // 마우스 아래 사람
+    if (best !== PM.hover) { PM.hover = best; showTip(best); }
+    if (best >= 0) { const [x, y] = fish(bx[best], by[best]); tip.style.left = Math.min(W - 150, Math.max(4, x + 10)) + 'px'; tip.style.top = Math.max(4, y - 44) + 'px'; }
+    cv.style.cursor = best >= 0 && nbs.includes(best) ? 'pointer' : 'default';
+    if (PM.from || Math.abs(PM.lensT - PM.lens) > 0.004 || (PM.born && t - PM.born < 1000)) PM.raf = requestAnimationFrame(draw);
+  }
+  function showTip(i) {
+    if (i < 0) { tip.hidden = true; return; }
+    const pr = M.P.p[i];
+    tip.innerHTML = `<b>${esc(pr[0])}</b> ${pr[1]}세 <span>${esc(shortRegion(pr[3]))}</span>`;
+    tip.hidden = false;
+  }
+  const ask = () => { if (!PM.raf) PM.raf = requestAnimationFrame(draw); };
+  cv.onmousemove = (e) => { const r = cv.getBoundingClientRect(); PM.mx = e.clientX - r.left; PM.my = e.clientY - r.top; PM.lensT = 1; ask(); };
+  cv.onmouseleave = () => { PM.lensT = 0; PM.hover = -1; tip.hidden = true; ask(); };
+  cv.onclick = () => { if (PM.hover >= 0 && nbs.includes(PM.hover)) { U.person = PM.hover; renderWhy(); } };
+  box.parentElement.querySelectorAll('[data-hl]').forEach(b => {
+    b.onmouseenter = () => { PM.hl = +b.dataset.hl; ask(); };
+    b.onmouseleave = () => { PM.hl = -1; ask(); };
+  });
+  cancelAnimationFrame(PM.raf); PM.raf = 0; draw();
 }
 function emptyWhy(m, text) {
   return `<div class="why-empty"><span class="dot ${m}"></span><p>${esc(text)}</p></div>`;
@@ -384,7 +478,7 @@ function evidenceHtml(key) {
     if (c > 0) { const n = COLS[c].n; hb = n <= 2 ? '1~2건' : n <= 9 ? '3~9건' : '10건 이상'; hg = r === 0 ? '같은 날' : '하루 이상 뒤'; }
   }
   const BK = [...new Set(X.map(g => g.b))], GP = [...new Set(X.map(g => g.gap))];
-  const ROWLAB = { '같은 날': ['같은 날 다시 평가', '표의 오늘 이어서'], '하루 이상 뒤': ['하루 이상 지나 다시 평가', '표의 일주일 뒤, 4년 뒤'] };
+  const ROWLAB = { '같은 날': ['같은 날 다시 평가', '표의 같은 날'], '하루 이상 뒤': ['하루 이상 지나 다시 평가', '표의 7일 뒤, 4년 뒤'] };
   const cell = (g) => {
     const w = groupWinner(g), on = g.b === hb && g.gap === hg;
     const bars = METHODS.map(m => `<div class="eb ${m}${m === w ? ' win' : ''}"><span class="el">${SHORT[m]}</span><span class="et"><i style="width:${(100 * g[m] / mx).toFixed(1)}%"></i></span><span class="ev-v">${g[m].toFixed(3)}</span></div>`).join('');

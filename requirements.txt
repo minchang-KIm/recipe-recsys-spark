@@ -7,5 +7,7 @@ scipy==1.18.1
 # 그림 (40_plots.py, Master에만 설치)
 matplotlib
 seaborn
+# 데모 데이터 (demo/build_people.py의 사람 지도)
+scikit-learn
 # 데모 검사 (tests/check_demo.py). 설치 뒤 python -m playwright install chromium
 playwright
