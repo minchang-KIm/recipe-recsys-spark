@@ -24,7 +24,7 @@ Food.com의 별점 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 �
 
 | 항목 | 내용 |
 |---|---|
-| 출처 | 미국 레시피 사이트 Food.com의 공개 데이터 (Kaggle "Food.com Recipes and User Interactions", Majumder et al., 2019), 2000\~2018년 |
+| 출처 | 미국 레시피 사이트 Food.com의 공개 데이터, 2000\~2018년<br>Kaggle "Food.com Recipes and User Interactions" (Majumder et al., 2019) |
 | 별점 기록 | 누가, 어떤 레시피에, 언제, 별점(0\~5점), 리뷰 글. 1,132,367건 |
 | 레시피 | 이름, 재료, 태그, 조리 단계, 조리 시간. 231,637개 |
 | 사용자 | 226,570명. 73.4%가 별점 1건 |
@@ -46,9 +46,9 @@ Food.com의 별점 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 �
 
 | 방식 | 무엇부터 추천하나 | 구현 |
 |---|---|---|
-| 인기 기반 | 4점 이상 준 사람이 많은 요리. 누구에게나 같은 목록 | 학습 구간의 4점 이상 평가 수 |
-| 콘텐츠 기반 | 내가 좋아한 요리와 재료·태그가 겹치는 요리 | 재료·태그 TF-IDF와 코사인 유사도 (브로드캐스트 + pandas UDF) |
-| 협업 필터링 | 나와 같은 요리를 좋아한 사람이 좋아한, 내가 안 해 본 요리 | Spark MLlib ALS (implicit, rank 8) |
+| 인기 기반 | 4점 이상 준 사람이 많은 요리.<br>누구에게나 같은 목록 | 학습 구간의 4점 이상 평가 수 |
+| 콘텐츠 기반 | 내가 좋아한 요리와 재료·태그가 겹치는 요리 | 재료·태그 TF-IDF와 코사인 유사도<br>(브로드캐스트 + pandas UDF) |
+| 협업 필터링 | 나와 같은 요리를 좋아한 사람이 좋아한,<br>내가 안 해 본 요리 | Spark MLlib ALS (implicit, rank 8) |
 
 - 사용자마다 별점 기록을 날짜순으로 나눠 앞 80%로 추천하고 뒤 20%를 숨겼다. 무작위로 섞어 나누면 미래 기록으로 과거를 맞히게 된다.
 - 숨긴 기록 가운데 4점 이상 준 요리가 정답이다. 세 방식 모두 이미 평가한 요리는 빼고 추천 10개(앱 첫 화면에 보이는 개수)를 만들었다.
@@ -64,8 +64,8 @@ Food.com의 별점 1,132,367건으로 인기 기반, 콘텐츠 기반, 협업 �
 | 방식 | NDCG@10 (95% 신뢰구간) | Recall@10 | 적중률 | 추천된 레시피 종류 |
 |---|---|---|---|---|
 | 인기 기반 | 0.0105 (0.0099\~0.0111) | 0.0194 | 3.41% | 48 (0.02%) |
-| 협업 필터링 (ALS, rank 8) | 0.0087 (0.0082\~0.0093) | 0.0143 | 2.84% | 135 (0.06%) |
-| 콘텐츠 기반 (재료·태그 TF-IDF) | 0.0027 (0.0023\~0.0030) | 0.0040 | 0.51% | 105,173 (45.4%) |
+| 협업 필터링<br>(ALS, rank 8) | 0.0087 (0.0082\~0.0093) | 0.0143 | 2.84% | 135 (0.06%) |
+| 콘텐츠 기반<br>(재료·태그 TF-IDF) | 0.0027 (0.0023\~0.0030) | 0.0040 | 0.51% | 105,173 (45.4%) |
 | 아무 레시피나 10개 | | | 0.015% | |
 
 - 인기 기반의 적중률 3.41%는 아무 레시피나 10개를 고를 때(0.015%)의 224배다. 세 방식끼리 비교한 차이의 95% 신뢰구간은 모두 0을 포함하지 않았다.
@@ -150,9 +150,9 @@ GitHub Pages의 정적 파일만으로 돈다. 클러스터에서 학습한 모�
 
 | 궁금했던 것 | 답 |
 |---|---|
-| 기록이 거의 없는 사람에게 맞는 방식 | 인기 요리가 가장 잘 맞았다. 처음 온 사람에게 많은 사람이 좋아한 요리부터 보여 주는 앱의 방식은 옳았다. |
-| 별점이 쌓이면 언제, 무엇으로 바꾸나 | 같은 날 이어서 보면(8건 이하) 비슷한 요리, 별점 4건 이상이 쌓인 채 1\~1,129일 만에 다시 오면 비슷한 사람의 추천, 처음 오거나 1,130일 넘게 지나 다시 오면 인기 요리. 이렇게 고르면 인기 기반 하나보다 10.9% 더 정확하다. |
-| 별점의 높낮이와 반복 | 추천을 바꾸는 것은 좋은 별점이다. 낮은 별점은 6.0%뿐이고 취향을 알려 주지 못한다. 같은 요리를 다시 먹은 기록은 데이터에 남지 않아 새 요리만 추천한다. |
+| 기록이 거의 없는<br>사람에게 맞는 방식 | 인기 요리가 가장 잘 맞았다.<br>처음 온 사람에게 많은 사람이 좋아한 요리부터 보여 주는 앱의 방식은 옳았다. |
+| 별점이 쌓이면<br>언제, 무엇으로 바꾸나 | 같은 날 이어서 보면(8건 이하) 비슷한 요리,<br>별점 4건 이상이 쌓인 채 1\~1,129일 만에 다시 오면 비슷한 사람의 추천,<br>처음 오거나 1,130일 넘게 지나 다시 오면 인기 요리.<br>이렇게 고르면 인기 기반 하나보다 10.9% 더 정확하다. |
+| 별점의 높낮이와<br>반복 | 추천을 바꾸는 것은 좋은 별점이다.<br>낮은 별점은 6.0%뿐이고 취향을 알려 주지 못한다.<br>같은 요리를 다시 먹은 기록은 데이터에 남지 않아 새 요리만 추천한다. |
 
 ## 느낀 점
 
@@ -166,23 +166,23 @@ GitHub Pages의 정적 파일만으로 돈다. 클러스터에서 학습한 모�
 
 ![처리 흐름](results/figures/fig_0_pipeline.png)
 
-| 단계 | 스크립트 (pipeline/) | 하는 일 | 결과 (results/) |
-|---|---|---|---|
-| 적재·점검 | 10_ingest_eda.py | CSV를 Parquet로 바꾸고 결측·중복, 기초 통계 확인 | eda.json |
-| 질의 | 12_sql_queries.py | Spark SQL 질의 6종 | sql/ |
-| 리뷰 텍스트 | 15_review_text.py | 토큰화, IDF, 로지스틱 회귀로 리뷰 어조 분류 | review_text.json |
-| 레시피 텍스트 | 18_recipe_text.py | 단어·재료·태그 벡터화, KMeans 군집 | recipe_text.json |
-| 모델 선택 | 19_validation.py | 검증 분할로 ALS 설정과 콘텐츠 기반 변형 선택 | validation.json |
-| 비교 실험 | 20_experiment.py | 세 기법의 추천과 사용자별 NDCG@10, Recall@10, 사용자 특성 | experiment.json, user_table.csv |
-| 선택 기준 | 30_tree.py | 사용자 특성으로 기법을 고르는 Decision Tree, 교차검증과 부트스트랩 | tree.json, bucket_ci.json |
-| 결과 해석 | 35_explain.py | 정답의 인기 순위, 기법별 정답 순위, 프로필과의 유사도, 추천·적중의 겹침, 사용자 유형별 적중률 | explain.json, explain_pairs.csv.gz, explain_users.csv |
-| 간격 트리 | 36_tree_recency.py | 다음 평가까지의 간격을 추가한 Decision Tree의 교차검증, 기존 트리와 대조 | tree_recency.json, tree_recency_oof_ndcg.csv |
-| 유사도 집계 | 47_gap_similarity.py | 다음 평가까지의 간격별로 정답과 프로필의 유사도 집계 (pandas) | gap_similarity.json |
-| 별점·반복 기록 | 48_rating_repeat.py, 49_rating_plots.py | 별점 높낮이와 같은 요리 반복의 영향, 무작위로 10개를 고를 때의 기준선, 한식 레시피 수 (pandas) | rating_repeat.json, figures/fig_o_rating.png |
-| 성능 | 25_perf.py | 실행기 1\~3개 실행 시간, 조인 대 pandas UDF | perf_*.json |
-| 시각화 | 40_plots.py, 45_explain_plots.py, 46_recency_plots.py, 49_rating_plots.py | matplotlib, seaborn 그림 16종 | figures/ |
-| 데모 내보내기 | 50_export_demo.py | 본실험과 같은 학습 구간·설정으로 모델을 다시 만들어 저장 | demo_export/ |
-| 데모 데이터 | demo/build_data.py | 한국 식재료 대응, 웹 데모 파일 생성 | docs/data/ |
+| 스크립트 (pipeline/) | 하는 일 | 결과 (results/) |
+|---|---|---|
+| 10_ingest_eda.py | CSV를 Parquet로 바꾸고 결측·중복, 기초 통계 확인 | eda.json |
+| 12_sql_queries.py | Spark SQL 질의 6종 | sql/ |
+| 15_review_text.py | 리뷰 글 토큰화, IDF, 로지스틱 회귀로 긍정·부정 분류 | review_text.json |
+| 18_recipe_text.py | 레시피의 단어·재료·태그 벡터화, KMeans 군집 | recipe_text.json |
+| 19_validation.py | 검증 분할로 ALS 설정과 콘텐츠 기반 변형 선택 | validation.json |
+| 20_experiment.py | 세 기법의 추천과 사용자별 NDCG@10, Recall@10, 사용자 특성 | experiment.json<br>user_table.csv |
+| 30_tree.py | 사용자 특성으로 기법을 고르는 Decision Tree, 교차검증과 부트스트랩 | tree.json<br>bucket_ci.json |
+| 35_explain.py | 정답의 인기 순위, 기법별 정답 순위, 프로필과의 유사도, 추천·적중의 겹침, 사용자 유형별 적중률 | explain.json<br>explain_pairs.csv.gz<br>explain_users.csv |
+| 36_tree_recency.py | 다음 평가까지의 간격을 추가한 Decision Tree의 교차검증, 기존 트리와 대조 | tree_recency.json<br>tree_recency_oof_ndcg.csv |
+| 47_gap_similarity.py | 다음 평가까지의 간격별로 정답과 프로필의 유사도 집계 (pandas) | gap_similarity.json |
+| 48_rating_repeat.py<br>49_rating_plots.py | 별점 높낮이와 같은 요리 반복의 영향, 무작위로 10개를 고를 때의 기준선, 한식 레시피 수 (pandas) | rating_repeat.json<br>figures/fig_o_rating.png |
+| 25_perf.py | 실행기 1\~3개일 때의 실행 시간, 조인 대 pandas UDF | perf_*.json |
+| 40_plots.py<br>45_explain_plots.py<br>46_recency_plots.py<br>49_rating_plots.py | matplotlib, seaborn 그림 16종 | figures/ |
+| 50_export_demo.py | 웹 데모용 모델을 본실험과 같은 학습 구간·설정으로 다시 만들어 저장 | demo_export/ |
+| demo/build_data.py | 한국 식재료 대응, 웹 데모 파일 생성 | docs/data/ |
 
 `pipeline/recsys_common.py`에 단계들이 함께 쓰는 함수(사용자별 시간순 분할, 상위 K개 추천, 평가 지표, 콘텐츠 기반 pandas UDF)가 있다.
 
